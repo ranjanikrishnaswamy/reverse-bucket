@@ -1,0 +1,329 @@
+/*
+  Living List: a calm, private record of what you've done, plus a few good
+  things to try next. Everything personal stays in this browser's
+  localStorage. Daily event picks come from a shared file per city
+  (events/<city>.json) and are chosen on the device.
+*/
+{
+const INTERESTS = ["Dance","Singing","Live music","Theater","Museums and art","Comedy","Film","Writing","Books and reading","Cooking","Food and dining","Fitness","Yoga","Hiking and outdoors","Running","Volunteering","Learning a language","Photography","Crafts and making","Gardening","Tech and startups","Career growth","Meditation","Travel"];
+const IDEAS = ["Learned to swim","Ran a race","Traveled somewhere on my own","Learned a new language","Performed on stage","Raised a child","Kept a friendship for decades","Changed careers","Moved to a new city","Lived in another country","Started my own business","Went back to school","Volunteered","Cared for someone who needed me","Taught someone a skill","Made something with my hands","Finished something really hard","Got through a hard time","Started over","Learned to drive","Climbed a mountain","Learned an instrument I love","Planted a garden","Hosted a big family meal","Stood up for something I believe in","Helped a friend through something big"];
+const REASONS = ["Not my thing","Too far","Bad timing","Too expensive","Already done it","Not this week"];
+const STEPS = ["welcome","interests","proud"];
+const TABS = [["list","Living list"],["moments","Moments"],["now","Now"]];
+const KEY = "living-list-v1";
+const THIS_YEAR = new Date().getFullYear();
+
+let S = load();
+let confirmReset = false, editLoc = false, editInterests = false, showAllIdeas = false, passing = null, importMsg = "";
+const editing = new Set();
+let city = { slug: "", data: null, error: "" };
+
+/* ---------- State ---------- */
+function fresh(){ return { step:"welcome", name:"", loc:"", interests:[], exp:[], words:"", tab:"list", todos:[], picks:{date:"",ids:[]}, answered:{}, signals:{liked:[],passed:[]}, example:false }; }
+function load(){
+  try { const t = localStorage.getItem(KEY); if (t) return normalize(JSON.parse(t)); } catch(e) {}
+  return fresh();
+}
+function normalize(o){
+  const s = Object.assign(fresh(), o || {});
+  if (s.step !== "app" && !STEPS.includes(s.step)) s.step = "welcome";
+  if (!TABS.some(t => t[0] === s.tab)) s.tab = "list";
+  s.exp = Array.isArray(s.exp) ? s.exp.filter(e => e && e.id && e.title) : [];
+  s.todos = Array.isArray(s.todos) ? s.todos : [];
+  s.interests = Array.isArray(s.interests) ? s.interests : [];
+  s.signals = { liked: (s.signals && s.signals.liked) || [], passed: (s.signals && s.signals.passed) || [] };
+  s.answered = s.answered || {};
+  s.picks = s.picks && Array.isArray(s.picks.ids) ? s.picks : { date:"", ids:[] };
+  return s;
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => "e" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const val = id => (document.getElementById(id) || {}).value || "";
+function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
+function todayKey(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function hash(s){ let h = 7; for (const c of String(s)) h = (h*31 + c.charCodeAt(0)) >>> 0; return h; }
+
+const moments = () => S.exp.filter(e => e.listStatus !== "removed");
+const onList = () => S.exp.filter(e => e.listStatus === "confirmed");
+const findExp = id => S.exp.find(e => e.id === id);
+function addMoment(title, opts = {}){
+  title = String(title).trim(); if (!title) return null;
+  const dup = moments().find(e => e.title.toLowerCase() === title.toLowerCase());
+  if (dup){ if (opts.list) dup.listStatus = "confirmed"; return dup; }
+  const e = { id:uid(), title, note:opts.note || "", listStatus:opts.list ? "confirmed" : "none", year:opts.year === undefined ? THIS_YEAR : opts.year };
+  S.exp.push(e); return e;
+}
+function splitWords(text){
+  return text.split(/[\n.;]+|,\s*and\s+|\s+and\s+(?=[a-z]+ed\b)/i).map(s => s.trim().replace(/^(i|and)\s+/i, "")).filter(s => s.length > 3).slice(0, 8)
+    .map(s => { s = s.charAt(0).toUpperCase() + s.slice(1); return s.length > 70 ? s.slice(0,67) + "..." : s; });
+}
+
+/* ---------- Events and picks ---------- */
+function citySlug(loc){ return String(loc || "").split(",")[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+async function loadCity(){
+  const slug = citySlug(S.loc);
+  if (!slug){ city = { slug:"", data:null, error:"" }; return; }
+  if (city.slug === slug && (city.data || city.error)) return;
+  city = { slug, data:null, error:"" };
+  try {
+    const r = await fetch(`events/${slug}.json`, { cache:"no-cache" });
+    if (!r.ok) throw new Error("missing");
+    const d = await r.json();
+    if (!d || !Array.isArray(d.events)) throw new Error("bad");
+    city.data = d;
+  } catch(e) { city.error = "missing"; }
+  if (S.step === "app" && S.tab === "now") render();
+}
+function lc(a){ return (a || []).map(x => String(x).toLowerCase()); }
+function interestHits(ev){
+  const tags = lc(ev.tags).concat(String(ev.kind || "").toLowerCase());
+  return lc(S.interests).filter(i => tags.some(t => t.includes(i) || i.includes(t))).length;
+}
+function score(ev){
+  let s = interestHits(ev) * 3;
+  const tags = new Set(lc(ev.tags));
+  let likedBonus = 0;
+  for (const l of S.signals.liked) for (const t of lc(l.tags)) if (tags.has(t)) likedBonus++;
+  s += Math.min(likedBonus, 3);
+  for (const p of S.signals.passed){
+    const r = p.reason || "";
+    if (r === "Not my thing" && p.kind && p.kind === ev.kind) s -= 3;
+    if (r === "Too expensive" && ev.cost && ev.cost !== "free") s -= 1.5;
+    if (r === "Bad timing" && p.time && p.time === ev.time) s -= 1;
+    if (r === "Too far" && p.area && p.area === ev.area) s -= 1;
+  }
+  return s + (hash(todayKey() + ev.id) % 100) / 1000;
+}
+function eligible(ev){
+  if (!ev || !ev.id || !ev.title || S.answered[ev.id]) return false;
+  if (ev.start){ const d = new Date(ev.start); const now = new Date(); now.setHours(0,0,0,0); const end = new Date(now); end.setDate(end.getDate() + 8); if (d < now || d > end) return false; }
+  const t = ev.title.toLowerCase();
+  if (S.todos.some(x => x.title.toLowerCase() === t)) return false;
+  if (S.signals.passed.some(p => p.reason === "Already done it" && (p.title.toLowerCase() === t || (p.venue && p.venue === ev.venue)))) return false;
+  return true;
+}
+function todaysPicks(){
+  if (!city.data) return [];
+  const byId = new Map(city.data.events.map(e => [e.id, e]));
+  if (S.picks.date === todayKey()) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
+  const pool = city.data.events.filter(eligible).sort((a,b) => score(b) - score(a));
+  const chosen = [], kinds = new Set();
+  for (const e of pool){ if (chosen.length >= 4) break; if (!kinds.has(e.kind) || pool.length < 8){ chosen.push(e); kinds.add(e.kind); } }
+  for (const e of pool){ if (chosen.length >= 4) break; if (!chosen.includes(e)) chosen.push(e); }
+  const stretch = pool.find(e => !chosen.includes(e) && interestHits(e) === 0 && score(e) >= 0) || pool.find(e => !chosen.includes(e));
+  if (stretch){ stretch._stretch = true; chosen.push(stretch); }
+  S.picks = { date:todayKey(), ids:chosen.map(e => e.id), stretch:stretch ? stretch.id : "" };
+  save();
+  return chosen;
+}
+function signal(ev, k, reason){
+  const rec = { title:ev.title, kind:ev.kind || "", tags:ev.tags || [], cost:ev.cost || "", time:ev.time || "", area:ev.area || "", venue:ev.venue || "", reason:reason || "" };
+  S.signals.liked = S.signals.liked.filter(x => x.title !== ev.title).slice(-60);
+  S.signals.passed = S.signals.passed.filter(x => x.title !== ev.title).slice(-60);
+  S.signals[k].push(rec);
+}
+
+/* ---------- Example person ---------- */
+function loadExample(){
+  S = fresh(); S.example = true; S.name = "Maya"; S.loc = "San Francisco, CA";
+  S.interests = ["Singing","Running","Hiking and outdoors","Volunteering","Food and dining"];
+  [["Raised a child",""],["Kept a friendship for decades","Dana and I have been friends since we were nine."],["Ran a race","A half marathon at 44. I couldn't run a mile when I started."],["Changed careers",""],["Moved to a new city",""]].forEach(([t,n]) => addMoment(t, { list:true, note:n, year:null }));
+  addMoment("Sang a solo at the winter choir concert", { year:THIS_YEAR - 1 });
+  addMoment("Volunteered at the food bank every month", { year:THIS_YEAR - 1 });
+  addMoment("First trail run in the hills", { year:THIS_YEAR });
+  S.todos = [{ id:uid(), title:"Community choir open rehearsal", when:"Thursday evening", where:"", done:false }];
+  S.step = "app"; S.tab = "list"; save(); render(); loadCity();
+}
+
+/* ---------- Onboarding ---------- */
+function progress(){ const i = STEPS.indexOf(S.step); return `<div class="progress" aria-label="Step ${i+1} of ${STEPS.length}">${STEPS.map((_,k) => `<span class="${k <= i ? "on" : ""}"></span>`).join("")}</div>`; }
+function vWelcome(){ return `<div class="stack-lg">${progress()}
+  <div class="stack"><h1>Let's start with your story.</h1><p class="lede">A quiet place to remember what you've done and find a few good things to do next. Everything stays on this device.</p></div>
+  <div class="stack"><label for="name">What should I call you?</label><input type="text" id="name" value="${esc(S.name)}" placeholder="Your first name" autocomplete="given-name"></div>
+  <div class="stack" style="gap:8px"><label for="loc">Where do you live?</label><input type="text" id="loc" value="${esc(S.loc)}" placeholder="City, for example San Francisco" autocomplete="address-level2"><p class="hint">Used only to show things to do near you.</p></div>
+  <button class="btn full" data-a="begin">Begin</button>
+  <div class="stack" style="gap:6px"><button class="btn ghost full" data-a="example">Try it with an example person</button><p class="hint">Fills in a made-up person so you can look around.</p></div></div>`; }
+function interestPills(){ return `<div class="pills">${[...INTERESTS, ...S.interests.filter(v => !INTERESTS.includes(v))].map(v => { const on = S.interests.includes(v); return `<button class="pill sm ${on ? "on" : ""}" data-a="toggleInt" data-v="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`; }).join("")}</div>
+  <div class="inline"><input type="text" id="ownInt" placeholder="Something else you're into" aria-label="Add your own interest"><button class="btn small ghost" data-a="addInt">Add</button></div>`; }
+function vInterests(){ return `<div class="stack-lg">${progress()}
+  <div class="stack"><p class="eyebrow">Your interests</p><h2>What are you into these days?</h2><p class="lede">Pick as many as you like. They shape the things you'll be offered to try, and you can change them anytime.</p></div>
+  ${interestPills()}
+  <div class="row"><button class="btn" data-a="next">Continue</button><button class="btn link" data-a="back">Back</button></div></div>`; }
+function vProud(){ const l = onList();
+  return `<div class="stack-lg">${progress()}
+  <div class="stack"><p class="eyebrow">Your Living list</p><h2>What are a few things you're proud of?</h2><p class="lede">Big or small, whether or not anyone else knows about them. These start your list, and you can add details later.</p></div>
+  ${l.length ? `<div class="card"><ol class="rb-list">${l.map((e,i) => `<li class="rb"><span class="num">${i+1}</span><div class="rb-title">${esc(e.title)}</div><button class="x" data-a="unlist" data-id="${e.id}" aria-label="Remove ${esc(e.title)}">&times;</button></li>`).join("")}</ol></div>` : ""}
+  <div class="pills">${IDEAS.filter(t => !l.some(e => e.title === t)).slice(0,14).map(t => `<button class="pill sm" data-a="idea" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("")}</div>
+  <div class="inline"><input type="text" id="ownProud" placeholder="Add your own" aria-label="Add something you're proud of"><button class="btn small ghost" data-a="addProud">Add</button></div>
+  <div class="stack" style="gap:8px"><label for="words">Or write a few in your own words</label><textarea id="words" placeholder="One per line, for example: Swam a mile in the bay">${esc(S.words)}</textarea><p class="hint">Tip: tap the microphone on your phone's keyboard to talk instead of type.</p></div>
+  <div class="row"><button class="btn" data-a="finish">Go to my space</button><button class="btn link" data-a="back">Back</button></div></div>`; }
+function vTop(){
+  if (S.step === "welcome") return "";
+  if (confirmReset) return `<div class="banner"><p>Start over? This clears everything saved on this device. Export your data first if you want a copy.</p><div class="row"><button class="btn small" data-a="resetYes">Yes, start over</button><button class="btn small ghost" data-a="resetNo">Cancel</button></div></div>`;
+  if (S.example) return `<div class="banner"><p>You're looking at a made-up example person. Nothing here is yours.</p><div class="row"><button class="btn small" data-a="resetYes">Start my own story</button></div></div>`;
+  return "";
+}
+
+/* ---------- Shared pieces ---------- */
+function editor(e, withYear, canRemove){ return `<label for="t-${e.id}" class="hint">Title</label><input type="text" id="t-${e.id}" value="${esc(e.title)}">
+  ${withYear ? `<label for="y-${e.id}" class="hint">Year</label><input type="text" inputmode="numeric" id="y-${e.id}" value="${e.year || ""}" placeholder="${THIS_YEAR}">` : ""}
+  <label for="n-${e.id}" class="hint">Details</label><textarea class="note-box" id="n-${e.id}" placeholder="Where, when, who, and what it meant to you">${esc(e.note)}</textarea>
+  <div class="row"><button class="btn small ghost" data-a="editDone" data-id="${e.id}">Done</button>${canRemove ? `<button class="btn link" data-a="remove" data-id="${e.id}">Remove this moment</button>` : ""}</div>`; }
+function todoRow(t){ return `<li class="todo${t.done ? " done" : ""}"><button class="check" data-a="todo" data-id="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="${esc(t.title)}">${t.done ? "&#10003;" : ""}</button>
+  <div class="rb-body"><div class="t">${esc(t.title)}</div>${t.when || t.where ? `<p class="meta">${esc([t.when, t.where].filter(Boolean).join(" · "))}</p>` : ""}</div>
+  <button class="x" data-a="todoDel" data-id="${t.id}" aria-label="Remove ${esc(t.title)}" title="Remove">&times;</button></li>`; }
+
+/* ---------- Living list ---------- */
+function rbItem(e, i){ const open = editing.has(e.id);
+  return `<li class="rb" id="rb-${e.id}"><span class="num">${i+1}</span><div class="rb-body">${open ? editor(e, false) : `<div class="rb-title">${esc(e.title)}</div>${e.note ? `<p class="my-note">${esc(e.note)}</p>` : ""}<div class="links"><button class="btn link" data-a="editOpen" data-id="${e.id}">${e.note ? "Edit" : "Add details"}</button></div>`}</div>
+  <button class="x" data-a="unlist" data-id="${e.id}" aria-label="Take ${esc(e.title)} off my list" title="Take off my list">&times;</button></li>`; }
+function vList(){ const c = onList(); const have = new Set(c.map(e => e.title.toLowerCase())); const ideas = IDEAS.filter(t => !have.has(t.toLowerCase())); const shown = showAllIdeas ? ideas : ideas.slice(0,10);
+  return `<div class="stack-lg"><div class="stack"><h1>${S.name ? esc(S.name) + "'s" : "Your"} Living list</h1><p class="lede">The big moments you can look back on and feel proud of.</p></div>
+  <div class="card stack">${c.length ? `<ol class="rb-list">${c.map(rbItem).join("")}</ol><hr>` : ""}
+  <div class="inline"><input type="text" id="newList" placeholder="Add something you're proud of" aria-label="Add something you're proud of"><button class="btn small" data-a="addList">Add</button></div></div>
+  ${ideas.length ? `<div class="stack"><h3>Ideas for your list</h3><p class="hint">Tap any that are true for you, then make it yours with a few details.</p>
+  <div class="pills">${shown.map(t => `<button class="pill sm" data-a="idea" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("")}</div>
+  ${ideas.length > 10 ? `<button class="btn link" data-a="moreIdeas" style="align-self:flex-start">${showAllIdeas ? "Fewer ideas" : "More ideas"}</button>` : ""}</div>` : ""}</div>`; }
+
+/* ---------- Moments ---------- */
+function momentRow(e){ const open = editing.has(e.id), on = e.listStatus === "confirmed";
+  return `<li class="mrow"><button class="star${on ? " on" : ""}" data-a="star" data-id="${e.id}" aria-pressed="${on}" aria-label="${on ? "On my Living list" : "Add to my Living list"}" title="${on ? "On your Living list" : "Add to your Living list"}">${on ? "&#9733;" : "&#9734;"}</button>
+  <div class="rb-body">${open ? editor(e, true, true) : `<button class="mtitle" data-a="editOpen" data-id="${e.id}">${esc(e.title)}${e.note ? `<span class="mnote">${esc(e.note)}</span>` : ""}</button>`}</div></li>`; }
+function vMoments(){ const all = moments().filter(e => e.year); const years = [...new Set(all.map(e => e.year))].sort((a,b) => b - a);
+  return `<div class="stack-lg"><div class="stack"><h1>Moments</h1><p class="lede">The things you're doing in your life, year by year. Star a big one to add it to your Living list.</p></div>
+  <div class="inline"><input type="text" id="newMoment" placeholder="Add a moment from this year" aria-label="Add a moment"><button class="btn small" data-a="addMoment">Add</button></div>
+  ${!all.length ? `<p class="hint">No moments yet. Things you finish in This week land here too.</p>` : ""}
+  ${years.map(y => { const its = all.filter(e => e.year === y); return `<div class="stack"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${y === THIS_YEAR ? "This year, " + y : y}</h2><span class="hint">${its.length} ${its.length === 1 ? "moment" : "moments"}</span></div><div class="card"><ul class="mlist">${its.slice().reverse().map(momentRow).join("")}</ul></div></div>`; }).join("")}</div>`; }
+
+/* ---------- Now ---------- */
+function weekBlock(){ const open = S.todos.filter(t => !t.done), done = S.todos.filter(t => t.done);
+  return `<div class="stack"><h2>This week</h2><div class="card stack">
+  ${open.length ? `<ul class="todos">${open.map(todoRow).join("")}</ul>` : `<p class="hint">Nothing planned. Add something, or pick from today's ideas below.</p>`}
+  <div class="inline"><input type="text" id="newTodo" placeholder="Add something to this week" aria-label="Add something to this week"><button class="btn small" data-a="addTodo">Add</button></div>
+  ${done.length ? `<hr><p class="eyebrow">Done this week, saved to Moments</p><ul class="todos">${done.map(todoRow).join("")}</ul>` : ""}</div></div>`; }
+function locLine(){ return `<div class="row" style="justify-content:space-between"><p class="hint">Near ${esc(S.loc || "(no location yet)")}</p><button class="btn link" data-a="locOpen">${S.loc ? "Change" : "Add location"}</button></div>
+  ${editLoc ? `<div class="inline"><input type="text" id="locEdit" value="${esc(S.loc)}" placeholder="City"><button class="btn small" data-a="locSave">Save</button></div>` : ""}`; }
+function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("https://") ? p.url : ""; const id = esc(p.id);
+  const why = passing === p.id ? `<div class="ask"><p>What made it not for you? This helps tomorrow's picks.</p>
+    <div class="pills">${REASONS.map(r => `<button class="pill sm" data-a="pass" data-id="${id}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div>
+    <div class="inline"><input type="text" id="why-${id}" placeholder="Or say why in your own words" aria-label="Why it's not for you"><button class="btn small ghost" data-a="pass" data-id="${id}" data-own="1">Save</button></div>
+    <button class="btn link" data-a="pass" data-id="${id}" style="align-self:flex-start">Skip</button></div>` : "";
+  return `<div class="card pick"><h3>${esc(p.title)}</h3><p class="meta">${esc([p.when, p.where].filter(Boolean).join(" · "))}</p>
+  ${S.picks.stretch === p.id ? `<p class="hint">Something a little new for you.</p>` : ""}
+  <div class="row"><button class="btn small" data-a="like" data-id="${id}">Add to my week</button>${passing === p.id ? "" : `<button class="btn small ghost" data-a="passAsk" data-id="${id}">Not for me</button>`}${u ? `<a class="btn link" href="${esc(u)}" target="_blank" rel="noopener">Details</a>` : ""}</div>${why}</div>`; }
+function picksBlock(){
+  if (!S.loc) return `<p class="hint">Add your city to see things to do near you.</p>`;
+  if (!city.data && !city.error) return `<p class="hint">Loading today's picks...</p>`;
+  if (city.error) return `<p class="hint">Picks aren't available for ${esc(S.loc)} yet. For now they cover San Francisco.</p>`;
+  const all = todaysPicks(); const open = all.filter(e => !S.answered[e.id]);
+  return `${city.data.sample ? `<p class="sample">These are sample events until the daily event job runs.</p>` : (city.data.updated ? `<p class="hint">Updated ${esc(city.data.updated)}</p>` : "")}
+  ${open.map(pickCard).join("")}
+  <div class="card done stack"><h3>${open.length ? "That's the whole list. No more scrolling." : "That's it for today. Go live."}</h3><p class="hint">New picks arrive tomorrow, shaped by your interests and what you added or passed on.</p></div>`; }
+function dataBlock(){ return `<div class="stack foot"><h3>Your data</h3><p class="hint">Everything is saved only in this browser. Export a copy now and then so you never lose it.</p>
+  <div class="row"><button class="btn small ghost" data-a="export">Export my data</button><label class="btn small ghost file-label">Import<input type="file" id="importFile" accept="application/json,.json"></label><button class="btn link" data-a="startOver">Start over</button></div>
+  ${importMsg ? `<p class="note">${esc(importMsg)}</p>` : ""}</div>`; }
+function vNow(){ return `<div class="stack-lg"><div class="stack"><h1>Now</h1><p class="lede">Your week, and a few things worth trying. Then close the app and go live.</p></div>
+  ${weekBlock()}
+  <div class="stack"><h2>Today's picks</h2>${locLine()}${picksBlock()}</div>
+  <div class="stack"><div class="row" style="justify-content:space-between"><h3>Your interests</h3><button class="btn link" data-a="intToggle">${editInterests ? "Done" : "Edit"}</button></div>
+  ${editInterests ? interestPills() : `<div class="tags">${S.interests.map(v => `<span class="tag">${esc(v)}</span>`).join("") || `<span class="hint">None yet. Tap Edit to add some.</span>`}</div>`}</div>
+  ${dataBlock()}</div>`; }
+
+/* ---------- Render ---------- */
+function render(){
+  const app = document.getElementById("app"), nav = document.getElementById("nav");
+  document.getElementById("top").innerHTML = vTop();
+  if (S.step !== "app"){ app.innerHTML = ({ welcome:vWelcome, interests:vInterests, proud:vProud })[S.step](); nav.hidden = true; return; }
+  if (!TABS.some(t => t[0] === S.tab)) S.tab = "list";
+  app.innerHTML = ({ list:vList, moments:vMoments, now:vNow })[S.tab]();
+  nav.hidden = false;
+  nav.innerHTML = `<div class="nav-in">${TABS.map(([k,l]) => `<button class="tab ${S.tab === k ? "on" : ""}" data-a="tab" data-k="${k}" ${S.tab === k ? 'aria-current="page"' : ""}><i></i>${l}</button>`).join("")}</div>`;
+}
+function go(step){ S.step = step; save(); render(); window.scrollTo(0,0); }
+function eventById(id){ return city.data && city.data.events.find(e => e.id === id); }
+
+/* ---------- Export and import ---------- */
+function exportData(){
+  const blob = new Blob([JSON.stringify({ app:"living-list", version:1, exported:new Date().toISOString(), data:S }, null, 2)], { type:"application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `living-list-${todayKey()}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast("Exported. Keep the file somewhere safe.");
+}
+function importData(file){
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const o = JSON.parse(r.result);
+      if (!o || o.app !== "living-list" || !o.data) throw new Error("bad");
+      S = normalize(o.data); S.example = false; if (S.step !== "app") S.step = "app";
+      importMsg = ""; save(); render(); loadCity(); toast("Your data is back.");
+    } catch(e) { importMsg = "That file isn't a Living List export. Choose a file made with Export my data."; render(); }
+  };
+  r.readAsText(file);
+}
+
+/* ---------- Events ---------- */
+document.addEventListener("input", ev => {
+  const t = ev.target; if (!t.id) return;
+  const k = t.id.slice(0,2), e = findExp(t.id.slice(2));
+  if (k === "n-" && e){ e.note = t.value; save(); }
+  if (k === "t-" && e){ const v = t.value.trim(); if (v){ e.title = v; save(); } }
+  if (k === "y-" && e){ const y = parseInt(t.value, 10); if (y > 1900 && y <= THIS_YEAR + 1){ e.year = y; save(); } }
+  if (t.id === "words"){ S.words = t.value; save(); }
+});
+document.addEventListener("change", ev => { if (ev.target.id === "importFile" && ev.target.files && ev.target.files[0]) importData(ev.target.files[0]); });
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-a]"); if (!b) return;
+  const a = b.dataset.a, id = b.dataset.id;
+  switch (a){
+  case "begin": S.name = val("name").trim(); S.loc = val("loc").trim(); S.example = false; go("interests"); break;
+  case "example": loadExample(); break;
+  case "back": { const i = STEPS.indexOf(S.step); go(STEPS[Math.max(0, i - 1)]); break; }
+  case "next": { const i = STEPS.indexOf(S.step); go(STEPS[i + 1]); break; }
+  case "toggleInt": { const v = b.dataset.v; S.interests = S.interests.includes(v) ? S.interests.filter(x => x !== v) : [...S.interests, v]; S.picks = { date:"", ids:[] }; save(); render(); break; }
+  case "addInt": { const v = val("ownInt").trim(); if (v && !S.interests.includes(v)) S.interests.push(v); S.picks = { date:"", ids:[] }; save(); render(); break; }
+  case "intToggle": editInterests = !editInterests; render(); break;
+  case "idea": { const e = addMoment(b.dataset.t, { list:true, year:null }); if (S.step === "app" && e){ editing.add(e.id); save(); render(); document.getElementById("n-" + e.id)?.focus(); toast("Added. Make it yours with a few details."); } else { save(); render(); } break; }
+  case "addProud": addMoment(val("ownProud"), { list:true, year:null }); save(); render(); break;
+  case "finish": { const w = val("words").trim(); if (w){ splitWords(w).forEach(t => addMoment(t, { list:true, year:null })); S.words = ""; } S.step = "app"; S.tab = "list"; save(); render(); loadCity(); window.scrollTo(0,0); break; }
+  case "tab": S.tab = b.dataset.k; editLoc = false; editInterests = false; passing = null; editing.clear(); save(); render(); window.scrollTo(0,0); if (S.tab === "now") loadCity(); break;
+  case "addTodo": { const t = val("newTodo").trim(); if (!t) break; S.todos.push({ id:uid(), title:t, when:"", where:"", done:false }); save(); render(); break; }
+  case "todo": { const t = S.todos.find(x => x.id === id); if (!t) break; t.done = !t.done;
+    if (t.done){ const e = addMoment(t.title, { note:[t.when, t.where].filter(Boolean).join(", ") }); t.momentId = e && e.id; toast("Done. Saved to your moments."); }
+    else if (t.momentId){ const e = findExp(t.momentId); if (e && e.listStatus !== "confirmed") S.exp = S.exp.filter(x => x !== e); t.momentId = null; }
+    save(); render(); break; }
+  case "todoDel": S.todos = S.todos.filter(x => x.id !== id); save(); render(); break;
+  case "addMoment": { const e = addMoment(val("newMoment")); if (e) toast("Saved to this year"); save(); render(); break; }
+  case "star": { const e = findExp(id); if (e){ e.listStatus = e.listStatus === "confirmed" ? "none" : "confirmed"; toast(e.listStatus === "confirmed" ? "Added to your Living list" : "Taken off your Living list. It's still a moment."); } save(); render(); break; }
+  case "remove": { const e = findExp(id); if (e){ e.listStatus = "removed"; editing.delete(e.id); } save(); render(); toast("Removed"); break; }
+  case "unlist": { const e = findExp(id); if (!e) break;
+    if (S.step !== "app") S.exp = S.exp.filter(x => x !== e);
+    else if (e.year){ e.listStatus = "none"; toast("Taken off your Living list. It's still in Moments."); }
+    else { e.listStatus = "removed"; toast("Taken off your Living list."); }
+    save(); render(); break; }
+  case "addList": { const e = addMoment(val("newList"), { list:true, year:null }); if (e){ editing.add(e.id); toast("Added to your Living list"); } save(); render(); break; }
+  case "moreIdeas": showAllIdeas = !showAllIdeas; render(); break;
+  case "editOpen": editing.add(id); render(); document.getElementById("t-" + id)?.focus(); break;
+  case "editDone": editing.delete(id); save(); render(); break;
+  case "locOpen": editLoc = !editLoc; render(); document.getElementById("locEdit")?.focus(); break;
+  case "locSave": { const l = val("locEdit").trim(); if (l){ S.loc = l; S.picks = { date:"", ids:[] }; editLoc = false; save(); render(); loadCity(); } break; }
+  case "like": { const e = eventById(id); if (!e) break; S.answered[id] = "liked"; signal(e, "liked"); S.todos.push({ id:uid(), title:e.title, when:e.when || "", where:e.where || "", done:false }); save(); render(); toast("Added to This week"); break; }
+  case "passAsk": passing = id; render(); break;
+  case "pass": { const e = eventById(id); if (!e) break; const reason = b.dataset.own ? val("why-" + id).trim() : (b.dataset.r || ""); S.answered[id] = "passed"; signal(e, "passed", reason); passing = null; save(); render(); toast("Noted. You'll see less like this."); break; }
+  case "export": exportData(); break;
+  case "startOver": confirmReset = true; render(); window.scrollTo(0,0); break;
+  case "resetNo": confirmReset = false; render(); break;
+  case "resetYes": confirmReset = false; editLoc = false; editing.clear(); S = fresh(); save(); render(); window.scrollTo(0,0); break;
+  }
+});
+document.addEventListener("keydown", e => {
+  const m = { ownInt:"addInt", ownProud:"addProud", newTodo:"addTodo", newMoment:"addMoment", newList:"addList", locEdit:"locSave" }[e.target.id];
+  if (e.key === "Enter" && m){ e.preventDefault(); document.querySelector(`[data-a="${m}"]`)?.click(); }
+});
+
+render();
+if (S.step === "app") loadCity();
+}

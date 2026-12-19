@@ -6,7 +6,7 @@ People keep **Milestones** (a reverse bucket list of things they're proud of), a
 
 ## How it works
 
-- **Everything personal stays on the device.** The Living list, Moments, interests and likes and dislikes are saved in the browser's `localStorage`. Nothing personal is sent anywhere. People can export and import their data as a backup.
+- **Everything personal stays on the device.** Milestones, Moments, Maybes, interests and likes and dislikes are saved in the browser's `localStorage`. Nothing personal is sent anywhere unless the person chooses an AI feature. People can export and import their data as a backup.
 - **Daily picks come from one shared file per city.** `events/<city>.json` holds the week's events for a city. The app picks five for each person on their own device, based on their interests and what they added or passed on (with reasons). One pick is a gentle stretch.
 - **No build step.** Plain HTML, CSS and JavaScript, so it can be hosted for free on GitHub Pages.
 

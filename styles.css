@@ -128,3 +128,9 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
 .file-label{display:inline-flex;align-items:center;justify-content:center}
 .file-label input{position:absolute;width:1px;height:1px;opacity:0}
 .foot{padding-top:8px;border-top:1px solid var(--line)}
+
+.citybox{position:relative}
+.citylist{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:280px;overflow:auto;padding:4px}
+.cityopt{display:block;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:none;border:0;border-radius:8px;padding:10px 12px;cursor:pointer}
+.cityopt:hover,.cityopt.on{background:var(--accent-soft,rgba(47,93,80,.1))}
+.cityempty{padding:10px 12px;margin:0}

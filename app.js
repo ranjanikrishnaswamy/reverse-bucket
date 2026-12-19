@@ -266,7 +266,11 @@ function readCity(id){
   if (ch && ch.label === typed){ S.loc = ch.label; S.geo = { lat:ch.lat, lon:ch.lon }; }
   else if (typed === S.loc) return true;
   else if ((geo.results[id] || []).length){ toast("Choose your city from the list"); showList(id); document.getElementById(id)?.focus(); return false; }
-  else { S.loc = typed; S.geo = null; }
+  else {
+    // City lookup unavailable: still match a covered city typed by name.
+    const t = typed.toLowerCase(), known = CITIES.find(c => t.startsWith(c.label.split(",")[0].toLowerCase()) && (!t.includes(",") || t.includes(c.label.split(",")[1]?.trim().toLowerCase() || "")));
+    S.loc = known ? known.label : typed; S.geo = known ? { lat:known.lat, lon:known.lon } : null;
+  }
   const c = nearestCity(S.geo); S.cityId = c ? c.id : "other";
   return true;
 }

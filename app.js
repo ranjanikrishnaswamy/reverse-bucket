@@ -33,6 +33,14 @@ const PROMPTS = ["A trip I took","A show or concert I saw","Something I learned"
 let confirmReset = false, editLoc = false, editInterests = false, showAllIdeas = false, passing = null, importMsg = "";
 const editing = new Set();
 let city = { slug: "", data: null, error: "" };
+let ideas = null; // everyday ideas (ideas.json), mixed into picks
+const IDEA_REST_DAYS = 28; // an idea isn't shown again for this many days
+async function loadIdeas(){
+  if (ideas) return;
+  try { const r = await fetch("ideas.json", { cache:"no-cache" }); const d = await r.json(); ideas = (d.ideas || []).map(i => Object.assign({ isIdea:true }, i)); }
+  catch(e) { ideas = []; }
+  if (S.step === "app" && S.tab === "now") render();
+}
 
 /* ---------- State ---------- */
 function fresh(){ return { step:"welcome", name:"", loc:"", cityId:"", interests:[], exp:[], words:"", tab:"list", todos:[], picks:{date:"",ids:[]}, answered:{}, signals:{liked:[],passed:[]}, example:false }; }
@@ -81,8 +89,9 @@ function splitWords(text){
 /* ---------- Events and picks ---------- */
 function citySlug(loc){ return String(loc || "").split(",")[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 async function loadCity(){
+  loadIdeas();
   const slug = cityLabel(S.cityId) ? S.cityId : "";
-  if (!slug && S.loc){ city = { slug:"", data:null, error:"missing" }; return; }
+  if (!slug && S.loc){ city = { slug:"", data:null, error:"missing" }; if (S.step === "app" && S.tab === "now") render(); return; }
   if (!slug){ city = { slug:"", data:null, error:"" }; return; }
   if (city.slug === slug && (city.data || city.error)) return;
   city = { slug, data:null, error:"" };
@@ -117,23 +126,47 @@ function score(ev){
 }
 function eligible(ev){
   if (!ev || !ev.id || !ev.title || S.answered[ev.id]) return false;
-  if (ev.start){ const d = new Date(ev.start); const now = new Date(); now.setHours(0,0,0,0); const end = new Date(now); end.setDate(end.getDate() + 8); if (d < now || d > end) return false; }
+  if (daysSince((S.shown || {})[ev.title.toLowerCase()]) < 6) return false;
+  if (ev.start){ const d = new Date(ev.start), last = ev.end ? new Date(ev.end) : d, now = new Date(); now.setHours(0,0,0,0); const end = new Date(now); end.setDate(end.getDate() + 8); if (last < now || d > end) return false; }
   const t = ev.title.toLowerCase();
   if (S.todos.some(x => x.title.toLowerCase() === t)) return false;
   if (S.signals.passed.some(p => p.reason === "Already done it" && (p.title.toLowerCase() === t || (p.venue && p.venue === ev.venue)))) return false;
   return true;
 }
+const daysSince = k => k ? Math.floor((new Date(todayKey()) - new Date(k)) / 864e5) : 1e9;
+function ideaOk(i){
+  const log = (S.ideaLog || {})[i.id];
+  if (log && log.ans === "passed" && (log.reason === "Not my thing" || log.reason === "Already done it")) return false;
+  if (log && daysSince(log.last) < IDEA_REST_DAYS) return false;
+  return !S.todos.some(x => x.title.toLowerCase() === i.title.toLowerCase());
+}
+function allItems(){ return [...((city.data && city.data.events) || []), ...(ideas || [])]; }
+function itemById(id){ return allItems().find(e => e.id === id); }
+function isAnswered(p){ return p.isIdea ? !!S.answered[p.id + "@" + S.picks.date] : !!S.answered[p.id]; }
+function pickVaried(pool, n, chosen = []){
+  const out = [], kinds = new Set(chosen.map(e => e.kind));
+  for (const e of pool){ if (out.length >= n) break; if (!kinds.has(e.kind)){ out.push(e); kinds.add(e.kind); } }
+  for (const e of pool){ if (out.length >= n) break; if (!out.includes(e)) out.push(e); }
+  return out;
+}
 function todaysPicks(){
-  if (!city.data) return [];
-  const byId = new Map(city.data.events.map(e => [e.id, e]));
-  if (S.picks.date === todayKey()) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
-  const pool = city.data.events.filter(eligible).sort((a,b) => score(b) - score(a));
-  const chosen = [], kinds = new Set();
-  for (const e of pool){ if (chosen.length >= 4) break; if (!kinds.has(e.kind) || pool.length < 8){ chosen.push(e); kinds.add(e.kind); } }
-  for (const e of pool){ if (chosen.length >= 4) break; if (!chosen.includes(e)) chosen.push(e); }
-  const stretch = pool.find(e => !chosen.includes(e) && interestHits(e) === 0 && score(e) >= 0) || pool.find(e => !chosen.includes(e));
-  if (stretch){ stretch._stretch = true; chosen.push(stretch); }
-  S.picks = { date:todayKey(), ids:chosen.map(e => e.id), stretch:stretch ? stretch.id : "" };
+  const byId = new Map(allItems().map(e => [e.id, e]));
+  if (S.picks.date === todayKey() && S.picks.v === 2) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
+  const events = ((city.data && city.data.events) || []).filter(eligible).sort((a,b) => score(b) - score(a));
+  const ideaPool = (ideas || []).filter(ideaOk).sort((a,b) => score(b) - score(a));
+  let chosen = [], stretch = null;
+  if (events.length){
+    chosen = pickVaried(events, 2);
+    stretch = events.find(e => !chosen.includes(e) && interestHits(e) === 0 && score(e) >= 0) || events.find(e => !chosen.includes(e));
+    if (stretch) chosen.push(stretch);
+  }
+  chosen = chosen.concat(pickVaried(ideaPool, 5 - chosen.length, chosen));
+  S.ideaLog = S.ideaLog || {};
+  S.shown = S.shown || {};
+  chosen.filter(e => !e.isIdea).forEach(e => { S.shown[e.title.toLowerCase()] = todayKey(); });
+  for (const k of Object.keys(S.shown)) if (daysSince(S.shown[k]) > 30) delete S.shown[k];
+  chosen.filter(e => e.isIdea).forEach(e => { S.ideaLog[e.id] = Object.assign({}, S.ideaLog[e.id], { last:todayKey() }); });
+  S.picks = { v:2, date:todayKey(), ids:chosen.map(e => e.id), stretch:stretch ? stretch.id : "" };
   save();
   return chosen;
 }
@@ -408,15 +441,20 @@ function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("h
     <div class="pills">${REASONS.map(r => `<button class="pill sm" data-a="pass" data-id="${id}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div>
     <div class="inline"><input type="text" id="why-${id}" placeholder="Or say why in your own words" aria-label="Why it's not for you"><button class="btn small ghost" data-a="pass" data-id="${id}" data-own="1">Save</button></div>
     <button class="btn link" data-a="pass" data-id="${id}" style="align-self:flex-start">Skip</button></div>` : "";
-  return `<div class="card pick"><h3>${esc(p.title)}</h3><p class="meta">${esc([p.when, p.where].filter(Boolean).join(" · "))}</p>
+  const fmtEnd = p.end && String(p.end).slice(0,10) !== String(p.start || "").slice(0,10) && !/through|until|thru|daily|–|to /i.test(p.when || "") ? "Runs through " + new Date(String(p.end).slice(0,10) + "T12:00:00").toLocaleDateString(undefined, { month:"short", day:"numeric" }) : "";
+  const chips = [p.isIdea ? "Idea" : "", (!p.isIdea && p.price) ? String(p.price).slice(0,24) : p.cost === "free" ? "Free" : p.cost === "paid" ? (p.isIdea ? "Costs a little" : "Paid") : "", p.isIdea ? (p.social === "social" ? "With others" : "On your own") : ""].filter(Boolean);
+  return `<div class="card pick${p.isIdea ? " idea" : ""}"><h3>${esc(p.title)}</h3>${p.isIdea ? "" : `<p class="meta">${esc([p.when, fmtEnd, p.where].filter(Boolean).join(" · "))}</p>`}
+  <div class="chips">${chips.map(c => `<span class="chip${/^free/i.test(c) ? " free" : ""}">${esc(c)}</span>`).join("")}</div>
   ${S.picks.stretch === p.id ? `<p class="hint">Something a little new for you.</p>` : ""}
   <div class="row"><button class="btn small" data-a="like" data-id="${id}">Add to my maybes</button>${passing === p.id ? "" : `<button class="btn small ghost" data-a="passAsk" data-id="${id}">Not for me</button>`}${u ? `<a class="btn link" href="${esc(u)}" target="_blank" rel="noopener">Details</a>` : ""}</div>${why}</div>`; }
 function picksBlock(){
-  if (!S.loc) return `<p class="hint">Add your city to see things to do near you.</p>`;
-  if (!city.data && !city.error) return `<p class="hint">Loading today's picks...</p>`;
-  if (city.error) return `<p class="hint">Picks aren't available in ${esc(S.loc)} yet. Right now they cover ${esc(CITIES.map(c => c.name).join(" and "))}. More places are coming.</p>`;
-  const all = todaysPicks(); const open = all.filter(e => !S.answered[e.id]);
-  return `${city.data.sample ? `<p class="sample">These are sample events until the daily event job runs.</p>` : (city.data.updated ? `<p class="hint">Updated ${esc(city.data.updated)}</p>` : "")}
+  const waiting = (S.loc && !city.data && !city.error) || ideas === null;
+  if (waiting) return `<p class="hint">Loading today's picks...</p>`;
+  const all = todaysPicks(); const open = all.filter(e => !isAnswered(e));
+  const noEvents = !S.loc ? `<p class="hint">Add your city to get events near you. Until then, here are a few ideas.</p>`
+    : city.error ? `<p class="hint">Event picks aren't in ${esc(S.loc)} yet (right now they cover ${esc(CITIES.map(c => c.name).join(" and "))}). Here are a few ideas for now.</p>`
+    : (city.data && city.data.sample) ? `<p class="sample">Events here are samples until the daily event job runs.</p>` : (city.data && city.data.updated ? `<p class="hint">Events updated ${esc(city.data.updated)}</p>` : "");
+  return `${noEvents}
   ${open.map(pickCard).join("")}
   <div class="card done stack"><h3>${open.length ? "That's the whole list. No more scrolling." : "That's it for today. Go live."}</h3><p class="hint">New picks arrive tomorrow, shaped by your interests and what you added or passed on.</p></div>`; }
 function dataBlock(){ return `<div class="stack foot"><h3>Your data</h3><p class="hint">Everything is saved only in this browser. Export a copy now and then so you never lose it.</p>
@@ -440,7 +478,11 @@ function render(){
   nav.innerHTML = `<div class="nav-in">${TABS.map(([k,l]) => `<button class="tab ${S.tab === k ? "on" : ""}" data-a="tab" data-k="${k}" ${S.tab === k ? 'aria-current="page"' : ""}><i></i>${l}</button>`).join("")}</div>`;
 }
 function go(step){ S.step = step; save(); render(); window.scrollTo(0,0); }
-function eventById(id){ return city.data && city.data.events.find(e => e.id === id); }
+function eventById(id){ return itemById(id); }
+function markAnswer(e, ans, reason){
+  if (e.isIdea){ S.answered[e.id + "@" + S.picks.date] = ans; S.ideaLog = S.ideaLog || {}; S.ideaLog[e.id] = { last:todayKey(), ans, reason:reason || "" }; }
+  else S.answered[e.id] = ans;
+}
 
 /* ---------- Export and import ---------- */
 function exportData(){
@@ -526,9 +568,9 @@ document.addEventListener("click", ev => {
   case "editDone": editing.delete(id); save(); render(); break;
   case "locOpen": editLoc = !editLoc; render(); document.getElementById("locEdit")?.focus(); break;
   case "locSave": { if (readCity("locEdit")){ S.picks = { date:"", ids:[] }; editLoc = false; city = { slug:"", data:null, error:"" }; save(); render(); loadCity(); } break; }
-  case "like": { const e = eventById(id); if (!e) break; S.answered[id] = "liked"; signal(e, "liked"); S.todos.push({ id:uid(), title:e.title, when:e.when || "", where:e.where || "", done:false }); save(); render(); toast("Added to your maybes"); break; }
+  case "like": { const e = eventById(id); if (!e) break; markAnswer(e, "liked"); signal(e, "liked"); S.todos.push({ id:uid(), title:e.title, when:e.when || "", where:e.where || "", done:false }); save(); render(); toast("Added to your maybes"); break; }
   case "passAsk": passing = id; render(); break;
-  case "pass": { const e = eventById(id); if (!e) break; const reason = b.dataset.own ? val("why-" + id).trim() : (b.dataset.r || ""); S.answered[id] = "passed"; signal(e, "passed", reason); passing = null; save(); render(); toast("Noted. You'll see less like this."); break; }
+  case "pass": { const e = eventById(id); if (!e) break; const reason = b.dataset.own ? val("why-" + id).trim() : (b.dataset.r || ""); markAnswer(e, "passed", reason); signal(e, "passed", reason); passing = null; save(); render(); toast("Noted. You'll see less like this."); break; }
   case "export": exportData(); break;
   case "startOver": confirmReset = true; render(); window.scrollTo(0,0); break;
   case "resetNo": confirmReset = false; render(); break;

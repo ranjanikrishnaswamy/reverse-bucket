@@ -150,3 +150,8 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
 .story-card{background:var(--surface)}
 .optin{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--muted);cursor:pointer}
 .optin input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;padding:3px 9px;border-radius:999px;background:var(--line);color:var(--muted)}
+.chip.free{background:var(--accent-soft);color:var(--accent)}
+.pick.idea{background:var(--surface)}

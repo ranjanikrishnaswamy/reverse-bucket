@@ -9,6 +9,9 @@ const INTERESTS = ["Dance","Singing","Live music","Theater","Museums and art","C
 const IDEAS = ["Learned to swim","Ran a race","Traveled somewhere on my own","Learned a new language","Performed on stage","Raised a child","Kept a friendship for decades","Changed careers","Moved to a new city","Lived in another country","Started my own business","Went back to school","Volunteered","Cared for someone who needed me","Taught someone a skill","Made something with my hands","Finished something really hard","Got through a hard time","Started over","Learned to drive","Climbed a mountain","Learned an instrument I love","Planted a garden","Hosted a big family meal","Stood up for something I believe in","Helped a friend through something big"];
 const REASONS = ["Not my thing","Too far","Bad timing","Too expensive","Already done it","Not this week"];
 const STEPS = ["welcome","interests","proud"];
+// Cities with a daily events file (events/<id>.json). Add a line here when a city is added.
+const CITIES = [{ id:"san-francisco", label:"San Francisco, California, USA" }];
+const cityLabel = id => (CITIES.find(c => c.id === id) || {}).label || "";
 const TABS = [["list","Living list"],["moments","Moments"],["now","Now"]];
 const KEY = "living-list-v1";
 const THIS_YEAR = new Date().getFullYear();
@@ -19,7 +22,7 @@ const editing = new Set();
 let city = { slug: "", data: null, error: "" };
 
 /* ---------- State ---------- */
-function fresh(){ return { step:"welcome", name:"", loc:"", interests:[], exp:[], words:"", tab:"list", todos:[], picks:{date:"",ids:[]}, answered:{}, signals:{liked:[],passed:[]}, example:false }; }
+function fresh(){ return { step:"welcome", name:"", loc:"", cityId:"", interests:[], exp:[], words:"", tab:"list", todos:[], picks:{date:"",ids:[]}, answered:{}, signals:{liked:[],passed:[]}, example:false }; }
 function load(){
   try { const t = localStorage.getItem(KEY); if (t) return normalize(JSON.parse(t)); } catch(e) {}
   return fresh();
@@ -33,6 +36,8 @@ function normalize(o){
   s.interests = Array.isArray(s.interests) ? s.interests : [];
   s.signals = { liked: (s.signals && s.signals.liked) || [], passed: (s.signals && s.signals.passed) || [] };
   s.answered = s.answered || {};
+  if (s.cityId === undefined || s.cityId === null || s.cityId === ""){ const g = citySlug(s.loc); s.cityId = CITIES.some(c => c.id === g) ? g : (s.loc ? "other" : ""); }
+  if (cityLabel(s.cityId)) s.loc = cityLabel(s.cityId);
   s.picks = s.picks && Array.isArray(s.picks.ids) ? s.picks : { date:"", ids:[] };
   return s;
 }
@@ -63,7 +68,8 @@ function splitWords(text){
 /* ---------- Events and picks ---------- */
 function citySlug(loc){ return String(loc || "").split(",")[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 async function loadCity(){
-  const slug = citySlug(S.loc);
+  const slug = cityLabel(S.cityId) ? S.cityId : "";
+  if (!slug && S.loc){ city = { slug:"", data:null, error:"missing" }; return; }
   if (!slug){ city = { slug:"", data:null, error:"" }; return; }
   if (city.slug === slug && (city.data || city.error)) return;
   city = { slug, data:null, error:"" };
@@ -127,7 +133,7 @@ function signal(ev, k, reason){
 
 /* ---------- Example person ---------- */
 function loadExample(){
-  S = fresh(); S.example = true; S.name = "Maya"; S.loc = "San Francisco, CA";
+  S = fresh(); S.example = true; S.name = "Maya"; S.cityId = "san-francisco"; S.loc = cityLabel("san-francisco");
   S.interests = ["Singing","Running","Hiking and outdoors","Volunteering","Food and dining"];
   [["Raised a child",""],["Kept a friendship for decades","Dana and I have been friends since we were nine."],["Ran a race","A half marathon at 44. I couldn't run a mile when I started."],["Changed careers",""],["Moved to a new city",""]].forEach(([t,n]) => addMoment(t, { list:true, note:n, year:null }));
   addMoment("Sang a solo at the winter choir concert", { year:THIS_YEAR - 1 });
@@ -142,11 +148,20 @@ function progress(){ const i = STEPS.indexOf(S.step); return `<div class="progre
 function vWelcome(){ return `<div class="stack-lg">${progress()}
   <div class="stack"><h1>Let's start with your story.</h1><p class="lede">A quiet place to remember what you've done and find a few good things to do next. Everything stays on this device.</p></div>
   <div class="stack"><label for="name">What should I call you?</label><input type="text" id="name" value="${esc(S.name)}" placeholder="Your first name" autocomplete="given-name"></div>
-  <div class="stack" style="gap:8px"><label for="loc">Where do you live?</label><input type="text" id="loc" value="${esc(S.loc)}" placeholder="City, for example San Francisco" autocomplete="address-level2"><p class="hint">Used only to show things to do near you.</p></div>
+  <div class="stack" style="gap:8px"><label for="loc">Where do you live?</label>${cityPicker("loc")}<p class="hint">Used only to show things to do near you.</p></div>
   <button class="btn full" data-a="begin">Begin</button>
   <div class="stack" style="gap:6px"><button class="btn ghost full" data-a="example">Try it with an example person</button><p class="hint">Fills in a made-up person so you can look around.</p></div></div>`; }
 function interestPills(){ return `<div class="pills">${[...INTERESTS, ...S.interests.filter(v => !INTERESTS.includes(v))].map(v => { const on = S.interests.includes(v); return `<button class="pill sm ${on ? "on" : ""}" data-a="toggleInt" data-v="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`; }).join("")}</div>
   <div class="inline"><input type="text" id="ownInt" placeholder="Something else you're into" aria-label="Add your own interest"><button class="btn small ghost" data-a="addInt">Add</button></div>`; }
+function cityPicker(id){ const other = S.cityId === "other";
+  return `<select id="${id}" data-other="${id}-other" aria-label="Your city"><option value="" ${S.cityId ? "" : "selected"} disabled>Choose your city</option>
+  ${CITIES.map(c => `<option value="${c.id}" ${S.cityId === c.id ? "selected" : ""}>${esc(c.label)}</option>`).join("")}
+  <option value="other" ${other ? "selected" : ""}>Somewhere else</option></select>
+  <input type="text" id="${id}-other" value="${other ? esc(S.loc) : ""}" placeholder="City, state or region, country" aria-label="Your city" ${other ? "" : "hidden"}>`; }
+function readCity(id){ const v = val(id); if (!v) return false;
+  if (v === "other"){ const t = val(id + "-other").trim(); if (!t){ toast("Type your city"); document.getElementById(id + "-other")?.focus(); return false; } S.cityId = "other"; S.loc = t; }
+  else { S.cityId = v; S.loc = cityLabel(v); }
+  return true; }
 function vInterests(){ return `<div class="stack-lg">${progress()}
   <div class="stack"><p class="eyebrow">Your interests</p><h2>What are you into these days?</h2><p class="lede">Pick as many as you like. They shape the things you'll be offered to try, and you can change them anytime.</p></div>
   ${interestPills()}
@@ -204,7 +219,7 @@ function weekBlock(){ const open = S.todos.filter(t => !t.done), done = S.todos.
   <div class="inline"><input type="text" id="newTodo" placeholder="Add something to this week" aria-label="Add something to this week"><button class="btn small" data-a="addTodo">Add</button></div>
   ${done.length ? `<hr><p class="eyebrow">Done this week, saved to Moments</p><ul class="todos">${done.map(todoRow).join("")}</ul>` : ""}</div></div>`; }
 function locLine(){ return `<div class="row" style="justify-content:space-between"><p class="hint">Near ${esc(S.loc || "(no location yet)")}</p><button class="btn link" data-a="locOpen">${S.loc ? "Change" : "Add location"}</button></div>
-  ${editLoc ? `<div class="inline"><input type="text" id="locEdit" value="${esc(S.loc)}" placeholder="City"><button class="btn small" data-a="locSave">Save</button></div>` : ""}`; }
+  ${editLoc ? `<div class="stack" style="gap:8px">${cityPicker("locEdit")}<button class="btn small" data-a="locSave" style="align-self:flex-start">Save</button></div>` : ""}`; }
 function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("https://") ? p.url : ""; const id = esc(p.id);
   const why = passing === p.id ? `<div class="ask"><p>What made it not for you? This helps tomorrow's picks.</p>
     <div class="pills">${REASONS.map(r => `<button class="pill sm" data-a="pass" data-id="${id}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div>
@@ -216,7 +231,7 @@ function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("h
 function picksBlock(){
   if (!S.loc) return `<p class="hint">Add your city to see things to do near you.</p>`;
   if (!city.data && !city.error) return `<p class="hint">Loading today's picks...</p>`;
-  if (city.error) return `<p class="hint">Picks aren't available for ${esc(S.loc)} yet. For now they cover San Francisco.</p>`;
+  if (city.error) return `<p class="hint">Picks aren't available in ${esc(S.loc)} yet. Right now they cover ${esc(CITIES.map(c => c.label.split(",")[0]).join(", "))}. More places are coming.</p>`;
   const all = todaysPicks(); const open = all.filter(e => !S.answered[e.id]);
   return `${city.data.sample ? `<p class="sample">These are sample events until the daily event job runs.</p>` : (city.data.updated ? `<p class="hint">Updated ${esc(city.data.updated)}</p>` : "")}
   ${open.map(pickCard).join("")}
@@ -273,13 +288,16 @@ document.addEventListener("input", ev => {
   if (k === "y-" && e){ const y = parseInt(t.value, 10); if (y > 1900 && y <= THIS_YEAR + 1){ e.year = y; save(); } }
   if (t.id === "words"){ S.words = t.value; save(); }
 });
-document.addEventListener("change", ev => { if (ev.target.id === "importFile" && ev.target.files && ev.target.files[0]) importData(ev.target.files[0]); });
+document.addEventListener("change", ev => {
+  const o = ev.target.dataset && ev.target.dataset.other;
+  if (o){ const box = document.getElementById(o); if (box){ box.hidden = ev.target.value !== "other"; if (!box.hidden) box.focus(); } }
+  if (ev.target.id === "importFile" && ev.target.files && ev.target.files[0]) importData(ev.target.files[0]); });
 
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-a]"); if (!b) return;
   const a = b.dataset.a, id = b.dataset.id;
   switch (a){
-  case "begin": S.name = val("name").trim(); S.loc = val("loc").trim(); S.example = false; go("interests"); break;
+  case "begin": S.name = val("name").trim(); readCity("loc"); S.example = false; city = { slug:"", data:null, error:"" }; go("interests"); break;
   case "example": loadExample(); break;
   case "back": { const i = STEPS.indexOf(S.step); go(STEPS[Math.max(0, i - 1)]); break; }
   case "next": { const i = STEPS.indexOf(S.step); go(STEPS[i + 1]); break; }
@@ -309,7 +327,7 @@ document.addEventListener("click", ev => {
   case "editOpen": editing.add(id); render(); document.getElementById("t-" + id)?.focus(); break;
   case "editDone": editing.delete(id); save(); render(); break;
   case "locOpen": editLoc = !editLoc; render(); document.getElementById("locEdit")?.focus(); break;
-  case "locSave": { const l = val("locEdit").trim(); if (l){ S.loc = l; S.picks = { date:"", ids:[] }; editLoc = false; save(); render(); loadCity(); } break; }
+  case "locSave": { if (readCity("locEdit")){ S.picks = { date:"", ids:[] }; editLoc = false; city = { slug:"", data:null, error:"" }; save(); render(); loadCity(); } break; }
   case "like": { const e = eventById(id); if (!e) break; S.answered[id] = "liked"; signal(e, "liked"); S.todos.push({ id:uid(), title:e.title, when:e.when || "", where:e.where || "", done:false }); save(); render(); toast("Added to This week"); break; }
   case "passAsk": passing = id; render(); break;
   case "pass": { const e = eventById(id); if (!e) break; const reason = b.dataset.own ? val("why-" + id).trim() : (b.dataset.r || ""); S.answered[id] = "passed"; signal(e, "passed", reason); passing = null; save(); render(); toast("Noted. You'll see less like this."); break; }

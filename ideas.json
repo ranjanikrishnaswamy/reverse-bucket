@@ -1,0 +1,727 @@
+{
+ "note": "Everyday ideas mixed into daily picks alongside events. Not tied to a city.",
+ "ideas": [
+  {
+   "id": "idea-have-a-long-meal-with-a-friend-you-haven",
+   "title": "Have a long meal with a friend you haven't seen in a while",
+   "kind": "food",
+   "tags": [
+    "food and dining"
+   ],
+   "cost": "paid",
+   "social": "social"
+  },
+  {
+   "id": "idea-call-someone-you-miss-just-to-catch-up",
+   "title": "Call someone you miss, just to catch up",
+   "kind": "connection",
+   "tags": [],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-write-a-thank-you-note-to-someone-who-he",
+   "title": "Write a thank-you note to someone who helped you",
+   "kind": "connection",
+   "tags": [
+    "writing"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-cook-a-dish-from-your-childhood",
+   "title": "Cook a dish from your childhood",
+   "kind": "cooking",
+   "tags": [
+    "cooking"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-invite-a-neighbor-over-for-tea",
+   "title": "Invite a neighbor over for tea",
+   "kind": "connection",
+   "tags": [
+    "food and dining"
+   ],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-try-a-cafe-you-ve-walked-past-a-hundred",
+   "title": "Try a cafe you've walked past a hundred times",
+   "kind": "food",
+   "tags": [
+    "food and dining"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-host-a-potluck-where-everyone-brings-a-f",
+   "title": "Host a potluck where everyone brings a family recipe",
+   "kind": "cooking",
+   "tags": [
+    "cooking",
+    "food and dining"
+   ],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-bake-something-and-give-half-of-it-away",
+   "title": "Bake something and give half of it away",
+   "kind": "cooking",
+   "tags": [
+    "cooking"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-try-a-recipe-from-a-cuisine-you-ve-never",
+   "title": "Try a recipe from a cuisine you've never cooked",
+   "kind": "cooking",
+   "tags": [
+    "cooking"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-go-to-a-farmers-market-and-cook-with-wha",
+   "title": "Go to a farmers market and cook with what you find",
+   "kind": "food",
+   "tags": [
+    "cooking",
+    "food and dining"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-book-a-massage",
+   "title": "Book a massage",
+   "kind": "care",
+   "tags": [
+    "meditation"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-take-a-long-bath-with-no-phone",
+   "title": "Take a long bath with no phone",
+   "kind": "care",
+   "tags": [
+    "meditation"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-go-to-bed-an-hour-early-on-purpose",
+   "title": "Go to bed an hour early, on purpose",
+   "kind": "care",
+   "tags": [],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-spend-a-morning-at-a-spa-or-bathhouse",
+   "title": "Spend a morning at a spa or bathhouse",
+   "kind": "care",
+   "tags": [
+    "meditation"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-take-a-slow-walk-with-no-destination",
+   "title": "Take a slow walk with no destination",
+   "kind": "outdoors",
+   "tags": [
+    "hiking and outdoors"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-watch-the-sunrise-somewhere-with-a-view",
+   "title": "Watch the sunrise somewhere with a view",
+   "kind": "outdoors",
+   "tags": [
+    "hiking and outdoors",
+    "photography"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-watch-the-sunset-from-a-hill-or-the-wate",
+   "title": "Watch the sunset from a hill or the water",
+   "kind": "outdoors",
+   "tags": [
+    "hiking and outdoors"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-go-for-a-hike-on-a-trail-you-haven-t-don",
+   "title": "Go for a hike on a trail you haven't done",
+   "kind": "outdoors",
+   "tags": [
+    "hiking and outdoors"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-hike-with-a-friend-and-bring-a-picnic",
+   "title": "Hike with a friend and bring a picnic",
+   "kind": "outdoors",
+   "tags": [
+    "hiking and outdoors",
+    "food and dining"
+   ],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-have-a-picnic-in-a-park",
+   "title": "Have a picnic in a park",
+   "kind": "outdoors",
+   "tags": [
+    "food and dining",
+    "hiking and outdoors"
+   ],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-swim-in-the-ocean-a-lake-or-a-pool",
+   "title": "Swim in the ocean, a lake or a pool",
+   "kind": "fitness",
+   "tags": [
+    "fitness"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-ride-a-bike-somewhere-you-d-usually-driv",
+   "title": "Ride a bike somewhere you'd usually drive",
+   "kind": "fitness",
+   "tags": [
+    "fitness",
+    "hiking and outdoors"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-go-stargazing-away-from-city-lights",
+   "title": "Go stargazing away from city lights",
+   "kind": "outdoors",
+   "tags": [
+    "hiking and outdoors",
+    "photography"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-spend-an-hour-in-a-botanical-garden",
+   "title": "Spend an hour in a botanical garden",
+   "kind": "outdoors",
+   "tags": [
+    "gardening",
+    "hiking and outdoors"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-plant-something-you-can-watch-grow",
+   "title": "Plant something you can watch grow",
+   "kind": "gardening",
+   "tags": [
+    "gardening"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-run-a-route-you-ve-never-run",
+   "title": "Run a route you've never run",
+   "kind": "running",
+   "tags": [
+    "running",
+    "fitness"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-do-a-short-stretch-or-yoga-session-at-ho",
+   "title": "Do a short stretch or yoga session at home",
+   "kind": "yoga",
+   "tags": [
+    "yoga",
+    "fitness"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-try-a-dance-video-in-your-living-room",
+   "title": "Try a dance video in your living room",
+   "kind": "dance",
+   "tags": [
+    "dance",
+    "fitness"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-sit-in-silence-for-ten-minutes",
+   "title": "Sit in silence for ten minutes",
+   "kind": "meditation",
+   "tags": [
+    "meditation"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-spend-an-afternoon-in-a-museum-you-haven",
+   "title": "Spend an afternoon in a museum you haven't visited",
+   "kind": "museum",
+   "tags": [
+    "museums and art"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-sketch-something-you-see-every-day",
+   "title": "Sketch something you see every day",
+   "kind": "crafts",
+   "tags": [
+    "crafts and making",
+    "museums and art"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-make-something-with-your-hands-a-card-a",
+   "title": "Make something with your hands: a card, a candle, a clay pot",
+   "kind": "crafts",
+   "tags": [
+    "crafts and making"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-take-photos-on-a-walk-around-your-neighb",
+   "title": "Take photos on a walk around your neighborhood",
+   "kind": "photography",
+   "tags": [
+    "photography"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-print-a-few-favorite-photos-and-put-them",
+   "title": "Print a few favorite photos and put them somewhere you'll see them",
+   "kind": "photography",
+   "tags": [
+    "photography"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-visit-a-library-and-leave-with-something",
+   "title": "Visit a library and leave with something unexpected",
+   "kind": "books",
+   "tags": [
+    "books and reading"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-read-in-a-park-for-an-hour",
+   "title": "Read in a park for an hour",
+   "kind": "books",
+   "tags": [
+    "books and reading"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-reread-a-book-you-loved-years-ago",
+   "title": "Reread a book you loved years ago",
+   "kind": "books",
+   "tags": [
+    "books and reading"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-start-a-book-someone-recommended-to-you",
+   "title": "Start a book someone recommended to you",
+   "kind": "books",
+   "tags": [
+    "books and reading"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-write-a-page-about-a-day-you-never-want",
+   "title": "Write a page about a day you never want to forget",
+   "kind": "writing",
+   "tags": [
+    "writing"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-write-down-three-things-that-went-well-t",
+   "title": "Write down three things that went well this week",
+   "kind": "writing",
+   "tags": [
+    "writing",
+    "meditation"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-listen-to-a-whole-album-start-to-finish",
+   "title": "Listen to a whole album start to finish, doing nothing else",
+   "kind": "music",
+   "tags": [
+    "live music"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-make-a-playlist-of-songs-from-one-year-o",
+   "title": "Make a playlist of songs from one year of your life",
+   "kind": "music",
+   "tags": [
+    "live music"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-sing-along-loudly-to-a-song-you-love",
+   "title": "Sing along loudly to a song you love",
+   "kind": "singing",
+   "tags": [
+    "singing"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-learn-the-words-to-a-song-in-another-lan",
+   "title": "Learn the words to a song in another language",
+   "kind": "language",
+   "tags": [
+    "singing",
+    "learning a language"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-learn-ten-phrases-in-a-language-you-d-li",
+   "title": "Learn ten phrases in a language you'd like to speak",
+   "kind": "language",
+   "tags": [
+    "learning a language"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-watch-a-classic-film-you-ve-never-seen",
+   "title": "Watch a classic film you've never seen",
+   "kind": "film",
+   "tags": [
+    "film"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-have-a-movie-night-with-friends",
+   "title": "Have a movie night with friends",
+   "kind": "film",
+   "tags": [
+    "film"
+   ],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-go-to-a-matinee-by-yourself",
+   "title": "Go to a matinee by yourself",
+   "kind": "film",
+   "tags": [
+    "film"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-spend-an-afternoon-at-a-bookstore-and-bu",
+   "title": "Spend an afternoon at a bookstore and buy one thing",
+   "kind": "books",
+   "tags": [
+    "books and reading"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-plan-a-day-trip-to-a-town-you-ve-never-v",
+   "title": "Plan a day trip to a town you've never visited",
+   "kind": "travel",
+   "tags": [
+    "travel"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-be-a-tourist-in-your-own-city-for-a-day",
+   "title": "Be a tourist in your own city for a day",
+   "kind": "travel",
+   "tags": [
+    "travel",
+    "museums and art"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-take-a-train-or-ferry-somewhere-just-for",
+   "title": "Take a train or ferry somewhere just for the ride",
+   "kind": "travel",
+   "tags": [
+    "travel"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-give-a-few-hours-to-a-cause-you-care-abo",
+   "title": "Give a few hours to a cause you care about",
+   "kind": "volunteering",
+   "tags": [
+    "volunteering"
+   ],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-help-a-neighbor-with-something-they-ve-b",
+   "title": "Help a neighbor with something they've been putting off",
+   "kind": "volunteering",
+   "tags": [
+    "volunteering"
+   ],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-teach-someone-something-you-re-good-at",
+   "title": "Teach someone something you're good at",
+   "kind": "connection",
+   "tags": [
+    "volunteering",
+    "career growth"
+   ],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-have-coffee-with-someone-whose-work-you",
+   "title": "Have coffee with someone whose work you admire",
+   "kind": "career",
+   "tags": [
+    "career growth"
+   ],
+   "cost": "paid",
+   "social": "social"
+  },
+  {
+   "id": "idea-spend-an-hour-learning-something-new-for",
+   "title": "Spend an hour learning something new for work, just because",
+   "kind": "career",
+   "tags": [
+    "career growth",
+    "tech and startups"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-try-an-online-class-in-something-unrelat",
+   "title": "Try an online class in something unrelated to your job",
+   "kind": "learning",
+   "tags": [
+    "career growth",
+    "writing"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-play-a-board-game-or-card-game-with-peop",
+   "title": "Play a board game or card game with people you love",
+   "kind": "connection",
+   "tags": [],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-have-dinner-with-your-phone-in-another-r",
+   "title": "Have dinner with your phone in another room",
+   "kind": "connection",
+   "tags": [
+    "food and dining"
+   ],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-look-through-old-photos-and-send-one-to",
+   "title": "Look through old photos and send one to someone in them",
+   "kind": "connection",
+   "tags": [
+    "photography"
+   ],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-take-your-kids-or-a-friend-s-kids-somewh",
+   "title": "Take your kids, or a friend's kids, somewhere they've never been",
+   "kind": "connection",
+   "tags": [
+    "travel"
+   ],
+   "cost": "free",
+   "social": "social"
+  },
+  {
+   "id": "idea-go-dancing-anywhere-with-anyone",
+   "title": "Go dancing, anywhere, with anyone",
+   "kind": "dance",
+   "tags": [
+    "dance"
+   ],
+   "cost": "paid",
+   "social": "social"
+  },
+  {
+   "id": "idea-take-a-single-drop-in-class-in-something",
+   "title": "Take a single drop-in class in something new",
+   "kind": "learning",
+   "tags": [
+    "dance",
+    "yoga",
+    "fitness"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-visit-a-place-that-meant-something-to-yo",
+   "title": "Visit a place that meant something to you years ago",
+   "kind": "travel",
+   "tags": [
+    "travel"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-spend-an-afternoon-fixing-or-making-some",
+   "title": "Spend an afternoon fixing or making something at home",
+   "kind": "crafts",
+   "tags": [
+    "crafts and making"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-tidy-one-drawer-and-enjoy-how-it-feels",
+   "title": "Tidy one drawer and enjoy how it feels",
+   "kind": "care",
+   "tags": [],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-have-breakfast-somewhere-with-a-view",
+   "title": "Have breakfast somewhere with a view",
+   "kind": "food",
+   "tags": [
+    "food and dining"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-try-a-food-you-ve-always-avoided",
+   "title": "Try a food you've always avoided",
+   "kind": "food",
+   "tags": [
+    "food and dining"
+   ],
+   "cost": "paid",
+   "social": "solo"
+  },
+  {
+   "id": "idea-go-to-a-place-of-worship-a-quiet-chapel",
+   "title": "Go to a place of worship, a quiet chapel or a temple, just to sit",
+   "kind": "meditation",
+   "tags": [
+    "meditation"
+   ],
+   "cost": "free",
+   "social": "solo"
+  },
+  {
+   "id": "idea-do-absolutely-nothing-for-an-afternoon-a",
+   "title": "Do absolutely nothing for an afternoon, and let that be enough",
+   "kind": "care",
+   "tags": [
+    "meditation"
+   ],
+   "cost": "free",
+   "social": "solo"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+/*
+  AI helper for the app. Runs as a Cloudflare Worker so the Claude API key
+  never sits in the app itself.
+
+  Setup (Cloudflare dashboard, no command line needed):
+  1. Workers & Pages > Create > Create Worker > Deploy, then "Edit code".
+  2. Replace everything with this file and click Deploy.
+  3. Settings > Variables and Secrets > Add: type Secret, name ANTHROPIC_API_KEY,
+     value = your key from console.anthropic.com. Deploy again.
+  4. Put the worker's address (https://<name>.<you>.workers.dev) in config.js.
+
+  It only answers the app's own pages (ALLOWED_ORIGINS), caps how much text it
+  accepts and how many calls one visitor can make, and stores nothing.
+*/
+
+const ALLOWED_ORIGINS = [
+  "https://ranjanikrishnaswamy.github.io",
+  "http://localhost:8000",
+];
+const STORY_MODEL = "claude-sonnet-5-5";
+const CALENDAR_MODEL = "claude-haiku-5-5";
+const MAX_BODY = 60000;          // bytes of input accepted per call
+const CALLS_PER_HOUR = 30;       // per visitor, per server instance
+
+const hits = new Map();
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get("Origin") || "";
+    const cors = {
+      "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Vary": "Origin",
+    };
+    const reply = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    if (request.method !== "POST") return reply({ error: "Use POST" }, 405);
+    if (!ALLOWED_ORIGINS.includes(origin)) return reply({ error: "Not allowed" }, 403);
+    if (!env.ANTHROPIC_API_KEY) return reply({ error: "The API key isn't set up yet" }, 500);
+
+    const who = request.headers.get("CF-Connecting-IP") || "anon";
+    const now = Date.now(), recent = (hits.get(who) || []).filter(t => now - t < 3600e3);
+    if (recent.length >= CALLS_PER_HOUR) return reply({ error: "Too many requests. Try again later." }, 429);
+    recent.push(now); hits.set(who, recent);
+
+    const text = await request.text();
+    if (text.length > MAX_BODY) return reply({ error: "Too much at once" }, 413);
+    let body;
+    try { body = JSON.parse(text); } catch (e) { return reply({ error: "Bad request" }, 400); }
+
+    const path = new URL(request.url).pathname.replace(/\/+$/, "");
+    try {
+      if (path.endsWith("/story")) return reply(await story(body, env));
+      if (path.endsWith("/calendar")) return reply(await calendar(body, env));
+      return reply({ error: "Not found" }, 404);
+    } catch (e) {
+      return reply({ error: "The AI couldn't answer just now" }, 502);
+    }
+  },
+};
+
+async function claude(env, model, system, user, maxTokens) {
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({ model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }] }),
+  });
+  if (!r.ok) throw new Error("api " + r.status);
+  const d = await r.json();
+  return (d.content || []).filter(b => b.type === "text").map(b => b.text).join("").trim();
+}
+
+const clip = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
+const noDashes = s => s.replace(/\s*[\u2013\u2014]\s*/g, ", ").replace(/ ,/g, ",");
+
+/* "Your story so far": a short, warm portrait from what the person kept. */
+async function story(b, env) {
+  const name = clip(b.name, 40);
+  const lines = [];
+  for (const m of (b.milestones || []).slice(0, 40)) lines.push(`Milestone: ${clip(m.title, 120)}${m.note ? ` (${clip(m.note, 300)})` : ""}`);
+  for (const m of (b.moments || []).slice(0, 80)) lines.push(`Moment${m.year ? ` in ${m.year}` : ""}: ${clip(m.title, 120)}${m.note ? ` (${clip(m.note, 200)})` : ""}`);
+  if (b.interests && b.interests.length) lines.push(`Interests: ${(b.interests || []).slice(0, 20).map(x => clip(x, 40)).join(", ")}`);
+  if (!lines.length) return { story: "" };
+
+  const system = `You write "Your story so far" for a private reflection app. The reader is the person themselves. Write a warm, specific portrait of who they are, based only on what they chose to keep.
+Rules:
+- Second person ("You..."), present tense, 3 to 5 sentences, under 110 words, one paragraph.
+- Draw out what their choices say about them: what they value, how they grow, what lights them up. Connect things; don't list them.
+- Use only the facts given. Never invent people, places, feelings or events.
+- Don't count things or turn them into stats (not "you saw 15 shows"). Meaning over numbers.
+- Big and quiet accomplishments matter equally. No grading, no advice, no "keep it up", no clichés like "journey" or "tapestry".
+- Plain words. No em dashes or en dashes; use commas or periods. No quotation marks, no emoji, no title.`;
+  const user = `${name ? `Their name is ${name}.\n` : ""}What they kept:\n${lines.join("\n")}`;
+  return { story: noDashes(await claude(env, STORY_MODEL, system, user, 400)) };
+}
+
+/* Calendar import: choose which past-year events were moments worth keeping. */
+async function calendar(b, env) {
+  const events = (b.events || []).slice(0, 400).map((e, i) => `${i}. ${clip(e.date, 12)} | ${clip(e.title, 100)}${e.where ? ` | ${clip(e.where, 60)}` : ""}${e.days > 1 ? ` | ${Math.round(e.days)} days` : ""}`);
+  if (!events.length) return { picks: [] };
+  const system = `You help someone find the meaningful moments of their past year in their calendar, for a private reflection app.
+Pick the events most likely to be personal moments worth remembering: trips and getaways, performances and shows they went to or gave, celebrations (birthdays, weddings, graduations, reunions), classes or workshops that were special, races and personal bests, volunteering, time with family and friends, firsts.
+Skip work meetings, routine or repeating activities, errands, admin, appointments, medical visits, reminders and placeholders. When unsure, leave it out.
+Reply with JSON only, no other text: {"picks":[{"i":<number from the list>,"title":"<short title>"}]}
+- At most 30 picks, most meaningful first.
+- "title": the event's title, tidied (no emoji, codes or ALL CAPS), under 60 characters. Keep its meaning; add nothing that isn't there.`;
+  const user = `Calendar events from the past year (number. date | title | place | length):\n${events.join("\n")}`;
+  const out = await claude(env, CALENDAR_MODEL, system, user, 2000);
+  const m = out.match(/\{[\s\S]*\}/);
+  let picks = [];
+  try { picks = (JSON.parse(m ? m[0] : out).picks || []); } catch (e) { picks = []; }
+  const seen = new Set();
+  picks = picks.filter(p => Number.isInteger(p.i) && p.i >= 0 && p.i < events.length && !seen.has(p.i) && seen.add(p.i))
+    .slice(0, 30).map(p => ({ i: p.i, title: noDashes(clip(p.title, 80)) }));
+  return { picks };
+}

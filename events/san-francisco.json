@@ -1,199 +1,552 @@
 {
-  "city": "San Francisco, CA",
-  "sample": true,
-  "note": "Sample events only. The daily event job replaces this file with real, verified events.",
+  "city": "San Francisco, California, USA",
+  "updated": "Sat, Dec 19",
   "events": [
     {
-      "id": "s-salsa",
-      "title": "Example: drop-in beginner salsa night",
-      "kind": "dance",
+      "id": "2026-12-19-ferry-plaza-farmers-market",
+      "title": "Ferry Plaza Farmers Market",
+      "when": "Sat, Dec 19, 8 am",
+      "where": "Ferry Building, Embarcadero",
+      "url": "https://foodwise.org/articles/farmers-market-winter-holiday-guide/",
+      "start": "2026-12-19T08:00:00-08:00",
+      "kind": "food",
       "tags": [
-        "dance",
-        "live music"
-      ],
-      "cost": "paid",
-      "time": "evening",
-      "social": "social",
-      "when": "Weekday evenings",
-      "where": "A community dance studio"
-    },
-    {
-      "id": "s-choir",
-      "title": "Example: community choir open rehearsal",
-      "kind": "singing",
-      "tags": [
-        "singing",
-        "live music"
+        "food and dining",
+        "cooking"
       ],
       "cost": "free",
-      "time": "evening",
-      "social": "social",
-      "when": "Weeknights",
-      "where": "A neighborhood church or community center"
+      "time": "morning",
+      "social": "solo",
+      "area": "Embarcadero",
+      "venue": "Ferry Building"
     },
     {
-      "id": "s-museum",
-      "title": "Example: free first-Tuesday museum day",
+      "id": "2026-12-19-presidio-habitat-stewards",
+      "title": "Presidio Habitat Stewards volunteer workday",
+      "when": "Sat, Dec 19, 9 am",
+      "where": "Presidio of San Francisco, Presidio",
+      "url": "https://presidio.gov/explore/events/presidio-habitat-stewards-every-saturday/2026-12-19/",
+      "start": "2026-12-19T09:00:00-08:00",
+      "kind": "volunteering",
+      "tags": [
+        "volunteering",
+        "gardening",
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "social",
+      "area": "Presidio",
+      "venue": "Presidio of San Francisco"
+    },
+    {
+      "id": "2026-12-19-linda-mar-beach-cleanup",
+      "title": "Linda Mar beach cleanup",
+      "when": "Sat, Dec 19, 9 am",
+      "where": "Linda Mar State Beach, Pacifica",
+      "url": "https://www.pacificbeachcoalition.org/next-beach-cleanup-linda-mar/",
+      "start": "2026-12-19T09:00:00-08:00",
+      "kind": "volunteering",
+      "tags": [
+        "volunteering",
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "social",
+      "area": "Pacifica",
+      "venue": "Linda Mar State Beach"
+    },
+    {
+      "id": "2026-12-19-de-young-free-saturday",
+      "title": "Free Saturday at the de Young for Bay Area residents",
+      "when": "Sat, Dec 19, from 9:30 am",
+      "where": "de Young Museum, Golden Gate Park",
+      "url": "https://www.famsf.org/visit/free-reduced-admission",
+      "start": "2026-12-19T09:30:00-08:00",
       "kind": "museum",
       "tags": [
         "museums and art"
       ],
       "cost": "free",
-      "time": "afternoon",
+      "time": "morning",
       "social": "solo",
-      "when": "First Tuesday of the month",
-      "where": "A city art museum"
+      "area": "Golden Gate Park",
+      "venue": "de Young Museum"
     },
     {
-      "id": "s-improv",
-      "title": "Example: improv comedy show",
-      "kind": "comedy",
+      "id": "2026-12-19-salesforce-park-metcon",
+      "title": "Free Metcon outdoor workout at Salesforce Park",
+      "when": "Sat, Dec 19, 10 am",
+      "where": "Salesforce Park, East Cut",
+      "url": "https://www.theeastcut.org/event/metcon-13-2-2-2-2-2-2-2-2-9-2-9-2-8/",
+      "start": "2026-12-19T10:00:00-08:00",
+      "kind": "fitness",
       "tags": [
-        "comedy",
+        "fitness"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "social",
+      "area": "East Cut",
+      "venue": "Salesforce Park"
+    },
+    {
+      "id": "2026-12-19-sfzc-saturday-dharma-talk",
+      "title": "Saturday dharma talk with Shundo David Haye",
+      "when": "Sat, Dec 19, 10 am",
+      "where": "San Francisco Zen Center City Center, Hayes Valley",
+      "url": "https://www.sfzc.org/online-programs",
+      "start": "2026-12-19T10:00:00-08:00",
+      "kind": "meditation",
+      "tags": [
+        "meditation"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "solo",
+      "area": "Hayes Valley",
+      "venue": "San Francisco Zen Center City Center"
+    },
+    {
+      "id": "2026-12-19-union-square-felt-ornaments",
+      "title": "Make felt ornaments with SCRAP SF",
+      "when": "Sat, Dec 19, 11 am",
+      "where": "Union Square Plaza, Union Square",
+      "url": "https://visitunionsquaresf.com/park-programs",
+      "start": "2026-12-19T11:00:00-08:00",
+      "kind": "crafts",
+      "tags": [
+        "crafts and making"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "social",
+      "area": "Union Square",
+      "venue": "Union Square Plaza"
+    },
+    {
+      "id": "2026-12-19-sf-gay-mens-chorus-holiday",
+      "title": "San Francisco Gay Men's Chorus Holiday Spectacular",
+      "when": "Sat, Dec 19, 1 pm",
+      "where": "Zellerbach Hall, Berkeley",
+      "url": "https://calperformances.org/events/2026-27/seasonal-holidays/san-francisco-gay-mens-chorus-holiday-spectacular-2026/",
+      "start": "2026-12-19T13:00:00-08:00",
+      "kind": "singing",
+      "tags": [
+        "singing",
+        "live music"
+      ],
+      "cost": "paid",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Berkeley",
+      "venue": "Zellerbach Hall"
+    },
+    {
+      "id": "2026-12-19-circus-bella-bravura",
+      "title": "Circus Bella presents Bravura",
+      "when": "Sat, Dec 19, 4 pm",
+      "where": "The Crossing at East Cut, East Cut",
+      "url": "https://www.theeastcut.org/event/circus-bella-presents-bravura-2-2-2-2/",
+      "start": "2026-12-19T16:00:00-08:00",
+      "kind": "theater",
+      "tags": [
         "theater"
       ],
       "cost": "paid",
-      "time": "evening",
+      "time": "afternoon",
       "social": "social",
-      "when": "Friday night",
-      "where": "A small comedy theater"
+      "area": "East Cut",
+      "venue": "The Crossing at East Cut"
     },
     {
-      "id": "s-reading",
-      "title": "Example: author talk at the public library",
-      "kind": "books",
+      "id": "2026-12-19-verdi-club-holiday-dinner-dance",
+      "title": "Holiday dinner dance party with Halsey and the Hi-Hats",
+      "when": "Sat, Dec 19, 5:30 pm",
+      "where": "Verdi Club, Mission",
+      "url": "https://ma.to/event/holiday-dinner-dance-party-19-dec-2026",
+      "start": "2026-12-19T17:30:00-08:00",
+      "kind": "dance",
       "tags": [
-        "books and reading",
-        "writing"
-      ],
-      "cost": "free",
-      "time": "evening",
-      "social": "solo",
-      "when": "Weekday evening",
-      "where": "A public library branch"
-    },
-    {
-      "id": "s-hike",
-      "title": "Example: guided sunrise hike",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors",
-        "fitness"
-      ],
-      "cost": "free",
-      "time": "morning",
-      "social": "social",
-      "when": "Saturday morning",
-      "where": "A city park trailhead"
-    },
-    {
-      "id": "s-run",
-      "title": "Example: 5K social run club",
-      "kind": "running",
-      "tags": [
-        "running",
-        "fitness"
-      ],
-      "cost": "free",
-      "time": "morning",
-      "social": "social",
-      "when": "Sunday morning",
-      "where": "A running store meetup"
-    },
-    {
-      "id": "s-volunteer",
-      "title": "Example: food bank volunteer shift",
-      "kind": "volunteering",
-      "tags": [
-        "volunteering"
-      ],
-      "cost": "free",
-      "time": "morning",
-      "social": "social",
-      "when": "Saturday morning",
-      "where": "A regional food bank"
-    },
-    {
-      "id": "s-cook",
-      "title": "Example: hands-on dumpling class",
-      "kind": "cooking",
-      "tags": [
-        "cooking",
+        "dance",
+        "live music",
         "food and dining"
       ],
       "cost": "paid",
       "time": "evening",
       "social": "social",
-      "when": "Thursday evening",
-      "where": "A cooking school"
+      "area": "Mission",
+      "venue": "Verdi Club"
     },
     {
-      "id": "s-pottery",
-      "title": "Example: wheel-throwing taster class",
-      "kind": "crafts",
-      "tags": [
-        "crafts and making",
-        "museums and art"
-      ],
-      "cost": "paid",
-      "time": "afternoon",
-      "social": "solo",
-      "when": "Sunday afternoon",
-      "where": "A ceramics studio"
-    },
-    {
-      "id": "s-language",
-      "title": "Example: Spanish conversation meetup",
-      "kind": "language",
-      "tags": [
-        "learning a language"
-      ],
-      "cost": "free",
-      "time": "evening",
-      "social": "social",
-      "when": "Wednesday evening",
-      "where": "A cafe meetup"
-    },
-    {
-      "id": "s-yoga",
-      "title": "Example: free yoga in the park",
-      "kind": "yoga",
-      "tags": [
-        "yoga",
-        "meditation",
-        "fitness"
-      ],
-      "cost": "free",
-      "time": "morning",
-      "social": "solo",
-      "when": "Saturday morning",
-      "where": "A city park lawn"
-    },
-    {
-      "id": "s-film",
-      "title": "Example: indie film night with Q and A",
+      "id": "2026-12-19-floating-features-christmas-story",
+      "title": "Floating Features: A Christmas Story on the bay",
+      "when": "Sat, Dec 19, 6:30 pm",
+      "where": "Red and White Fleet, Pier 43 1/2, Fisherman's Wharf",
+      "url": "https://roxie.com/film/floating-features-a-christmas-story-1983/",
+      "start": "2026-12-19T18:30:00-08:00",
       "kind": "film",
       "tags": [
         "film"
       ],
       "cost": "paid",
       "time": "evening",
-      "social": "solo",
-      "when": "Tuesday evening",
-      "where": "An independent cinema"
+      "social": "social",
+      "area": "Fisherman's Wharf",
+      "venue": "Red and White Fleet, Pier 43 1/2"
     },
     {
-      "id": "s-jazz",
-      "title": "Example: free jazz jam session",
+      "id": "2026-12-19-rachel-feinstein-cobbs",
+      "title": "Rachel Feinstein stand-up",
+      "when": "Sat, Dec 19, 7 pm",
+      "where": "Cobb's Comedy Club, North Beach",
+      "url": "https://www.ticketmaster.com/rachel-feinstein-san-francisco-california-12-19-2026/event/1C0065191871630A",
+      "start": "2026-12-19T19:00:00-08:00",
+      "kind": "comedy",
+      "tags": [
+        "comedy"
+      ],
+      "cost": "paid",
+      "time": "evening",
+      "social": "social",
+      "area": "North Beach",
+      "venue": "Cobb's Comedy Club"
+    },
+    {
+      "id": "2026-12-19-count-basie-christmas",
+      "title": "Christmas with the Count Basie Orchestra",
+      "when": "Sat, Dec 19, 7:30 pm",
+      "where": "SFJAZZ Center, Hayes Valley",
+      "url": "https://www.sfjazz.org/tickets/productions/26-27/christmas-with-the-count-basie-orchestra/",
+      "start": "2026-12-19T19:30:00-08:00",
+      "kind": "music",
+      "tags": [
+        "live music"
+      ],
+      "cost": "paid",
+      "time": "evening",
+      "social": "social",
+      "area": "Hayes Valley",
+      "venue": "SFJAZZ Center"
+    },
+    {
+      "id": "2026-12-20-oakland-ballet-nutcracker",
+      "title": "Oakland Ballet: Graham Lustig's The Nutcracker",
+      "when": "Sun, Dec 20, 1 pm",
+      "where": "Paramount Theatre, Uptown Oakland",
+      "url": "https://oaklandballet.org/performances-events/graham-lustigs-the-nutcracker/",
+      "start": "2026-12-20T13:00:00-08:00",
+      "kind": "dance",
+      "tags": [
+        "dance",
+        "theater"
+      ],
+      "cost": "paid",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Uptown Oakland",
+      "venue": "Paramount Theatre"
+    },
+    {
+      "id": "2026-12-20-death-of-meyerhold",
+      "title": "The Death of Meyerhold (audio described performance)",
+      "when": "Sun, Dec 20, 2 pm",
+      "where": "Ashby Stage, Shotgun Players, Berkeley",
+      "url": "https://shotgunplayers.org/show/meyerhold/",
+      "start": "2026-12-20T14:00:00-08:00",
+      "kind": "theater",
+      "tags": [
+        "theater"
+      ],
+      "cost": "paid",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Berkeley",
+      "venue": "Ashby Stage, Shotgun Players"
+    },
+    {
+      "id": "2026-12-20-union-square-watercolor",
+      "title": "Watercolor mini paint-by-numbers",
+      "when": "Sun, Dec 20, 3 pm",
+      "where": "Union Square Plaza, Union Square",
+      "url": "https://visitunionsquaresf.com/park-programs",
+      "start": "2026-12-20T15:00:00-08:00",
+      "kind": "crafts",
+      "tags": [
+        "crafts and making",
+        "museums and art"
+      ],
+      "cost": "free",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Union Square",
+      "venue": "Union Square Plaza"
+    },
+    {
+      "id": "2026-12-20-photosynthesis-light-show",
+      "title": "Photosynthesis light show at the Conservatory of Flowers",
+      "when": "Sun, Dec 20, from dusk",
+      "where": "Conservatory of Flowers, Golden Gate Park",
+      "url": "https://gggp.org/photosynthesis-light-show-at-the-conservatory-changes-with-the-seasons/",
+      "start": "2026-12-20T17:30:00-08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art",
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "time": "evening",
+      "social": "solo",
+      "area": "Golden Gate Park",
+      "venue": "Conservatory of Flowers"
+    },
+    {
+      "id": "2026-12-20-emily-catalano-cobbs",
+      "title": "Emily Catalano stand-up",
+      "when": "Sun, Dec 20, 6 pm",
+      "where": "Cobb's Comedy Club, North Beach",
+      "url": "https://www.ticketmaster.com/emily-catalano-san-francisco-california-12-20-2026/event/1C006569DD8D3959",
+      "start": "2026-12-20T18:00:00-08:00",
+      "kind": "comedy",
+      "tags": [
+        "comedy"
+      ],
+      "cost": "paid",
+      "time": "evening",
+      "social": "social",
+      "area": "North Beach",
+      "venue": "Cobb's Comedy Club"
+    },
+    {
+      "id": "2026-12-21-salesforce-park-zumba",
+      "title": "Free Zumba at Salesforce Park",
+      "when": "Mon, Dec 21, 6 pm",
+      "where": "Salesforce Park, East Cut",
+      "url": "https://www.theeastcut.org/event/zumba-12-2-2-2-2-2-2-2-2-9-2-10-2-18-2-8/",
+      "start": "2026-12-21T18:00:00-08:00",
+      "kind": "fitness",
+      "tags": [
+        "fitness",
+        "dance"
+      ],
+      "cost": "free",
+      "time": "evening",
+      "social": "social",
+      "area": "East Cut",
+      "venue": "Salesforce Park"
+    },
+    {
+      "id": "2026-12-22-ferry-plaza-tuesday-market",
+      "title": "Ferry Plaza Tuesday farmers market",
+      "when": "Tue, Dec 22, 10 am",
+      "where": "Ferry Building, Embarcadero",
+      "url": "https://foodwise.org/articles/farmers-market-winter-holiday-guide/",
+      "start": "2026-12-22T10:00:00-08:00",
+      "kind": "food",
+      "tags": [
+        "food and dining",
+        "cooking"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "solo",
+      "area": "Embarcadero",
+      "venue": "Ferry Building"
+    },
+    {
+      "id": "2026-12-22-sf-ballet-nutcracker",
+      "title": "San Francisco Ballet's Nutcracker",
+      "when": "Tue, Dec 22, 7 pm",
+      "where": "War Memorial Opera House, Civic Center",
+      "url": "https://www.sfballet.org/productions/nutcracker/",
+      "start": "2026-12-22T19:00:00-08:00",
+      "kind": "dance",
+      "tags": [
+        "dance",
+        "theater",
+        "live music"
+      ],
+      "cost": "paid",
+      "time": "evening",
+      "social": "social",
+      "area": "Civic Center",
+      "venue": "War Memorial Opera House"
+    },
+    {
+      "id": "2026-12-22-young-urban-zen",
+      "title": "Young Urban Zen meditation night",
+      "when": "Tue, Dec 22, 7:15 pm",
+      "where": "San Francisco Zen Center City Center, Hayes Valley",
+      "url": "https://www.sfzc.org/online-programs",
+      "start": "2026-12-22T19:15:00-08:00",
+      "kind": "meditation",
+      "tags": [
+        "meditation"
+      ],
+      "cost": "free",
+      "time": "evening",
+      "social": "social",
+      "area": "Hayes Valley",
+      "venue": "San Francisco Zen Center City Center"
+    },
+    {
+      "id": "2026-12-23-salesforce-park-garden-tour",
+      "title": "Free garden tour of Salesforce Park",
+      "when": "Wed, Dec 23, 10 am",
+      "where": "Salesforce Park, East Cut",
+      "url": "https://www.theeastcut.org/event/garden-tour-3-2-2-2-2-2/",
+      "start": "2026-12-23T10:00:00-08:00",
+      "kind": "gardening",
+      "tags": [
+        "gardening",
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "social",
+      "area": "East Cut",
+      "venue": "Salesforce Park"
+    },
+    {
+      "id": "2026-12-23-bluegrass-breeze",
+      "title": "Bluegrass Breeze lunchtime concert",
+      "when": "Wed, Dec 23, 11:30 am",
+      "where": "Salesforce Park, East Cut",
+      "url": "https://www.theeastcut.org/event/bluegrass-breeze-9-6-6-2-27-2-8/",
+      "start": "2026-12-23T11:30:00-08:00",
       "kind": "music",
       "tags": [
         "live music"
       ],
       "cost": "free",
+      "time": "morning",
+      "social": "solo",
+      "area": "East Cut",
+      "venue": "Salesforce Park"
+    },
+    {
+      "id": "2026-12-23-salesforce-park-vinyasa-yoga",
+      "title": "Free vinyasa yoga on the rooftop park",
+      "when": "Wed, Dec 23, 12:30 pm",
+      "where": "Salesforce Park, East Cut",
+      "url": "https://www.theeastcut.org/event/vinyasa-yoga-14-13-2-3-2-2-2-2-9-2-9-2-14-2-8/",
+      "start": "2026-12-23T12:30:00-08:00",
+      "kind": "yoga",
+      "tags": [
+        "yoga",
+        "fitness"
+      ],
+      "cost": "free",
+      "time": "afternoon",
+      "social": "social",
+      "area": "East Cut",
+      "venue": "Salesforce Park"
+    },
+    {
+      "id": "2026-12-23-rent-sf-playhouse",
+      "title": "Rent at San Francisco Playhouse",
+      "when": "Wed, Dec 23, 7 pm",
+      "where": "San Francisco Playhouse, Union Square",
+      "url": "https://sfplayhouse.org/2026-2027-season/rent/",
+      "start": "2026-12-23T19:00:00-08:00",
+      "kind": "theater",
+      "tags": [
+        "theater",
+        "singing"
+      ],
+      "cost": "paid",
       "time": "evening",
       "social": "social",
-      "when": "Monday night",
-      "where": "A neighborhood bar"
+      "area": "Union Square",
+      "venue": "San Francisco Playhouse"
+    },
+    {
+      "id": "2026-12-24-kung-pao-kosher-comedy",
+      "title": "Kung Pao Kosher Comedy dinner show",
+      "when": "Thu, Dec 24, 5 pm",
+      "where": "Imperial Palace Restaurant, Chinatown",
+      "url": "https://www.cityboxoffice.com/eventperformances.asp?evt=3351",
+      "start": "2026-12-24T17:00:00-08:00",
+      "kind": "comedy",
+      "tags": [
+        "comedy",
+        "food and dining"
+      ],
+      "cost": "paid",
+      "time": "evening",
+      "social": "social",
+      "area": "Chinatown",
+      "venue": "Imperial Palace Restaurant"
+    },
+    {
+      "id": "2026-12-25-dave-parker-sextet",
+      "title": "Dave Parker Sextet Christmas Day concert",
+      "when": "Fri, Dec 25, 11:30 am",
+      "where": "Salesforce Park, East Cut",
+      "url": "https://www.theeastcut.org/event/dave-parker-sextet-6-2/",
+      "start": "2026-12-25T11:30:00-08:00",
+      "kind": "music",
+      "tags": [
+        "live music"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "solo",
+      "area": "East Cut",
+      "venue": "Salesforce Park"
+    },
+    {
+      "id": "2026-12-26-alemany-farmers-market",
+      "title": "Alemany Farmers Market",
+      "when": "Sat, Dec 26, 7 am",
+      "where": "Alemany Farmers Market, Bernal Heights",
+      "url": "https://foodwise.org/articles/farmers-market-winter-holiday-guide/",
+      "start": "2026-12-26T07:00:00-08:00",
+      "kind": "food",
+      "tags": [
+        "food and dining",
+        "cooking"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "solo",
+      "area": "Bernal Heights",
+      "venue": "Alemany Farmers Market"
+    },
+    {
+      "id": "2026-12-26-legion-of-honor-free-saturday",
+      "title": "Free Saturday at the Legion of Honor for Bay Area residents",
+      "when": "Sat, Dec 26, from 9:30 am",
+      "where": "Legion of Honor, Lincoln Park",
+      "url": "https://www.famsf.org/visit/free-reduced-admission",
+      "start": "2026-12-26T09:30:00-08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "solo",
+      "area": "Lincoln Park",
+      "venue": "Legion of Honor"
+    },
+    {
+      "id": "2026-12-26-kung-pao-kosher-comedy-cocktail",
+      "title": "Kung Pao Kosher Comedy cocktail show",
+      "when": "Sat, Dec 26, 8:30 pm",
+      "where": "Imperial Palace Restaurant, Chinatown",
+      "url": "https://www.cityboxoffice.com/eventperformances.asp?evt=3351",
+      "start": "2026-12-26T20:30:00-08:00",
+      "kind": "comedy",
+      "tags": [
+        "comedy"
+      ],
+      "cost": "paid",
+      "time": "evening",
+      "social": "social",
+      "area": "Chinatown",
+      "venue": "Imperial Palace Restaurant"
     }
   ]
 }

@@ -28,6 +28,7 @@ async function aiPost(path, body){
   if (!r.ok) throw new Error(d.error || "The AI couldn't answer just now");
   return d;
 }
+let discover = ""; // an interest found through a wild card, offered for adding
 let cal = null; // calendar import in progress: { items:[...], picked:Set } or { error }
 const PROMPTS = ["A trip I took","A show or concert I saw","Something I learned","A personal best","Time with people I love","Something I made","A place I explored","Something I helped with"];
 let confirmReset = false, editLoc = false, editInterests = false, showAllIdeas = false, passing = null, importMsg = "";
@@ -151,22 +152,29 @@ function pickVaried(pool, n, chosen = []){
 }
 function todaysPicks(){
   const byId = new Map(allItems().map(e => [e.id, e]));
-  if (S.picks.date === todayKey() && S.picks.v === 2) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
+  if (S.picks.date === todayKey() && S.picks.v === 3) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
   const events = ((city.data && city.data.events) || []).filter(eligible).sort((a,b) => score(b) - score(a));
   const ideaPool = (ideas || []).filter(ideaOk).sort((a,b) => score(b) - score(a));
-  let chosen = [], stretch = null;
-  if (events.length){
-    chosen = pickVaried(events, 2);
-    stretch = events.find(e => !chosen.includes(e) && interestHits(e) === 0 && score(e) >= 0) || events.find(e => !chosen.includes(e));
-    if (stretch) chosen.push(stretch);
+  // A wild card about three days a week: something outside the person's interests, to discover new ones.
+  const wildDay = hash(todayKey() + "wild") % 7 < 3;
+  const notMine = new Set(S.signals.passed.filter(x => x.reason === "Not my thing").map(x => x.kind));
+  const likedTags = new Set(S.signals.liked.flatMap(x => lc(x.tags)));
+  const outside = e => interestHits(e) === 0 && !lc(e.tags).some(t => likedTags.has(t)) && !notMine.has(e.kind);
+  let chosen = pickVaried(events, wildDay ? 2 : 3);
+  let wild = null;
+  if (wildDay){
+    const pool = [...events, ...ideaPool].filter(e => !chosen.includes(e) && outside(e) && !chosen.some(c => c.kind === e.kind));
+    wild = pool.sort((a,b) => hash(todayKey() + a.id) - hash(todayKey() + b.id))[0] || null;
   }
-  chosen = chosen.concat(pickVaried(ideaPool, 5 - chosen.length, chosen));
+  const ideaCount = 5 - chosen.length - (wild ? 1 : 0);
+  chosen = chosen.concat(pickVaried(ideaPool.filter(e => e !== wild), ideaCount, chosen));
+  if (wild){ chosen.push(wild); S.wild = S.wild || { shown:0, liked:0, passed:0 }; S.wild.shown++; }
   S.ideaLog = S.ideaLog || {};
   S.shown = S.shown || {};
   chosen.filter(e => !e.isIdea).forEach(e => { S.shown[e.title.toLowerCase()] = todayKey(); });
   for (const k of Object.keys(S.shown)) if (daysSince(S.shown[k]) > 30) delete S.shown[k];
   chosen.filter(e => e.isIdea).forEach(e => { S.ideaLog[e.id] = Object.assign({}, S.ideaLog[e.id], { last:todayKey() }); });
-  S.picks = { v:2, date:todayKey(), ids:chosen.map(e => e.id), stretch:stretch ? stretch.id : "" };
+  S.picks = { v:3, date:todayKey(), ids:chosen.map(e => e.id), wild:wild ? wild.id : "" };
   save();
   return chosen;
 }
@@ -442,10 +450,10 @@ function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("h
     <div class="inline"><input type="text" id="why-${id}" placeholder="Or say why in your own words" aria-label="Why it's not for you"><button class="btn small ghost" data-a="pass" data-id="${id}" data-own="1">Save</button></div>
     <button class="btn link" data-a="pass" data-id="${id}" style="align-self:flex-start">Skip</button></div>` : "";
   const fmtEnd = p.end && String(p.end).slice(0,10) !== String(p.start || "").slice(0,10) && !/through|until|thru|daily|–|to /i.test(p.when || "") ? "Runs through " + new Date(String(p.end).slice(0,10) + "T12:00:00").toLocaleDateString(undefined, { month:"short", day:"numeric" }) : "";
-  const chips = [p.isIdea ? "Idea" : "", (!p.isIdea && p.price) ? String(p.price).slice(0,24) : p.cost === "free" ? "Free" : p.cost === "paid" ? (p.isIdea ? "Costs a little" : "Paid") : "", p.isIdea ? (p.social === "social" ? "With others" : "On your own") : ""].filter(Boolean);
+  const chips = [S.picks.wild === p.id ? "Wild card" : "", p.isIdea ? "Idea" : "", (!p.isIdea && p.price) ? String(p.price).slice(0,24) : p.cost === "free" ? "Free" : p.cost === "paid" ? (p.isIdea ? "Costs a little" : "Paid") : "", p.isIdea ? (p.social === "social" ? "With others" : "On your own") : ""].filter(Boolean);
   return `<div class="card pick${p.isIdea ? " idea" : ""}"><h3>${esc(p.title)}</h3>${p.isIdea ? "" : `<p class="meta">${esc([p.when, fmtEnd, p.where].filter(Boolean).join(" · "))}</p>`}
   <div class="chips">${chips.map(c => `<span class="chip${/^free/i.test(c) ? " free" : ""}">${esc(c)}</span>`).join("")}</div>
-  ${S.picks.stretch === p.id ? `<p class="hint">Something a little new for you.</p>` : ""}
+  ${S.picks.wild === p.id ? `<p class="hint">A wild card: something outside your usual. Curious?</p>` : ""}
   <div class="row"><button class="btn small" data-a="like" data-id="${id}">Add to my maybes</button>${passing === p.id ? "" : `<button class="btn small ghost" data-a="passAsk" data-id="${id}">Not for me</button>`}${u ? `<a class="btn link" href="${esc(u)}" target="_blank" rel="noopener">Details</a>` : ""}</div>${why}</div>`; }
 function picksBlock(){
   const waiting = (S.loc && !city.data && !city.error) || ideas === null;
@@ -454,7 +462,9 @@ function picksBlock(){
   const noEvents = !S.loc ? `<p class="hint">Add your city to get events near you. Until then, here are a few ideas.</p>`
     : city.error ? `<p class="hint">Event picks aren't in ${esc(S.loc)} yet (right now they cover ${esc(CITIES.map(c => c.name).join(" and "))}). Here are a few ideas for now.</p>`
     : (city.data && city.data.sample) ? `<p class="sample">Events here are samples until the daily event job runs.</p>` : (city.data && city.data.updated ? `<p class="hint">Events updated ${esc(city.data.updated)}</p>` : "");
-  return `${noEvents}
+  const disc = discover ? `<div class="card welcome stack"><p>You said yes to something new: <b>${esc(discover)}</b>. Add it to your interests so you see more like it?</p>
+    <div class="row"><button class="btn small" data-a="discYes">Add ${esc(discover)}</button><button class="btn link" data-a="discNo">Not now</button></div></div>` : "";
+  return `${noEvents}${disc}
   ${open.map(pickCard).join("")}
   <div class="card done stack"><h3>${open.length ? "That's the whole list. No more scrolling." : "That's it for today. Go live."}</h3><p class="hint">New picks arrive tomorrow, shaped by your interests and what you added or passed on.</p></div>`; }
 function dataBlock(){ return `<div class="stack foot"><h3>Your data</h3><p class="hint">Everything is saved only in this browser. Export a copy now and then so you never lose it.</p>
@@ -530,6 +540,8 @@ document.addEventListener("click", ev => {
   case "goMoments": S.welcome = false; S.tab = "moments"; save(); render(); window.scrollTo(0,0); document.getElementById("newMoment")?.focus(); break;
   case "welcomeDone": S.welcome = false; save(); render(); break;
   case "prompt": { const box = document.getElementById("newMoment"); if (box){ box.value = ""; box.placeholder = b.dataset.t + ": what was it?"; box.focus(); } break; }
+  case "discYes": if (discover && !S.interests.includes(discover)) S.interests.push(discover); toast(`Added ${discover} to your interests`); discover = ""; save(); render(); break;
+  case "discNo": discover = ""; render(); break;
   case "storyGo": S.aiOk = true; save(); writeStory(); break;
   case "storyRetry": storyRun = { loading:false, error:"" }; writeStory(); break;
   case "calCancel": cal = null; render(); break;
@@ -568,9 +580,10 @@ document.addEventListener("click", ev => {
   case "editDone": editing.delete(id); save(); render(); break;
   case "locOpen": editLoc = !editLoc; render(); document.getElementById("locEdit")?.focus(); break;
   case "locSave": { if (readCity("locEdit")){ S.picks = { date:"", ids:[] }; editLoc = false; city = { slug:"", data:null, error:"" }; save(); render(); loadCity(); } break; }
-  case "like": { const e = eventById(id); if (!e) break; markAnswer(e, "liked"); signal(e, "liked"); S.todos.push({ id:uid(), title:e.title, when:e.when || "", where:e.where || "", done:false }); save(); render(); toast("Added to your maybes"); break; }
+  case "like": { const e = eventById(id); if (!e) break; markAnswer(e, "liked");
+    if (S.picks.wild === id){ S.wild = S.wild || { shown:0, liked:0, passed:0 }; S.wild.liked++; const t = INTERESTS.find(i => lc(e.tags).includes(i.toLowerCase())); if (t && !S.interests.includes(t)) discover = t; } signal(e, "liked"); S.todos.push({ id:uid(), title:e.title, when:e.when || "", where:e.where || "", done:false }); save(); render(); toast("Added to your maybes"); break; }
   case "passAsk": passing = id; render(); break;
-  case "pass": { const e = eventById(id); if (!e) break; const reason = b.dataset.own ? val("why-" + id).trim() : (b.dataset.r || ""); markAnswer(e, "passed", reason); signal(e, "passed", reason); passing = null; save(); render(); toast("Noted. You'll see less like this."); break; }
+  case "pass": { const e = eventById(id); if (!e) break; if (S.picks.wild === id && S.wild) S.wild.passed++; const reason = b.dataset.own ? val("why-" + id).trim() : (b.dataset.r || ""); markAnswer(e, "passed", reason); signal(e, "passed", reason); passing = null; save(); render(); toast("Noted. You'll see less like this."); break; }
   case "export": exportData(); break;
   case "startOver": confirmReset = true; render(); window.scrollTo(0,0); break;
   case "resetNo": confirmReset = false; render(); break;

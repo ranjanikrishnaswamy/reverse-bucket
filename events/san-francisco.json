@@ -1,0 +1,199 @@
+{
+  "city": "San Francisco, CA",
+  "sample": true,
+  "note": "Sample events only. The daily event job replaces this file with real, verified events.",
+  "events": [
+    {
+      "id": "s-salsa",
+      "title": "Example: drop-in beginner salsa night",
+      "kind": "dance",
+      "tags": [
+        "dance",
+        "live music"
+      ],
+      "cost": "paid",
+      "time": "evening",
+      "social": "social",
+      "when": "Weekday evenings",
+      "where": "A community dance studio"
+    },
+    {
+      "id": "s-choir",
+      "title": "Example: community choir open rehearsal",
+      "kind": "singing",
+      "tags": [
+        "singing",
+        "live music"
+      ],
+      "cost": "free",
+      "time": "evening",
+      "social": "social",
+      "when": "Weeknights",
+      "where": "A neighborhood church or community center"
+    },
+    {
+      "id": "s-museum",
+      "title": "Example: free first-Tuesday museum day",
+      "kind": "museum",
+      "tags": [
+        "museums and art"
+      ],
+      "cost": "free",
+      "time": "afternoon",
+      "social": "solo",
+      "when": "First Tuesday of the month",
+      "where": "A city art museum"
+    },
+    {
+      "id": "s-improv",
+      "title": "Example: improv comedy show",
+      "kind": "comedy",
+      "tags": [
+        "comedy",
+        "theater"
+      ],
+      "cost": "paid",
+      "time": "evening",
+      "social": "social",
+      "when": "Friday night",
+      "where": "A small comedy theater"
+    },
+    {
+      "id": "s-reading",
+      "title": "Example: author talk at the public library",
+      "kind": "books",
+      "tags": [
+        "books and reading",
+        "writing"
+      ],
+      "cost": "free",
+      "time": "evening",
+      "social": "solo",
+      "when": "Weekday evening",
+      "where": "A public library branch"
+    },
+    {
+      "id": "s-hike",
+      "title": "Example: guided sunrise hike",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors",
+        "fitness"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "social",
+      "when": "Saturday morning",
+      "where": "A city park trailhead"
+    },
+    {
+      "id": "s-run",
+      "title": "Example: 5K social run club",
+      "kind": "running",
+      "tags": [
+        "running",
+        "fitness"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "social",
+      "when": "Sunday morning",
+      "where": "A running store meetup"
+    },
+    {
+      "id": "s-volunteer",
+      "title": "Example: food bank volunteer shift",
+      "kind": "volunteering",
+      "tags": [
+        "volunteering"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "social",
+      "when": "Saturday morning",
+      "where": "A regional food bank"
+    },
+    {
+      "id": "s-cook",
+      "title": "Example: hands-on dumpling class",
+      "kind": "cooking",
+      "tags": [
+        "cooking",
+        "food and dining"
+      ],
+      "cost": "paid",
+      "time": "evening",
+      "social": "social",
+      "when": "Thursday evening",
+      "where": "A cooking school"
+    },
+    {
+      "id": "s-pottery",
+      "title": "Example: wheel-throwing taster class",
+      "kind": "crafts",
+      "tags": [
+        "crafts and making",
+        "museums and art"
+      ],
+      "cost": "paid",
+      "time": "afternoon",
+      "social": "solo",
+      "when": "Sunday afternoon",
+      "where": "A ceramics studio"
+    },
+    {
+      "id": "s-language",
+      "title": "Example: Spanish conversation meetup",
+      "kind": "language",
+      "tags": [
+        "learning a language"
+      ],
+      "cost": "free",
+      "time": "evening",
+      "social": "social",
+      "when": "Wednesday evening",
+      "where": "A cafe meetup"
+    },
+    {
+      "id": "s-yoga",
+      "title": "Example: free yoga in the park",
+      "kind": "yoga",
+      "tags": [
+        "yoga",
+        "meditation",
+        "fitness"
+      ],
+      "cost": "free",
+      "time": "morning",
+      "social": "solo",
+      "when": "Saturday morning",
+      "where": "A city park lawn"
+    },
+    {
+      "id": "s-film",
+      "title": "Example: indie film night with Q and A",
+      "kind": "film",
+      "tags": [
+        "film"
+      ],
+      "cost": "paid",
+      "time": "evening",
+      "social": "solo",
+      "when": "Tuesday evening",
+      "where": "An independent cinema"
+    },
+    {
+      "id": "s-jazz",
+      "title": "Example: free jazz jam session",
+      "kind": "music",
+      "tags": [
+        "live music"
+      ],
+      "cost": "free",
+      "time": "evening",
+      "social": "social",
+      "when": "Monday night",
+      "where": "A neighborhood bar"
+    }
+  ]
+}

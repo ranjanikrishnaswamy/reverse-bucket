@@ -2,7 +2,7 @@
 
 A quiet place to remember what you've done and find a few good things to do next.
 
-People keep a **Living list** (a reverse bucket list of things they're proud of), a running record of **Moments** by year, and a **Now** tab with this week's plans and a short daily list of things to try nearby. The app is built to be visited briefly, not scrolled.
+People keep **Milestones** (a reverse bucket list of things they're proud of), a running record of **Moments** by year, and **Maybes**: things they might like to do, plus a short daily list of things to try nearby. The app is built to be visited briefly, not scrolled.
 
 ## How it works
 
@@ -16,8 +16,10 @@ People keep a **Living list** (a reverse bucket list of things they're proud of)
 | --- | --- |
 | `index.html` | The page |
 | `styles.css` | Styles, with light and dark themes |
-| `app.js` | The app: onboarding, Living list, Moments, Now, picks, export and import |
-| `events/san-francisco.json` | Sample events for San Francisco until the daily event job runs |
+| `app.js` | The app: onboarding, Milestones, Moments, Maybes, picks, calendar import, story, export and import |
+| `config.js` | The address of the AI helper |
+| `worker/worker.js` | The AI helper, run on Cloudflare, which holds the API key |
+| `events/*.json` | Each city's events for the coming week, refreshed every morning |
 
 ## Event file format
 
@@ -51,8 +53,19 @@ Tags should use the interest names shown in onboarding (for example `dance`, `si
 
 In the repository's **Settings → Pages**, set the source to **Deploy from a branch**, choose `main` and `/ (root)`, and save. The app will be at `https://<your-username>.github.io/reverse-bucket/`.
 
+## Turn on the AI features
+
+Two features use Claude: **Your story so far** on Milestones, and **calendar import** choosing the moments that mattered. They go through a small helper (`worker/worker.js`) so the API key never sits in the app. Without it, the app still works: the story is hidden and the calendar import uses simple rules.
+
+1. **Claude API key:** at console.anthropic.com, add a few dollars of credit, set a monthly spending limit, and create an API key. Never paste the key into the app's code or into a chat.
+2. **Cloudflare (free):** sign up at cloudflare.com, then go to Workers & Pages, Create, Create Worker, and Deploy. Click Edit code, replace everything with `worker/worker.js`, and Deploy.
+3. **Add the key:** in the worker's Settings, Variables and Secrets, add a Secret named `ANTHROPIC_API_KEY` with your key as the value. Deploy again.
+4. **Connect the app:** put the worker's address (like `https://diya-ai.yourname.workers.dev`) in `config.js` as `aiUrl`.
+
+People choose before anything is sent: the story starts with a "Write my story so far" button, and the calendar import has a tick box for letting Claude choose. Nothing sent is stored.
+
 ## Next steps
 
-1. A daily GitHub Actions job that gathers and verifies real events for San Francisco and writes `events/san-francisco.json`.
-2. "Your story so far": a short portrait written by the Claude API through a small serverless function, so the API key never sits in the app.
-3. Test with a few friends in San Francisco, then add cities.
+1. Test with a few friends in San Francisco and Singapore, then add cities.
+2. Your own words to list items: type or speak a few sentences and get separate Moments.
+3. Patterns and suggestions: AI notices what you keep choosing and suggests what might be next, with the reason why.

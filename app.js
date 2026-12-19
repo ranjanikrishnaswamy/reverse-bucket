@@ -20,6 +20,14 @@ const KEY = "living-list-v1";
 const THIS_YEAR = new Date().getFullYear();
 
 let S = load();
+const AI_URL = String((window.APP_CONFIG || {}).aiUrl || "").replace(/\/+$/, "");
+let storyRun = { loading:false, error:"" };
+async function aiPost(path, body){
+  const r = await fetch(AI_URL + path, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "The AI couldn't answer just now");
+  return d;
+}
 let cal = null; // calendar import in progress: { items:[...], picked:Set } or { error }
 const PROMPTS = ["A trip I took","A show or concert I saw","Something I learned","A personal best","Time with people I love","Something I made","A place I explored","Something I helped with"];
 let confirmReset = false, editLoc = false, editInterests = false, showAllIdeas = false, passing = null, importMsg = "";
@@ -183,12 +191,37 @@ function suggestFromCalendar(events){
   }
   return scored.sort((a,b) => b.score - a.score || b.date - a.date).slice(0, 40).sort((a,b) => b.date - a.date);
 }
+function pastYear(events){
+  const now = new Date(), from = new Date(now); from.setFullYear(now.getFullYear() - 1);
+  const past = events.filter(e => e.title && e.start && !e.cancelled && e.start.d >= from && e.start.d <= now);
+  const counts = {}; past.forEach(e => { const k = e.title.toLowerCase(); counts[k] = (counts[k] || 0) + 1; });
+  const have = new Set(moments().map(e => e.title.toLowerCase())), seen = new Set();
+  return past.filter(e => { const k = e.title.toLowerCase(); if (e.recurring || counts[k] > 2 || have.has(k) || seen.has(k) || /^(busy|private|blocked)$/i.test(e.title)) return false; seen.add(k); return true; })
+    .sort((a,b) => b.start.d - a.start.d).slice(0, 400);
+}
+async function aiCalendar(events){
+  const list = pastYear(events);
+  if (!list.length){ cal = { error:"I didn't find any events from the past year in that file." }; render(); return; }
+  cal = { loading:true }; render(); document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth" });
+  const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  try {
+    const d = await aiPost("/calendar", { events:list.map(e => ({ title:e.title, date:iso(e.start.d), where:e.where || "", days:e.end ? (e.end.d - e.start.d) / 864e5 : 0 })) });
+    const items = (d.picks || []).map((p, k) => { const e = list[p.i]; return e && { id:"a" + k, title:p.title || e.title, date:e.start.d, where:e.where || "" }; }).filter(Boolean).sort((a,b) => b.date - a.date);
+    cal = items.length ? { items, picked:new Set(items.map(x => x.id)), ai:true } : { error:"Claude didn't find moments worth keeping in that file. You can add them by hand above." };
+  } catch(e) {
+    const items = suggestFromCalendar(events);
+    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 3).map(x => x.id)), note:"Claude couldn't read it just now, so these were picked with simple rules." } : { error:"Couldn't read that calendar just now. Try again in a bit." };
+  }
+  if (S.tab === "moments") render();
+}
 function readCalendar(file){
   const r = new FileReader();
   r.onload = () => {
     const text = String(r.result || "");
     if (!/BEGIN:VCALENDAR/.test(text)){ cal = { error:"That file isn't a calendar file. Choose a file that ends in .ics." }; render(); return; }
-    const items = suggestFromCalendar(parseIcs(text));
+    const events = parseIcs(text);
+    if (AI_URL && S.calAi !== false){ aiCalendar(events); return; }
+    const items = suggestFromCalendar(events);
     cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 3).map(x => x.id)) } : { error:"I didn't find any likely moments from the past year in that file. You can add them by hand above." };
     render(); document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth" });
   };
@@ -196,17 +229,49 @@ function readCalendar(file){
 }
 function calCard(){
   const fmt = d => d.toLocaleDateString(undefined, { month:"short", day:"numeric", year:"numeric" });
-  if (cal && cal.items) return `<div class="card stack" id="calCard"><h3>From your calendar</h3><p class="hint">These look like moments worth keeping. Untick any that aren't, then add them. Your calendar file stayed on this device.</p>
+  if (cal && cal.loading) return `<div class="card stack" id="calCard"><h3>Reading your past year...</h3><p class="hint">Claude is picking out the moments that mattered. This takes a few seconds.</p></div>`;
+  if (cal && cal.items) return `<div class="card stack" id="calCard"><h3>From your calendar</h3><p class="hint">${cal.ai ? "Claude picked these as moments worth keeping." : "These look like moments worth keeping."} Untick any that aren't, then add them.</p>${cal.note ? `<p class="note">${esc(cal.note)}</p>` : ""}
     <ul class="calpick">${cal.items.map(x => `<li><label><input type="checkbox" data-cal="${x.id}" ${cal.picked.has(x.id) ? "checked" : ""}><span><span class="t">${esc(x.title)}</span><span class="meta">${esc([fmt(x.date), x.where].filter(Boolean).join(" · "))}</span></span></label></li>`).join("")}</ul>
     <div class="row"><button class="btn small" data-a="calAdd">Add ${cal.picked.size} to Moments</button><button class="btn link" data-a="calCancel">Cancel</button></div></div>`;
   return `<div class="card stack" id="calCard"><h3>Bring in your past year from your calendar</h3>
-    <p class="hint">Choose a calendar file and I'll suggest the moments worth keeping, like trips, shows and celebrations. You decide which ones to add. The file is read on this device and never uploaded.</p>
+    <p class="hint">Choose a calendar file and you'll get suggestions for the moments worth keeping, like trips, shows and celebrations. You decide which ones to add.</p>
+    ${AI_URL ? `<label class="optin"><input type="checkbox" id="calAi" ${S.calAi !== false ? "checked" : ""}><span>Let Claude choose the moments that mattered. Event titles, dates and places from the past year are sent to Claude only to make the suggestions, and aren't kept. Untick to keep everything on this device and use simple rules.</span></label>`
+      : `<p class="tiny">The file is read on this device and never uploaded.</p>`}
     ${cal && cal.error ? `<p class="note">${esc(cal.error)}</p>` : ""}
     <label class="btn small file-label" style="align-self:flex-start">Choose calendar file<input type="file" id="calFile" accept=".ics,text/calendar"></label>
     <details class="howto"><summary>How do I get my calendar file?</summary>
       <p><b>Google Calendar</b> (on a computer): Settings, then Import &amp; export, then Export. Open the downloaded zip and choose the .ics file inside.</p>
       <p><b>Apple Calendar</b> (on a Mac): select a calendar, then File, Export, Export.</p>
       <p><b>Outlook</b>: Settings, Calendar, Shared calendars, Publish a calendar, then download the ICS link.</p></details></div>`;
+}
+
+/* ---------- Your story so far (AI) ---------- */
+function storyInput(){
+  return { name:S.name, interests:S.interests,
+    milestones:onList().map(e => ({ title:e.title, note:e.note })),
+    moments:moments().filter(e => e.year && e.listStatus !== "confirmed").slice(-80).map(e => ({ title:e.title, year:e.year, note:e.note })) };
+}
+const storySig = () => String(hash(JSON.stringify(storyInput())));
+async function writeStory(){
+  if (!AI_URL || storyRun.loading || !onList().length && !moments().length) return;
+  storyRun = { loading:true, error:"" }; if (S.tab === "list") render();
+  const sig = storySig();
+  try { const d = await aiPost("/story", storyInput()); if (d.story){ S.story = { text:d.story, sig, date:todayKey() }; save(); } storyRun = { loading:false, error:"" }; }
+  catch(e) { storyRun = { loading:false, error:"Couldn't write your story just now. Try again in a bit." }; }
+  if (S.step === "app" && S.tab === "list") render();
+}
+function storyCard(){
+  if (!AI_URL || S.example) return "";
+  const has = S.story && S.story.text, stale = has && S.story.sig !== storySig();
+  if (S.aiOk && (!has || stale) && !storyRun.loading && !storyRun.error && (onList().length || moments().length)) setTimeout(writeStory, 0);
+  const note = `<p class="tiny">Written by Claude from your Milestones and Moments. They're sent only to write this and aren't kept.</p>`;
+  if (!has && !S.aiOk) return `<div class="card story-card stack"><h3>Your story so far</h3><p class="hint">A short portrait of you, written from what you've kept here. It changes as your story grows.</p>
+    <button class="btn small" data-a="storyGo" style="align-self:flex-start">Write my story so far</button>${note}</div>`;
+  return `<div class="card story-card stack"><h3>Your story so far</h3>
+    ${has ? `<p class="story">${esc(S.story.text)}</p>` : ""}
+    ${storyRun.loading ? `<p class="hint">${has ? "Updating with your newest moments..." : "Writing your story..."}</p>` : ""}
+    ${storyRun.error ? `<p class="note">${esc(storyRun.error)}</p><button class="btn link" data-a="storyRetry" style="align-self:flex-start">Try again</button>` : ""}
+    ${note}</div>`;
 }
 
 /* ---------- Example person ---------- */
@@ -311,6 +376,7 @@ function vList(){ const c = onList(); const have = new Set(c.map(e => e.title.to
   ${S.welcome && !S.example ? `<div class="card welcome stack"><h3>Your Milestones are started${c.length ? ` with ${c.length} ${c.length === 1 ? "thing" : "things"}` : ""}.</h3>
     <p>Next, fill in your year. Your calendar already knows where you've been, so the quickest way is to bring it in and keep the moments that mattered.</p>
     <div class="row"><button class="btn small" data-a="goCal">Bring in my calendar</button><button class="btn small ghost" data-a="goMoments">Add moments myself</button><button class="btn link" data-a="welcomeDone">Later</button></div></div>` : ""}
+  ${storyCard()}
   <div class="card stack">${c.length ? `<ol class="rb-list">${c.map(rbItem).join("")}</ol><hr>` : ""}
   <div class="inline"><input type="text" id="newList" placeholder="Add something you're proud of" aria-label="Add something you're proud of"><button class="btn small" data-a="addList">Add</button></div></div>
   ${ideas.length ? `<div class="stack"><h3>Ideas for your list</h3><p class="hint">Tap any that are true for you, then make it yours with a few details.</p>
@@ -409,6 +475,7 @@ document.addEventListener("input", ev => {
 document.addEventListener("change", ev => {
   if (ev.target.id === "importFile" && ev.target.files && ev.target.files[0]) importData(ev.target.files[0]);
   if (ev.target.id === "calFile" && ev.target.files && ev.target.files[0]) readCalendar(ev.target.files[0]);
+  if (ev.target.id === "calAi"){ S.calAi = ev.target.checked; save(); }
   const c = ev.target.dataset && ev.target.dataset.cal;
   if (c && cal && cal.picked){ ev.target.checked ? cal.picked.add(c) : cal.picked.delete(c); const b = document.querySelector('[data-a="calAdd"]'); if (b) b.textContent = `Add ${cal.picked.size} to Moments`; }
 });
@@ -421,10 +488,12 @@ document.addEventListener("click", ev => {
   case "goMoments": S.welcome = false; S.tab = "moments"; save(); render(); window.scrollTo(0,0); document.getElementById("newMoment")?.focus(); break;
   case "welcomeDone": S.welcome = false; save(); render(); break;
   case "prompt": { const box = document.getElementById("newMoment"); if (box){ box.value = ""; box.placeholder = b.dataset.t + ": what was it?"; box.focus(); } break; }
+  case "storyGo": S.aiOk = true; save(); writeStory(); break;
+  case "storyRetry": storyRun = { loading:false, error:"" }; writeStory(); break;
   case "calCancel": cal = null; render(); break;
   case "calAdd": { if (!cal || !cal.items) break; let n = 0;
     cal.items.filter(x => cal.picked.has(x.id)).forEach(x => { const e = addMoment(x.title, { year:x.date.getFullYear(), note:[x.date.toLocaleDateString(undefined, { month:"long", day:"numeric" }), x.where].filter(Boolean).join(", ") }); if (e) n++; });
-    cal = null; save(); render(); window.scrollTo(0,0); toast(`Added ${n} ${n === 1 ? "moment" : "moments"}. Star the ones that matter most to make them Milestones.`); break; }
+    cal = null; save(); render(); window.scrollTo(0,0); toast(`Added ${n} ${n === 1 ? "moment" : "moments"}. Star the ones that matter most to make them Milestones.`); if (AI_URL && S.aiOk) setTimeout(writeStory, 0); break; }
   case "pickCity": pickCity(b.dataset.box, +b.dataset.i); break;
   case "begin": S.name = val("name").trim(); if (!readCity("loc")) break; S.example = false; city = { slug:"", data:null, error:"" }; go("interests"); break;
   case "example": loadExample(); break;

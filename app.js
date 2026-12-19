@@ -11,7 +11,8 @@ const REASONS = ["Not my thing","Too far","Bad timing","Too expensive","Already 
 const STEPS = ["welcome","interests","proud"];
 // Cities with a daily events file (events/<id>.json). Anyone living within `km` of the
 // center gets that city's picks. Add a line here when a city is added.
-const CITIES = [{ id:"san-francisco", label:"San Francisco, California, USA", name:"San Francisco Bay Area", lat:37.7749, lon:-122.4194, km:50 }];
+const CITIES = [{ id:"san-francisco", label:"San Francisco, California, USA", name:"the San Francisco Bay Area", lat:37.7749, lon:-122.4194, km:50 },
+  { id:"singapore", label:"Singapore", name:"Singapore", lat:1.3521, lon:103.8198, km:40 }];
 const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const cityLabel = id => (CITIES.find(c => c.id === id) || {}).label || "";
 const TABS = [["list","Living list"],["moments","Moments"],["now","Now"]];
@@ -19,6 +20,8 @@ const KEY = "living-list-v1";
 const THIS_YEAR = new Date().getFullYear();
 
 let S = load();
+let cal = null; // calendar import in progress: { items:[...], picked:Set } or { error }
+const PROMPTS = ["A trip I took","A show or concert I saw","Something I learned","A personal best","Time with people I love","Something I made","A place I explored","Something I helped with"];
 let confirmReset = false, editLoc = false, editInterests = false, showAllIdeas = false, passing = null, importMsg = "";
 const editing = new Set();
 let city = { slug: "", data: null, error: "" };
@@ -133,6 +136,79 @@ function signal(ev, k, reason){
   S.signals[k].push(rec);
 }
 
+/* ---------- Calendar import (read on this device only) ---------- */
+const WORK = /\b(1:1|1-1|one on one|standup|stand-up|sync|sprint|retro|sync-up|interview|meeting|mtg|call|zoom|teams|webex|review|planning|ooo|out of office|hold|block|focus time|busy|tentative|lunch break|commute|reminder|deadline|payroll|invoice|dentist|doctor|appointment|pick ?up|drop ?off|haircut|oil change|bill)\b/i;
+const GOOD = /\b(concert|show|theat(er|re)|musical|opera|ballet|symphony|recital|festival|museum|exhibit|gallery|trip|vacation|holiday|flight|hike|camping|beach|wedding|birthday|party|anniversary|graduation|reunion|celebration|dinner|brunch|race|marathon|5k|10k|half|tournament|game|match|class|workshop|lesson|course|retreat|volunteer|performance|gig|comedy|play|tour|visit|weekend|getaway|cruise|ski|surf|swim|dance|choir|book club|reading|talk|lecture|conference|launch|premiere)\b/i;
+function icsUnescape(v){ return v.replace(/\\n/gi, " ").replace(/\\([,;\\])/g, "$1").trim(); }
+function icsDate(v){ const m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/.exec(v || ""); if (!m) return null; return { d:new Date(+m[1], +m[2]-1, +m[3], +(m[4]||0), +(m[5]||0)), allDay:!m[4] }; }
+function parseIcs(text){
+  const lines = text.replace(/\r\n?/g, "\n").replace(/\n[ \t]/g, "").split("\n");
+  const out = []; let ev = null;
+  for (const line of lines){
+    if (line === "BEGIN:VEVENT"){ ev = {}; continue; }
+    if (line === "END:VEVENT"){ if (ev) out.push(ev); ev = null; continue; }
+    if (!ev) continue;
+    const i = line.indexOf(":"); if (i < 0) continue;
+    const key = line.slice(0, i).split(";")[0].toUpperCase(), v = line.slice(i + 1);
+    if (key === "SUMMARY") ev.title = icsUnescape(v);
+    else if (key === "LOCATION") ev.where = icsUnescape(v).split(",")[0];
+    else if (key === "DTSTART") ev.start = icsDate(v);
+    else if (key === "DTEND") ev.end = icsDate(v);
+    else if (key === "RRULE") ev.recurring = true;
+    else if (key === "RECURRENCE-ID") ev.recurring = true;
+    else if (key === "STATUS" && /CANCELLED/i.test(v)) ev.cancelled = true;
+  }
+  return out;
+}
+function suggestFromCalendar(events){
+  const now = new Date(), from = new Date(now); from.setFullYear(now.getFullYear() - 1);
+  const past = events.filter(e => e.title && e.start && !e.cancelled && e.start.d >= from && e.start.d <= now);
+  const counts = {}; past.forEach(e => { const k = e.title.toLowerCase(); counts[k] = (counts[k] || 0) + 1; });
+  const have = new Set(moments().map(e => e.title.toLowerCase()));
+  const seen = new Set(), scored = [];
+  for (const e of past){
+    const k = e.title.toLowerCase();
+    if (seen.has(k) || have.has(k) || e.recurring || counts[k] > 2 || WORK.test(e.title) || e.title.length < 3) continue;
+    seen.add(k);
+    let sc = 0;
+    if (GOOD.test(e.title)) sc += 3;
+    const days = e.end ? (e.end.d - e.start.d) / 864e5 : 0;
+    if (e.start.allDay && days >= 2) sc += 3;
+    const dow = e.start.d.getDay(); if (dow === 0 || dow === 6) sc += 1;
+    if (!e.start.allDay && e.start.d.getHours() >= 17) sc += 1;
+    if (e.where) sc += 1;
+    if (e.start.allDay && days < 2 && !GOOD.test(e.title)) sc -= 2;
+    if (/^(busy|private|blocked)$/i.test(e.title)) sc -= 5;
+    if (sc >= 2) scored.push({ id:"c" + scored.length, title:e.title.length > 80 ? e.title.slice(0,77) + "..." : e.title, date:e.start.d, where:e.where || "", score:sc });
+  }
+  return scored.sort((a,b) => b.score - a.score || b.date - a.date).slice(0, 40).sort((a,b) => b.date - a.date);
+}
+function readCalendar(file){
+  const r = new FileReader();
+  r.onload = () => {
+    const text = String(r.result || "");
+    if (!/BEGIN:VCALENDAR/.test(text)){ cal = { error:"That file isn't a calendar file. Choose a file that ends in .ics." }; render(); return; }
+    const items = suggestFromCalendar(parseIcs(text));
+    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 3).map(x => x.id)) } : { error:"I didn't find any likely moments from the past year in that file. You can add them by hand above." };
+    render(); document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth" });
+  };
+  r.readAsText(file);
+}
+function calCard(){
+  const fmt = d => d.toLocaleDateString(undefined, { month:"short", day:"numeric", year:"numeric" });
+  if (cal && cal.items) return `<div class="card stack" id="calCard"><h3>From your calendar</h3><p class="hint">These look like moments worth keeping. Untick any that aren't, then add them. Your calendar file stayed on this device.</p>
+    <ul class="calpick">${cal.items.map(x => `<li><label><input type="checkbox" data-cal="${x.id}" ${cal.picked.has(x.id) ? "checked" : ""}><span><span class="t">${esc(x.title)}</span><span class="meta">${esc([fmt(x.date), x.where].filter(Boolean).join(" · "))}</span></span></label></li>`).join("")}</ul>
+    <div class="row"><button class="btn small" data-a="calAdd">Add ${cal.picked.size} to Moments</button><button class="btn link" data-a="calCancel">Cancel</button></div></div>`;
+  return `<div class="card stack" id="calCard"><h3>Bring in your past year from your calendar</h3>
+    <p class="hint">Choose a calendar file and I'll suggest the moments worth keeping, like trips, shows and celebrations. You decide which ones to add. The file is read on this device and never uploaded.</p>
+    ${cal && cal.error ? `<p class="note">${esc(cal.error)}</p>` : ""}
+    <label class="btn small file-label" style="align-self:flex-start">Choose calendar file<input type="file" id="calFile" accept=".ics,text/calendar"></label>
+    <details class="howto"><summary>How do I get my calendar file?</summary>
+      <p><b>Google Calendar</b> (on a computer): Settings, then Import &amp; export, then Export. Open the downloaded zip and choose the .ics file inside.</p>
+      <p><b>Apple Calendar</b> (on a Mac): select a calendar, then File, Export, Export.</p>
+      <p><b>Outlook</b>: Settings, Calendar, Shared calendars, Publish a calendar, then download the ICS link.</p></details></div>`;
+}
+
 /* ---------- Example person ---------- */
 function loadExample(){
   S = fresh(); S.example = true; S.name = "Maya"; S.cityId = "san-francisco"; S.loc = cityLabel("san-francisco"); S.geo = { lat:37.7749, lon:-122.4194 };
@@ -228,6 +304,9 @@ function rbItem(e, i){ const open = editing.has(e.id);
   <button class="x" data-a="unlist" data-id="${e.id}" aria-label="Take ${esc(e.title)} off my list" title="Take off my list">&times;</button></li>`; }
 function vList(){ const c = onList(); const have = new Set(c.map(e => e.title.toLowerCase())); const ideas = IDEAS.filter(t => !have.has(t.toLowerCase())); const shown = showAllIdeas ? ideas : ideas.slice(0,10);
   return `<div class="stack-lg"><div class="stack"><h1>${S.name ? esc(S.name) + "'s" : "Your"} Living list</h1><p class="lede">The big moments you can look back on and feel proud of.</p></div>
+  ${S.welcome && !S.example ? `<div class="card welcome stack"><h3>Your list is started${c.length ? ` with ${c.length} ${c.length === 1 ? "thing" : "things"}` : ""}.</h3>
+    <p>Next, fill in your year. Your calendar already knows where you've been, so the quickest way is to bring it in and keep the moments that mattered.</p>
+    <div class="row"><button class="btn small" data-a="goCal">Bring in my calendar</button><button class="btn small ghost" data-a="goMoments">Add moments myself</button><button class="btn link" data-a="welcomeDone">Later</button></div></div>` : ""}
   <div class="card stack">${c.length ? `<ol class="rb-list">${c.map(rbItem).join("")}</ol><hr>` : ""}
   <div class="inline"><input type="text" id="newList" placeholder="Add something you're proud of" aria-label="Add something you're proud of"><button class="btn small" data-a="addList">Add</button></div></div>
   ${ideas.length ? `<div class="stack"><h3>Ideas for your list</h3><p class="hint">Tap any that are true for you, then make it yours with a few details.</p>
@@ -241,7 +320,9 @@ function momentRow(e){ const open = editing.has(e.id), on = e.listStatus === "co
 function vMoments(){ const all = moments().filter(e => e.year); const years = [...new Set(all.map(e => e.year))].sort((a,b) => b - a);
   return `<div class="stack-lg"><div class="stack"><h1>Moments</h1><p class="lede">The things you're doing in your life, year by year. Star a big one to add it to your Living list.</p></div>
   <div class="inline"><input type="text" id="newMoment" placeholder="Add a moment from this year" aria-label="Add a moment"><button class="btn small" data-a="addMoment">Add</button></div>
-  ${!all.length ? `<p class="hint">No moments yet. Things you finish in This week land here too.</p>` : ""}
+  ${!all.length ? `<div class="stack"><p class="hint">Nothing here yet. What have you done this year? Tap one to start, or bring in your calendar below.</p>
+    <div class="pills">${PROMPTS.map(t => `<button class="pill sm" data-a="prompt" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>` : ""}
+  ${calCard()}
   ${years.map(y => { const its = all.filter(e => e.year === y); return `<div class="stack"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${y === THIS_YEAR ? "This year, " + y : y}</h2><span class="hint">${its.length} ${its.length === 1 ? "moment" : "moments"}</span></div><div class="card"><ul class="mlist">${its.slice().reverse().map(momentRow).join("")}</ul></div></div>`; }).join("")}</div>`; }
 
 /* ---------- Now ---------- */
@@ -263,7 +344,7 @@ function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("h
 function picksBlock(){
   if (!S.loc) return `<p class="hint">Add your city to see things to do near you.</p>`;
   if (!city.data && !city.error) return `<p class="hint">Loading today's picks...</p>`;
-  if (city.error) return `<p class="hint">Picks aren't available in ${esc(S.loc)} yet. Right now they cover the ${esc(CITIES.map(c => c.name).join(", "))}. More places are coming.</p>`;
+  if (city.error) return `<p class="hint">Picks aren't available in ${esc(S.loc)} yet. Right now they cover ${esc(CITIES.map(c => c.name).join(" and "))}. More places are coming.</p>`;
   const all = todaysPicks(); const open = all.filter(e => !S.answered[e.id]);
   return `${city.data.sample ? `<p class="sample">These are sample events until the daily event job runs.</p>` : (city.data.updated ? `<p class="hint">Updated ${esc(city.data.updated)}</p>` : "")}
   ${open.map(pickCard).join("")}
@@ -322,12 +403,24 @@ document.addEventListener("input", ev => {
   if (t.dataset && t.dataset.geo) searchCity(t.id);
 });
 document.addEventListener("change", ev => {
-  if (ev.target.id === "importFile" && ev.target.files && ev.target.files[0]) importData(ev.target.files[0]); });
+  if (ev.target.id === "importFile" && ev.target.files && ev.target.files[0]) importData(ev.target.files[0]);
+  if (ev.target.id === "calFile" && ev.target.files && ev.target.files[0]) readCalendar(ev.target.files[0]);
+  const c = ev.target.dataset && ev.target.dataset.cal;
+  if (c && cal && cal.picked){ ev.target.checked ? cal.picked.add(c) : cal.picked.delete(c); const b = document.querySelector('[data-a="calAdd"]'); if (b) b.textContent = `Add ${cal.picked.size} to Moments`; }
+});
 
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-a]"); if (!b) return;
   const a = b.dataset.a, id = b.dataset.id;
   switch (a){
+  case "goCal": S.welcome = false; S.tab = "moments"; save(); render(); setTimeout(() => document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth" }), 50); break;
+  case "goMoments": S.welcome = false; S.tab = "moments"; save(); render(); window.scrollTo(0,0); document.getElementById("newMoment")?.focus(); break;
+  case "welcomeDone": S.welcome = false; save(); render(); break;
+  case "prompt": { const box = document.getElementById("newMoment"); if (box){ box.value = ""; box.placeholder = b.dataset.t + ": what was it?"; box.focus(); } break; }
+  case "calCancel": cal = null; render(); break;
+  case "calAdd": { if (!cal || !cal.items) break; let n = 0;
+    cal.items.filter(x => cal.picked.has(x.id)).forEach(x => { const e = addMoment(x.title, { year:x.date.getFullYear(), note:[x.date.toLocaleDateString(undefined, { month:"long", day:"numeric" }), x.where].filter(Boolean).join(", ") }); if (e) n++; });
+    cal = null; save(); render(); window.scrollTo(0,0); toast(`Added ${n} ${n === 1 ? "moment" : "moments"}. Star the big ones for your Living list.`); break; }
   case "pickCity": pickCity(b.dataset.box, +b.dataset.i); break;
   case "begin": S.name = val("name").trim(); if (!readCity("loc")) break; S.example = false; city = { slug:"", data:null, error:"" }; go("interests"); break;
   case "example": loadExample(); break;
@@ -338,8 +431,8 @@ document.addEventListener("click", ev => {
   case "intToggle": editInterests = !editInterests; render(); break;
   case "idea": { const e = addMoment(b.dataset.t, { list:true, year:null }); if (S.step === "app" && e){ editing.add(e.id); save(); render(); document.getElementById("n-" + e.id)?.focus(); toast("Added. Make it yours with a few details."); } else { save(); render(); } break; }
   case "addProud": addMoment(val("ownProud"), { list:true, year:null }); save(); render(); break;
-  case "finish": { const w = val("words").trim(); if (w){ splitWords(w).forEach(t => addMoment(t, { list:true, year:null })); S.words = ""; } S.step = "app"; S.tab = "list"; save(); render(); loadCity(); window.scrollTo(0,0); break; }
-  case "tab": S.tab = b.dataset.k; editLoc = false; editInterests = false; passing = null; editing.clear(); save(); render(); window.scrollTo(0,0); if (S.tab === "now") loadCity(); break;
+  case "finish": { const w = val("words").trim(); if (w){ splitWords(w).forEach(t => addMoment(t, { list:true, year:null })); S.words = ""; } S.step = "app"; S.tab = "list"; S.welcome = true; save(); render(); loadCity(); window.scrollTo(0,0); break; }
+  case "tab": S.tab = b.dataset.k; if (S.tab !== "moments") cal = null; editLoc = false; editInterests = false; passing = null; editing.clear(); save(); render(); window.scrollTo(0,0); if (S.tab === "now") loadCity(); break;
   case "addTodo": { const t = val("newTodo").trim(); if (!t) break; S.todos.push({ id:uid(), title:t, when:"", where:"", done:false }); save(); render(); break; }
   case "todo": { const t = S.todos.find(x => x.id === id); if (!t) break; t.done = !t.done;
     if (t.done){ const e = addMoment(t.title, { note:[t.when, t.where].filter(Boolean).join(", ") }); t.momentId = e && e.id; toast("Done. Saved to your moments."); }

@@ -15,7 +15,7 @@ const CITIES = [{ id:"san-francisco", label:"San Francisco, California, USA", na
   { id:"singapore", label:"Singapore", name:"Singapore", lat:1.3521, lon:103.8198, km:40 }];
 const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const cityLabel = id => (CITIES.find(c => c.id === id) || {}).label || "";
-const TABS = [["list","Living list"],["moments","Moments"],["now","Now"]];
+const TABS = [["list","Milestones"],["moments","Moments"],["now","Maybes"]];
 const KEY = "living-list-v1";
 const THIS_YEAR = new Date().getFullYear();
 
@@ -280,7 +280,7 @@ function vInterests(){ return `<div class="stack-lg">${progress()}
   <div class="row"><button class="btn" data-a="next">Continue</button><button class="btn link" data-a="back">Back</button></div></div>`; }
 function vProud(){ const l = onList();
   return `<div class="stack-lg">${progress()}
-  <div class="stack"><p class="eyebrow">Your Living list</p><h2>What are a few things you're proud of?</h2><p class="lede">Big or small, whether or not anyone else knows about them. These start your list, and you can add details later.</p></div>
+  <div class="stack"><p class="eyebrow">Your Milestones</p><h2>What are a few things you're proud of?</h2><p class="lede">Big or small, whether or not anyone else knows about them. These start your list, and you can add details later.</p></div>
   ${l.length ? `<div class="card"><ol class="rb-list">${l.map((e,i) => `<li class="rb"><span class="num">${i+1}</span><div class="rb-title">${esc(e.title)}</div><button class="x" data-a="unlist" data-id="${e.id}" aria-label="Remove ${esc(e.title)}">&times;</button></li>`).join("")}</ol></div>` : ""}
   <div class="pills">${IDEAS.filter(t => !l.some(e => e.title === t)).slice(0,14).map(t => `<button class="pill sm" data-a="idea" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("")}</div>
   <div class="inline"><input type="text" id="ownProud" placeholder="Add your own" aria-label="Add something you're proud of"><button class="btn small ghost" data-a="addProud">Add</button></div>
@@ -302,13 +302,13 @@ function todoRow(t){ return `<li class="todo${t.done ? " done" : ""}"><button cl
   <div class="rb-body"><div class="t">${esc(t.title)}</div>${t.when || t.where ? `<p class="meta">${esc([t.when, t.where].filter(Boolean).join(" · "))}</p>` : ""}</div>
   <button class="x" data-a="todoDel" data-id="${t.id}" aria-label="Remove ${esc(t.title)}" title="Remove">&times;</button></li>`; }
 
-/* ---------- Living list ---------- */
+/* ---------- Milestones ---------- */
 function rbItem(e, i){ const open = editing.has(e.id);
   return `<li class="rb" id="rb-${e.id}"><span class="num">${i+1}</span><div class="rb-body">${open ? editor(e, false) : `<div class="rb-title">${esc(e.title)}</div>${e.note ? `<p class="my-note">${esc(e.note)}</p>` : ""}<div class="links"><button class="btn link" data-a="editOpen" data-id="${e.id}">${e.note ? "Edit" : "Add details"}</button></div>`}</div>
   <button class="x" data-a="unlist" data-id="${e.id}" aria-label="Take ${esc(e.title)} off my list" title="Take off my list">&times;</button></li>`; }
 function vList(){ const c = onList(); const have = new Set(c.map(e => e.title.toLowerCase())); const ideas = IDEAS.filter(t => !have.has(t.toLowerCase())); const shown = showAllIdeas ? ideas : ideas.slice(0,10);
-  return `<div class="stack-lg"><div class="stack"><h1>${S.name ? esc(S.name) + "'s" : "Your"} Living list</h1><p class="lede">The big moments you can look back on and feel proud of.</p></div>
-  ${S.welcome && !S.example ? `<div class="card welcome stack"><h3>Your list is started${c.length ? ` with ${c.length} ${c.length === 1 ? "thing" : "things"}` : ""}.</h3>
+  return `<div class="stack-lg"><div class="stack"><h1>${S.name ? esc(S.name) + "'s" : "Your"} Milestones</h1><p class="tiny">Big, small, or anything in between.</p><p class="lede">The moments you can look back on and feel proud of.</p></div>
+  ${S.welcome && !S.example ? `<div class="card welcome stack"><h3>Your Milestones are started${c.length ? ` with ${c.length} ${c.length === 1 ? "thing" : "things"}` : ""}.</h3>
     <p>Next, fill in your year. Your calendar already knows where you've been, so the quickest way is to bring it in and keep the moments that mattered.</p>
     <div class="row"><button class="btn small" data-a="goCal">Bring in my calendar</button><button class="btn small ghost" data-a="goMoments">Add moments myself</button><button class="btn link" data-a="welcomeDone">Later</button></div></div>` : ""}
   <div class="card stack">${c.length ? `<ol class="rb-list">${c.map(rbItem).join("")}</ol><hr>` : ""}
@@ -319,10 +319,10 @@ function vList(){ const c = onList(); const have = new Set(c.map(e => e.title.to
 
 /* ---------- Moments ---------- */
 function momentRow(e){ const open = editing.has(e.id), on = e.listStatus === "confirmed";
-  return `<li class="mrow"><button class="star${on ? " on" : ""}" data-a="star" data-id="${e.id}" aria-pressed="${on}" aria-label="${on ? "On my Living list" : "Add to my Living list"}" title="${on ? "On your Living list" : "Add to your Living list"}">${on ? "&#9733;" : "&#9734;"}</button>
+  return `<li class="mrow"><button class="star${on ? " on" : ""}" data-a="star" data-id="${e.id}" aria-pressed="${on}" aria-label="${on ? "One of my Milestones" : "Make this a Milestone"}" title="${on ? "One of your Milestones" : "Make this a Milestone"}">${on ? "&#9733;" : "&#9734;"}</button>
   <div class="rb-body">${open ? editor(e, true, true) : `<button class="mtitle" data-a="editOpen" data-id="${e.id}">${esc(e.title)}${e.note ? `<span class="mnote">${esc(e.note)}</span>` : ""}</button>`}</div></li>`; }
 function vMoments(){ const all = moments().filter(e => e.year); const years = [...new Set(all.map(e => e.year))].sort((a,b) => b - a);
-  return `<div class="stack-lg"><div class="stack"><h1>Moments</h1><p class="lede">The things you're doing in your life, year by year. Star a big one to add it to your Living list.</p></div>
+  return `<div class="stack-lg"><div class="stack"><h1>Moments</h1><p class="lede">The things you're doing in your life, year by year. Star the ones that matter most to make them Milestones.</p></div>
   <div class="inline"><input type="text" id="newMoment" placeholder="Add a moment from this year" aria-label="Add a moment"><button class="btn small" data-a="addMoment">Add</button></div>
   ${!all.length ? `<div class="stack"><p class="hint">Nothing here yet. What have you done this year? Tap one to start, or bring in your calendar below.</p>
     <div class="pills">${PROMPTS.map(t => `<button class="pill sm" data-a="prompt" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>` : ""}
@@ -331,10 +331,10 @@ function vMoments(){ const all = moments().filter(e => e.year); const years = [.
 
 /* ---------- Now ---------- */
 function weekBlock(){ const open = S.todos.filter(t => !t.done), done = S.todos.filter(t => t.done);
-  return `<div class="stack"><h2>This week</h2><div class="card stack">
-  ${open.length ? `<ul class="todos">${open.map(todoRow).join("")}</ul>` : `<p class="hint">Nothing planned. Add something, or pick from today's ideas below.</p>`}
-  <div class="inline"><input type="text" id="newTodo" placeholder="Add something to this week" aria-label="Add something to this week"><button class="btn small" data-a="addTodo">Add</button></div>
-  ${done.length ? `<hr><p class="eyebrow">Done this week, saved to Moments</p><ul class="todos">${done.map(todoRow).join("")}</ul>` : ""}</div></div>`; }
+  return `<div class="stack"><h2>Your maybes</h2><div class="card stack">
+  ${open.length ? `<ul class="todos">${open.map(todoRow).join("")}</ul>` : `<p class="hint">Nothing here yet. Add something you might like to do, or pick from today's ideas below. No deadlines.</p>`}
+  <div class="inline"><input type="text" id="newTodo" placeholder="Something you might like to do" aria-label="Add a maybe"><button class="btn small" data-a="addTodo">Add</button></div>
+  ${done.length ? `<hr><p class="eyebrow">Done, saved to Moments</p><ul class="todos">${done.map(todoRow).join("")}</ul>` : ""}</div></div>`; }
 function locLine(){ return `<div class="row" style="justify-content:space-between"><p class="hint">Near ${esc(S.loc || "(no location yet)")}</p><button class="btn link" data-a="locOpen">${S.loc ? "Change" : "Add location"}</button></div>
   ${editLoc ? `<div class="stack" style="gap:8px">${cityPicker("locEdit")}<button class="btn small" data-a="locSave" style="align-self:flex-start">Save</button></div>` : ""}`; }
 function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("https://") ? p.url : ""; const id = esc(p.id);
@@ -344,7 +344,7 @@ function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("h
     <button class="btn link" data-a="pass" data-id="${id}" style="align-self:flex-start">Skip</button></div>` : "";
   return `<div class="card pick"><h3>${esc(p.title)}</h3><p class="meta">${esc([p.when, p.where].filter(Boolean).join(" · "))}</p>
   ${S.picks.stretch === p.id ? `<p class="hint">Something a little new for you.</p>` : ""}
-  <div class="row"><button class="btn small" data-a="like" data-id="${id}">Add to my week</button>${passing === p.id ? "" : `<button class="btn small ghost" data-a="passAsk" data-id="${id}">Not for me</button>`}${u ? `<a class="btn link" href="${esc(u)}" target="_blank" rel="noopener">Details</a>` : ""}</div>${why}</div>`; }
+  <div class="row"><button class="btn small" data-a="like" data-id="${id}">Add to my maybes</button>${passing === p.id ? "" : `<button class="btn small ghost" data-a="passAsk" data-id="${id}">Not for me</button>`}${u ? `<a class="btn link" href="${esc(u)}" target="_blank" rel="noopener">Details</a>` : ""}</div>${why}</div>`; }
 function picksBlock(){
   if (!S.loc) return `<p class="hint">Add your city to see things to do near you.</p>`;
   if (!city.data && !city.error) return `<p class="hint">Loading today's picks...</p>`;
@@ -356,7 +356,7 @@ function picksBlock(){
 function dataBlock(){ return `<div class="stack foot"><h3>Your data</h3><p class="hint">Everything is saved only in this browser. Export a copy now and then so you never lose it.</p>
   <div class="row"><button class="btn small ghost" data-a="export">Export my data</button><label class="btn small ghost file-label">Import<input type="file" id="importFile" accept="application/json,.json"></label><button class="btn link" data-a="startOver">Start over</button></div>
   ${importMsg ? `<p class="note">${esc(importMsg)}</p>` : ""}</div>`; }
-function vNow(){ return `<div class="stack-lg"><div class="stack"><h1>Now</h1><p class="lede">Your week, and a few things worth trying. Then close the app and go live.</p></div>
+function vNow(){ return `<div class="stack-lg"><div class="stack"><h1>Maybes</h1><p class="lede">Things you might like to do, whenever the time is right. Do one and it becomes a Moment.</p></div>
   ${weekBlock()}
   <div class="stack"><h2>Today's picks</h2>${locLine()}${picksBlock()}</div>
   <div class="stack"><div class="row" style="justify-content:space-between"><h3>Your interests</h3><button class="btn link" data-a="intToggle">${editInterests ? "Done" : "Edit"}</button></div>
@@ -424,7 +424,7 @@ document.addEventListener("click", ev => {
   case "calCancel": cal = null; render(); break;
   case "calAdd": { if (!cal || !cal.items) break; let n = 0;
     cal.items.filter(x => cal.picked.has(x.id)).forEach(x => { const e = addMoment(x.title, { year:x.date.getFullYear(), note:[x.date.toLocaleDateString(undefined, { month:"long", day:"numeric" }), x.where].filter(Boolean).join(", ") }); if (e) n++; });
-    cal = null; save(); render(); window.scrollTo(0,0); toast(`Added ${n} ${n === 1 ? "moment" : "moments"}. Star the big ones for your Living list.`); break; }
+    cal = null; save(); render(); window.scrollTo(0,0); toast(`Added ${n} ${n === 1 ? "moment" : "moments"}. Star the ones that matter most to make them Milestones.`); break; }
   case "pickCity": pickCity(b.dataset.box, +b.dataset.i); break;
   case "begin": S.name = val("name").trim(); if (!readCity("loc")) break; S.example = false; city = { slug:"", data:null, error:"" }; go("interests"); break;
   case "example": loadExample(); break;
@@ -444,20 +444,20 @@ document.addEventListener("click", ev => {
     save(); render(); break; }
   case "todoDel": S.todos = S.todos.filter(x => x.id !== id); save(); render(); break;
   case "addMoment": { const e = addMoment(val("newMoment")); if (e) toast("Saved to this year"); save(); render(); break; }
-  case "star": { const e = findExp(id); if (e){ e.listStatus = e.listStatus === "confirmed" ? "none" : "confirmed"; toast(e.listStatus === "confirmed" ? "Added to your Living list" : "Taken off your Living list. It's still a moment."); } save(); render(); break; }
+  case "star": { const e = findExp(id); if (e){ e.listStatus = e.listStatus === "confirmed" ? "none" : "confirmed"; toast(e.listStatus === "confirmed" ? "Now one of your Milestones" : "No longer a Milestone. It's still a moment."); } save(); render(); break; }
   case "remove": { const e = findExp(id); if (e){ e.listStatus = "removed"; editing.delete(e.id); } save(); render(); toast("Removed"); break; }
   case "unlist": { const e = findExp(id); if (!e) break;
     if (S.step !== "app") S.exp = S.exp.filter(x => x !== e);
-    else if (e.year){ e.listStatus = "none"; toast("Taken off your Living list. It's still in Moments."); }
-    else { e.listStatus = "removed"; toast("Taken off your Living list."); }
+    else if (e.year){ e.listStatus = "none"; toast("No longer a Milestone. It's still in Moments."); }
+    else { e.listStatus = "removed"; toast("Taken off your Milestones."); }
     save(); render(); break; }
-  case "addList": { const e = addMoment(val("newList"), { list:true, year:null }); if (e){ editing.add(e.id); toast("Added to your Living list"); } save(); render(); break; }
+  case "addList": { const e = addMoment(val("newList"), { list:true, year:null }); if (e){ editing.add(e.id); toast("Added to your Milestones"); } save(); render(); break; }
   case "moreIdeas": showAllIdeas = !showAllIdeas; render(); break;
   case "editOpen": editing.add(id); render(); document.getElementById("t-" + id)?.focus(); break;
   case "editDone": editing.delete(id); save(); render(); break;
   case "locOpen": editLoc = !editLoc; render(); document.getElementById("locEdit")?.focus(); break;
   case "locSave": { if (readCity("locEdit")){ S.picks = { date:"", ids:[] }; editLoc = false; city = { slug:"", data:null, error:"" }; save(); render(); loadCity(); } break; }
-  case "like": { const e = eventById(id); if (!e) break; S.answered[id] = "liked"; signal(e, "liked"); S.todos.push({ id:uid(), title:e.title, when:e.when || "", where:e.where || "", done:false }); save(); render(); toast("Added to This week"); break; }
+  case "like": { const e = eventById(id); if (!e) break; S.answered[id] = "liked"; signal(e, "liked"); S.todos.push({ id:uid(), title:e.title, when:e.when || "", where:e.where || "", done:false }); save(); render(); toast("Added to your maybes"); break; }
   case "passAsk": passing = id; render(); break;
   case "pass": { const e = eventById(id); if (!e) break; const reason = b.dataset.own ? val("why-" + id).trim() : (b.dataset.r || ""); S.answered[id] = "passed"; signal(e, "passed", reason); passing = null; save(); render(); toast("Noted. You'll see less like this."); break; }
   case "export": exportData(); break;

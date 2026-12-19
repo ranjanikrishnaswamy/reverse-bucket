@@ -9,8 +9,10 @@ const INTERESTS = ["Dance","Singing","Live music","Theater","Museums and art","C
 const IDEAS = ["Learned to swim","Ran a race","Traveled somewhere on my own","Learned a new language","Performed on stage","Raised a child","Kept a friendship for decades","Changed careers","Moved to a new city","Lived in another country","Started my own business","Went back to school","Volunteered","Cared for someone who needed me","Taught someone a skill","Made something with my hands","Finished something really hard","Got through a hard time","Started over","Learned to drive","Climbed a mountain","Learned an instrument I love","Planted a garden","Hosted a big family meal","Stood up for something I believe in","Helped a friend through something big"];
 const REASONS = ["Not my thing","Too far","Bad timing","Too expensive","Already done it","Not this week"];
 const STEPS = ["welcome","interests","proud"];
-// Cities with a daily events file (events/<id>.json). Add a line here when a city is added.
-const CITIES = [{ id:"san-francisco", label:"San Francisco, California, USA" }];
+// Cities with a daily events file (events/<id>.json). Anyone living within `km` of the
+// center gets that city's picks. Add a line here when a city is added.
+const CITIES = [{ id:"san-francisco", label:"San Francisco, California, USA", name:"San Francisco Bay Area", lat:37.7749, lon:-122.4194, km:50 }];
+const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const cityLabel = id => (CITIES.find(c => c.id === id) || {}).label || "";
 const TABS = [["list","Living list"],["moments","Moments"],["now","Now"]];
 const KEY = "living-list-v1";
@@ -37,7 +39,7 @@ function normalize(o){
   s.signals = { liked: (s.signals && s.signals.liked) || [], passed: (s.signals && s.signals.passed) || [] };
   s.answered = s.answered || {};
   if (s.cityId === undefined || s.cityId === null || s.cityId === ""){ const g = citySlug(s.loc); s.cityId = CITIES.some(c => c.id === g) ? g : (s.loc ? "other" : ""); }
-  if (cityLabel(s.cityId)) s.loc = cityLabel(s.cityId);
+  if (cityLabel(s.cityId) && !s.geo){ const c = CITIES.find(x => x.id === s.cityId); s.geo = { lat:c.lat, lon:c.lon }; }
   s.picks = s.picks && Array.isArray(s.picks.ids) ? s.picks : { date:"", ids:[] };
   return s;
 }
@@ -133,7 +135,7 @@ function signal(ev, k, reason){
 
 /* ---------- Example person ---------- */
 function loadExample(){
-  S = fresh(); S.example = true; S.name = "Maya"; S.cityId = "san-francisco"; S.loc = cityLabel("san-francisco");
+  S = fresh(); S.example = true; S.name = "Maya"; S.cityId = "san-francisco"; S.loc = cityLabel("san-francisco"); S.geo = { lat:37.7749, lon:-122.4194 };
   S.interests = ["Singing","Running","Hiking and outdoors","Volunteering","Food and dining"];
   [["Raised a child",""],["Kept a friendship for decades","Dana and I have been friends since we were nine."],["Ran a race","A half marathon at 44. I couldn't run a mile when I started."],["Changed careers",""],["Moved to a new city",""]].forEach(([t,n]) => addMoment(t, { list:true, note:n, year:null }));
   addMoment("Sang a solo at the winter choir concert", { year:THIS_YEAR - 1 });
@@ -153,15 +155,45 @@ function vWelcome(){ return `<div class="stack-lg">${progress()}
   <div class="stack" style="gap:6px"><button class="btn ghost full" data-a="example">Try it with an example person</button><p class="hint">Fills in a made-up person so you can look around.</p></div></div>`; }
 function interestPills(){ return `<div class="pills">${[...INTERESTS, ...S.interests.filter(v => !INTERESTS.includes(v))].map(v => { const on = S.interests.includes(v); return `<button class="pill sm ${on ? "on" : ""}" data-a="toggleInt" data-v="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`; }).join("")}</div>
   <div class="inline"><input type="text" id="ownInt" placeholder="Something else you're into" aria-label="Add your own interest"><button class="btn small ghost" data-a="addInt">Add</button></div>`; }
-function cityPicker(id){ const other = S.cityId === "other";
-  return `<select id="${id}" data-other="${id}-other" aria-label="Your city"><option value="" ${S.cityId ? "" : "selected"} disabled>Choose your city</option>
-  ${CITIES.map(c => `<option value="${c.id}" ${S.cityId === c.id ? "selected" : ""}>${esc(c.label)}</option>`).join("")}
-  <option value="other" ${other ? "selected" : ""}>Somewhere else</option></select>
-  <input type="text" id="${id}-other" value="${other ? esc(S.loc) : ""}" placeholder="City, state or region, country" aria-label="Your city" ${other ? "" : "hidden"}>`; }
-function readCity(id){ const v = val(id); if (!v) return false;
-  if (v === "other"){ const t = val(id + "-other").trim(); if (!t){ toast("Type your city"); document.getElementById(id + "-other")?.focus(); return false; } S.cityId = "other"; S.loc = t; }
-  else { S.cityId = v; S.loc = cityLabel(v); }
-  return true; }
+function cityPicker(id){ return `<div class="citybox"><input type="text" id="${id}" data-geo="1" value="${esc(S.loc)}" placeholder="Start typing your city" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list" aria-label="Your city">
+  <div class="citylist" id="${id}-list" role="listbox" hidden></div></div>`; }
+const geo = { results:{}, chosen:{}, timer:null, failed:false, active:{} };
+function placeLabel(p){ const parts = [p.name]; if (p.admin1 && p.admin1 !== p.name) parts.push(p.admin1); if (p.country && p.country !== p.admin1) parts.push(p.country); return parts.join(", "); }
+function km(a, b){ const R = 6371, t = Math.PI/180, dLa = (b.lat-a.lat)*t, dLo = (b.lon-a.lon)*t; const h = Math.sin(dLa/2)**2 + Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+function nearestCity(g){ if (!g) return null; return CITIES.map(c => ({ c, d:km(g, c) })).filter(x => x.d <= x.c.km).sort((x,y) => x.d - y.d).map(x => x.c)[0] || null; }
+function showList(id){
+  const list = document.getElementById(id + "-list"), box = document.getElementById(id); if (!list || !box) return;
+  const rs = geo.results[id] || [], q = box.value.trim();
+  if (!q || q.length < 2 || (geo.chosen[id] && geo.chosen[id].label === q)){ list.hidden = true; box.setAttribute("aria-expanded","false"); return; }
+  list.innerHTML = rs.length ? rs.map((p,i) => `<button type="button" class="cityopt${geo.active[id] === i ? " on" : ""}" role="option" aria-selected="${geo.active[id] === i}" data-a="pickCity" data-box="${id}" data-i="${i}">${esc(p.label)}</button>`).join("")
+    : `<p class="hint cityempty">${geo.failed ? "Can't look up cities right now. You can keep what you typed." : "No matching places yet. Keep typing."}</p>`;
+  list.hidden = false; box.setAttribute("aria-expanded","true");
+}
+function searchCity(id){
+  clearTimeout(geo.timer); geo.chosen[id] = null; geo.active[id] = -1;
+  const q = val(id).trim(); if (q.length < 2){ geo.results[id] = []; showList(id); return; }
+  geo.timer = setTimeout(async () => {
+    try {
+      const r = await fetch(`${GEO_URL}?name=${encodeURIComponent(q)}&count=8&language=en&format=json`);
+      const d = await r.json(); geo.failed = false;
+      if (val(id).trim() !== q) return;
+      const seen = new Set();
+      geo.results[id] = (d.results || []).map(p => ({ label:placeLabel(p), lat:p.latitude, lon:p.longitude })).filter(p => !seen.has(p.label) && seen.add(p.label));
+    } catch(e) { geo.failed = true; geo.results[id] = []; }
+    showList(id);
+  }, 250);
+}
+function pickCity(id, i){ const p = (geo.results[id] || [])[i]; if (!p) return; geo.chosen[id] = p; const box = document.getElementById(id); box.value = p.label; showList(id); box.focus(); }
+function readCity(id){
+  const typed = val(id).trim(); if (!typed) return true;
+  const ch = geo.chosen[id];
+  if (ch && ch.label === typed){ S.loc = ch.label; S.geo = { lat:ch.lat, lon:ch.lon }; }
+  else if (typed === S.loc) return true;
+  else if ((geo.results[id] || []).length){ toast("Choose your city from the list"); showList(id); document.getElementById(id)?.focus(); return false; }
+  else { S.loc = typed; S.geo = null; }
+  const c = nearestCity(S.geo); S.cityId = c ? c.id : "other";
+  return true;
+}
 function vInterests(){ return `<div class="stack-lg">${progress()}
   <div class="stack"><p class="eyebrow">Your interests</p><h2>What are you into these days?</h2><p class="lede">Pick as many as you like. They shape the things you'll be offered to try, and you can change them anytime.</p></div>
   ${interestPills()}
@@ -231,7 +263,7 @@ function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("h
 function picksBlock(){
   if (!S.loc) return `<p class="hint">Add your city to see things to do near you.</p>`;
   if (!city.data && !city.error) return `<p class="hint">Loading today's picks...</p>`;
-  if (city.error) return `<p class="hint">Picks aren't available in ${esc(S.loc)} yet. Right now they cover ${esc(CITIES.map(c => c.label.split(",")[0]).join(", "))}. More places are coming.</p>`;
+  if (city.error) return `<p class="hint">Picks aren't available in ${esc(S.loc)} yet. Right now they cover the ${esc(CITIES.map(c => c.name).join(", "))}. More places are coming.</p>`;
   const all = todaysPicks(); const open = all.filter(e => !S.answered[e.id]);
   return `${city.data.sample ? `<p class="sample">These are sample events until the daily event job runs.</p>` : (city.data.updated ? `<p class="hint">Updated ${esc(city.data.updated)}</p>` : "")}
   ${open.map(pickCard).join("")}
@@ -287,17 +319,17 @@ document.addEventListener("input", ev => {
   if (k === "t-" && e){ const v = t.value.trim(); if (v){ e.title = v; save(); } }
   if (k === "y-" && e){ const y = parseInt(t.value, 10); if (y > 1900 && y <= THIS_YEAR + 1){ e.year = y; save(); } }
   if (t.id === "words"){ S.words = t.value; save(); }
+  if (t.dataset && t.dataset.geo) searchCity(t.id);
 });
 document.addEventListener("change", ev => {
-  const o = ev.target.dataset && ev.target.dataset.other;
-  if (o){ const box = document.getElementById(o); if (box){ box.hidden = ev.target.value !== "other"; if (!box.hidden) box.focus(); } }
   if (ev.target.id === "importFile" && ev.target.files && ev.target.files[0]) importData(ev.target.files[0]); });
 
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-a]"); if (!b) return;
   const a = b.dataset.a, id = b.dataset.id;
   switch (a){
-  case "begin": S.name = val("name").trim(); readCity("loc"); S.example = false; city = { slug:"", data:null, error:"" }; go("interests"); break;
+  case "pickCity": pickCity(b.dataset.box, +b.dataset.i); break;
+  case "begin": S.name = val("name").trim(); if (!readCity("loc")) break; S.example = false; city = { slug:"", data:null, error:"" }; go("interests"); break;
   case "example": loadExample(); break;
   case "back": { const i = STEPS.indexOf(S.step); go(STEPS[Math.max(0, i - 1)]); break; }
   case "next": { const i = STEPS.indexOf(S.step); go(STEPS[i + 1]); break; }
@@ -338,6 +370,12 @@ document.addEventListener("click", ev => {
   }
 });
 document.addEventListener("keydown", e => {
+  if (e.target.dataset && e.target.dataset.geo){
+    const id = e.target.id, rs = geo.results[id] || [], list = document.getElementById(id + "-list"), open = list && !list.hidden && rs.length;
+    if (open && (e.key === "ArrowDown" || e.key === "ArrowUp")){ e.preventDefault(); const n = rs.length, cur = geo.active[id] ?? -1; geo.active[id] = e.key === "ArrowDown" ? (cur + 1) % n : (cur - 1 + n) % n; showList(id); return; }
+    if (open && e.key === "Enter" && (geo.active[id] ?? -1) >= 0){ e.preventDefault(); pickCity(id, geo.active[id]); return; }
+    if (e.key === "Escape" && list){ list.hidden = true; return; }
+  }
   const m = { ownInt:"addInt", ownProud:"addProud", newTodo:"addTodo", newMoment:"addMoment", newList:"addList", locEdit:"locSave" }[e.target.id];
   if (e.key === "Enter" && m){ e.preventDefault(); document.querySelector(`[data-a="${m}"]`)?.click(); }
 });

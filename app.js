@@ -390,16 +390,16 @@ function calCard(){
     <p class="tiny">Tap any title to change the wording before you add it.</p>
     <ul class="calpick">${cal.items.map(x => `<li><input type="checkbox" data-cal="${x.id}" ${cal.picked.has(x.id) ? "checked" : ""} aria-label="Keep ${esc(x.title)}"><div class="calrow"><input type="text" class="caltitle" data-calt="${x.id}" value="${esc(x.title)}" aria-label="Moment title"><span class="meta">${esc([x.series ? "Started " + fmt(x.date) + (x.sessions ? `, ${x.sessions} sessions` : ", repeating") : fmt(x.date), x.where].filter(Boolean).join(" · "))}</span>${x.orig && x.orig !== x.title ? `<span class="tiny">In your calendar: ${esc(x.orig)}</span>` : ""}</div></li>`).join("")}</ul>
     <div class="row"><button class="btn small" data-a="calAdd">Add ${cal.picked.size} to My Days</button><button class="btn link" data-a="calCancel">Cancel</button></div></div>`;
-  return `<div class="card stack" id="calCard"><h3>Bring in your past year from your calendar</h3>
-    <p class="hint">Choose a calendar file and you'll get suggestions for the moments worth keeping, like trips, shows and celebrations. You decide which ones to add.</p>
-    ${AI_URL ? `<label class="optin"><input type="checkbox" id="calAi" ${S.calAi !== false ? "checked" : ""}><span>Let Claude choose the moments that mattered. Event titles, dates and places from the past year are sent to Claude only to make the suggestions, and aren't kept. Untick to keep everything on this device and use simple rules.</span></label>`
+  return `<div class="card stack" id="calCard"><h3>Bring in your past year</h3>
+    <p class="hint">From your calendar. You choose which moments to keep.</p>
+    <details class="howto"><summary>How do I get my calendar file?</summary>
+      <p><b>Google Calendar</b> (on a computer): Settings, then Import &amp; export, then Export. Open the zip and choose the .ics file.</p>
+      <p><b>Apple Calendar</b> (on a Mac): pick a calendar, then File, Export, Export.</p>
+      <p><b>Outlook</b>: Settings, Calendar, Shared calendars, Publish a calendar, then download the ICS link.</p></details>
+    ${AI_URL ? `<label class="optin"><input type="checkbox" id="calAi" ${S.calAi !== false ? "checked" : ""}><span><b>Let Claude pick the moments</b><br><span class="tiny">Sends event titles, dates and places just for this. Not kept. Untick to keep it all on this device.</span></span></label>`
       : `<p class="tiny">The file is read on this device and never uploaded.</p>`}
     ${cal && cal.error ? `<p class="note">${esc(cal.error)}</p>` : ""}
-    <label class="btn small file-label" style="align-self:flex-start">Choose calendar file<input type="file" id="calFile" accept=".ics,text/calendar"></label>
-    <details class="howto"><summary>How do I get my calendar file?</summary>
-      <p><b>Google Calendar</b> (on a computer): Settings, then Import &amp; export, then Export. Open the downloaded zip and choose the .ics file inside.</p>
-      <p><b>Apple Calendar</b> (on a Mac): select a calendar, then File, Export, Export.</p>
-      <p><b>Outlook</b>: Settings, Calendar, Shared calendars, Publish a calendar, then download the ICS link.</p></details></div>`;
+    <label class="btn small file-label" style="align-self:flex-start">Choose calendar file<input type="file" id="calFile" accept=".ics,text/calendar"></label></div>`;
 }
 
 /* ---------- Your story so far (AI) ---------- */

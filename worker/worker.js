@@ -118,6 +118,24 @@ async function story(b, env) {
   }
   if (lines.length < 2) return { story: "" }; // not enough to write a story yet; the app says so
 
+  // Strengths style: one line naming two or three strengths. The My Life list below it is the proof.
+  if (b.style !== "plain") {
+    const sys = `${DIYA_VOICE}
+
+Your job here: write one sentence, in the person's own voice, naming two or three strengths that their milestones below clearly show. Example of the form: I'm curious, loyal, and someone who sticks with things.
+- Plain everyday words, the way a person would describe themselves to a friend. Never grand or poetic words like resilient or quiet strength.
+- Each strength must be clearly shown by at least one of their milestones. Prefer their own reasons ("what made it matter") and notes when choosing.
+- One sentence only, under 20 words, starting with "I'm". No explanation, no examples, nothing after it. Their list is shown right below it and speaks for itself.
+- In this one job, naming strengths is allowed, as an exception to the rule about traits, because their own milestones show them.`;
+    const user1 = `What they kept:\n${lines.join("\n")}`;
+    for (let i = 0; i < 2; i++) {
+      let t = noDashes(await claude(env, STORY_MODEL, sys, user1, 120)).split(/\n/)[0].trim();
+      const words = t.split(/\s+/).length;
+      if (words >= 3 && words <= 30 && !midSentence(t)) return { story: t };
+    }
+    throw new Error("Couldn't find the words just now. Please try again.");
+  }
+
   const shape = b.style === "plain" ? `Shape it like this:
 1. Open with what their entries have in common, said plainly in a sentence or two, with one or two specific examples. Good: "I'm always looking for something new to check out, whether it's a Kiki Ball or an Ilaiyaraaja concert." Open with something about them, not with a child, partner or job.
 2. Then the big events, with room to breathe and their real details (names, places). Big means marked "One of the big ones", or clearly a life event.

@@ -1,27 +1,16 @@
 /* One calm phone-width column: onboarding, then a three-tab app with a bottom bar. */
 :root{
   color-scheme:light;
-  --bg:#E9ECE7; --surface:#F7F8F4; --ink:#1D2624; --muted:#5A6762; --line:#CBD2CA;
-  --accent:#2F5D50; --accent-ink:#F3F6F2; --accent-soft:#D6E3DB; --warn:#8A5A1F;
-  --st1:#A9B4AC; --st2:#C9BBA7; --st3:#8FA0A9; --st4:#B7AF9C; --st5:#9BAA97;
-  --bark:#6E5A48; --leaf1:#4F8A5B; --leaf2:#6FA266; --leaf3:#8DB86E; --ground:#D3D9CF;
-  --glass:#FFFFFF8C; --glass-edge:#93A79F; --lid:#B7AF9C;
-  --display:"Alegreya", Georgia, "Times New Roman", serif;
-  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg:#F7F6F2; --surface:#FFFFFF; --ink:#1D1D1F; --muted:#5F5E5A; --line:#E6E3DA;
+  --accent:#9A6B12; --accent-ink:#FFFFFF; --accent-soft:#F6EBCF; --warn:#9A4B12;
+  --tab-on:#c2701e; --tab-on-soft:#F9E7D2; --glow:rgba(233,185,73,0.30);
+  --st1:#C9C3B4; --st2:#D8CBB2; --st3:#B9BFC6; --st4:#CFC5AE; --st5:#BFC7B6;
+  --bark:#6E5A48; --leaf1:#4F8A5B; --leaf2:#6FA266; --leaf3:#8DB86E; --ground:#E6E3DA;
+  --glass:#FFFFFF8C; --glass-edge:#CFC8B6; --lid:#CFC5AE;
+  --display:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r:14px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141A19; --surface:#1D2523; --ink:#E5EBE7; --muted:#9BA9A3; --line:#33403C;
-  --accent:#8FC4B0; --accent-ink:#0F1F1A; --accent-soft:#22362F; --warn:#E0B074;
-  --st1:#56625B; --st2:#6E6354; --st3:#4E5E67; --st4:#635C4E; --st5:#56644F;
-  --bark:#9C8571; --leaf1:#5E9E6A; --leaf2:#7DB273; --leaf3:#A0C982; --ground:#2A3532;
-  --glass:#FFFFFF14; --glass-edge:#5B6E68; --lid:#635C4E; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#141A19; --surface:#1D2523; --ink:#E5EBE7; --muted:#9BA9A3; --line:#33403C;
-  --accent:#8FC4B0; --accent-ink:#0F1F1A; --accent-soft:#22362F; --warn:#E0B074;
-  --st1:#56625B; --st2:#6E6354; --st3:#4E5E67; --st4:#635C4E; --st5:#56644F;
-  --bark:#9C8571; --leaf1:#5E9E6A; --leaf2:#7DB273; --leaf3:#A0C982; --ground:#2A3532;
-  --glass:#FFFFFF14; --glass-edge:#5B6E68; --lid:#635C4E; color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -76,8 +65,7 @@ select+input{margin-top:8px}
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 .nav-in{max-width:440px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
 .tab{font:inherit;font-size:.8rem;font-weight:600;background:none;border:none;color:var(--muted);padding:10px 2px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:52px}
-.tab i{width:20px;height:14px;border-radius:50%/60%;background:var(--line);display:block}
-.tab.on{color:var(--accent)} .tab.on i{background:var(--accent)}
+.tab.on{color:var(--tab-on)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.9rem;z-index:9;max-width:90vw;text-align:center}
 .pick{display:flex;flex-direction:column;gap:8px}
 .pick .meta{font-size:.82rem;color:var(--muted)}
@@ -167,3 +155,16 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
 .mssug li:last-child{border-bottom:0;padding-bottom:0}
 .mssug input.caltitle{width:100%;padding:8px 10px;border-radius:8px;font-size:16px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--surface)}
 .mssug .why{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+
+/* Diya: Daylight look */
+h1,h2,h3{letter-spacing:-0.01em}
+body{background:transparent}
+#app::before{content:"";position:fixed;top:-120px;left:50%;width:420px;height:320px;margin-left:-210px;background:radial-gradient(closest-side,var(--glow),rgba(0,0,0,0));pointer-events:none;z-index:-1}
+.brand{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding-top:8px}
+.brand-name{font-weight:600;font-size:20px;letter-spacing:.04em}
+.brand-tag{font-size:13px;color:var(--muted)}
+.tab-ic{display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px}
+.tab.on .tab-ic{background:var(--tab-on-soft)}
+.tab{font-size:.78rem;padding:8px 2px 10px;gap:4px}
+
+.rb .num{color:var(--accent);font-weight:600}

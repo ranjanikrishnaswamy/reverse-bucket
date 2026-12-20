@@ -15,9 +15,15 @@ const CITIES = [{ id:"san-francisco", label:"San Francisco, California, USA", na
   { id:"singapore", label:"Singapore", name:"Singapore", lat:1.3521, lon:103.8198, km:40 }];
 const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const cityLabel = id => (CITIES.find(c => c.id === id) || {}).label || "";
-const TABS = [["list","Milestones"],["moments","Moments"],["now","Maybes"]];
+const TABS = [["list","My Life"],["moments","My Days"],["now","Spark"]];
 const KEY = "living-list-v1";
 const THIS_YEAR = new Date().getFullYear();
+const FLAME = `<svg class="flame" width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#E9B949" opacity="0.18"/><circle cx="32" cy="32" r="17" fill="#E9B949" opacity="0.32"/><path d="M32 16 C39 25 42 31 42 37 A10 10 0 0 1 22 37 C22 31 25 25 32 16 Z" fill="#E9B949"/><path d="M32 28 C35 32 36 35 36 38 A4 4 0 0 1 28 38 C28 35 29 32 32 28 Z" fill="#FFF1C2"/></svg>`;
+const TAB_ICONS = {
+  list:'<path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/><path d="M5 20h14"/>',
+  moments:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  now:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+};
 
 let S = load();
 const AI_URL = String((window.APP_CONFIG || {}).aiUrl || "").replace(/\/+$/, "");
@@ -358,7 +364,7 @@ function calCard(){
   if (cal && cal.items) return `<div class="card stack" id="calCard"><h3>From your calendar</h3><p class="hint">${cal.ai ? `Claude picked ${cal.items.length} moments worth keeping.` : `These ${cal.items.length} look like moments worth keeping.`} Scroll through, untick any that aren't, then add them at the bottom.</p>${cal.note ? `<p class="note">${esc(cal.note)}</p>` : ""}
     <p class="tiny">Tap any title to change the wording before you add it.</p>
     <ul class="calpick">${cal.items.map(x => `<li><input type="checkbox" data-cal="${x.id}" ${cal.picked.has(x.id) ? "checked" : ""} aria-label="Keep ${esc(x.title)}"><div class="calrow"><input type="text" class="caltitle" data-calt="${x.id}" value="${esc(x.title)}" aria-label="Moment title"><span class="meta">${esc([x.series ? "Started " + fmt(x.date) + (x.sessions ? `, ${x.sessions} sessions` : ", repeating") : fmt(x.date), x.where].filter(Boolean).join(" · "))}</span>${x.orig && x.orig !== x.title ? `<span class="tiny">In your calendar: ${esc(x.orig)}</span>` : ""}</div></li>`).join("")}</ul>
-    <div class="row"><button class="btn small" data-a="calAdd">Add ${cal.picked.size} to Moments</button><button class="btn link" data-a="calCancel">Cancel</button></div></div>`;
+    <div class="row"><button class="btn small" data-a="calAdd">Add ${cal.picked.size} to My Days</button><button class="btn link" data-a="calCancel">Cancel</button></div></div>`;
   return `<div class="card stack" id="calCard"><h3>Bring in your past year from your calendar</h3>
     <p class="hint">Choose a calendar file and you'll get suggestions for the moments worth keeping, like trips, shows and celebrations. You decide which ones to add.</p>
     ${AI_URL ? `<label class="optin"><input type="checkbox" id="calAi" ${S.calAi !== false ? "checked" : ""}><span>Let Claude choose the moments that mattered. Event titles, dates and places from the past year are sent to Claude only to make the suggestions, and aren't kept. Untick to keep everything on this device and use simple rules.</span></label>`
@@ -390,7 +396,7 @@ function storyCard(){
   if (!AI_URL || S.example) return "";
   const has = S.story && S.story.text, stale = has && S.story.sig !== storySig();
   if (S.aiOk && (!has || stale) && !storyRun.loading && !storyRun.error && (onList().length || moments().length)) setTimeout(writeStory, 0);
-  const note = `<p class="tiny">Written by Claude from your Milestones and Moments. They're sent only to write this and aren't kept.</p>`;
+  const note = `<p class="tiny">Written by Claude from My Life and My Days. They're sent only to write this and aren't kept.</p>`;
   if (!has && !S.aiOk) return `<div class="card story-card stack"><h3>Your story so far</h3><p class="hint">A short portrait of you, written from what you've kept here. It changes as your story grows.</p>
     <button class="btn small" data-a="storyGo" style="align-self:flex-start">Write my story so far</button>${note}</div>`;
   return `<div class="card story-card stack"><h3>Your story so far</h3>
@@ -410,7 +416,7 @@ async function findMilestones(){
     const d = await aiPost("/milestones", { moments:ms.map(e => ({ title:e.title, year:e.year, note:e.note })), milestones:onList().map(e => ({ title:e.title })), passed:S.msPassed || [] });
     S.msSuggest = (d.suggestions || []).map((x, k) => ({ id:"m" + Date.now().toString(36) + k, title:x.title, why:x.why || "", from:(x.from || []).map(i => ms[i] && ms[i].title).filter(Boolean) }));
     S.msChecked = todayKey();
-    msRun = { loading:false, error:S.msSuggest.length ? "" : "Claude didn't find new Milestones in your moments this time." + (d.note ? " (" + String(d.note).slice(0, 140) + ")" : "") };
+    msRun = { loading:false, error:S.msSuggest.length ? "" : "Claude didn't find anything new for My Life in your days this time." + (d.note ? " (" + String(d.note).slice(0, 140) + ")" : "") };
     save();
   } catch(e) { msRun = { loading:false, error:`Couldn't look just now. Try again in a bit. (${String(e && e.message || e).slice(0, 140)})` }; }
   if (S.tab === "list") render();
@@ -420,13 +426,13 @@ function msCard(){
   const ms = moments().filter(e => e.listStatus !== "confirmed");
   const sug = S.msSuggest || [];
   if (ms.length < 3 && !sug.length) return "";
-  const note = `<p class="tiny">Your Moments and Milestones are sent to Claude only to make these suggestions, and aren't kept. You decide what goes on your list.</p>`;
-  return `<div class="card stack" id="msCard"><h3>Milestones hiding in your moments</h3>
+  const note = `<p class="tiny">My Life and My Days are sent to Claude only to make these suggestions, and aren't kept. You decide what goes on your list.</p>`;
+  return `<div class="card stack" id="msCard"><h3>Worth adding to My Life?</h3>
     ${sug.length ? `<p class="hint">Claude noticed these. Add the ones that feel true, and change the wording if you like.</p>
-      <ul class="mssug">${sug.map(x => `<li><input type="text" class="caltitle" data-mst="${x.id}" value="${esc(x.title)}" aria-label="Milestone title">
+      <ul class="mssug">${sug.map(x => `<li><input type="text" class="caltitle" data-mst="${x.id}" value="${esc(x.title)}" aria-label="Title">
         ${x.why ? `<p class="why">${esc(x.why)}</p>` : ""}
         ${msAsk === x.id ? `<div class="ask"><p>What's off about it? This helps the next suggestions.</p><div class="pills">${["Not a milestone to me","Too everyday","Not true","Wrong words"].map(r => `<button class="pill sm" data-a="msPass" data-id="${x.id}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div><button class="btn link" data-a="msPass" data-id="${x.id}" style="align-self:flex-start">Skip</button></div>`
-          : `<div class="row"><button class="btn small" data-a="msAdd" data-id="${x.id}">Add to Milestones</button><button class="btn link" data-a="msNo" data-id="${x.id}">Not quite</button></div>`}</li>`).join("")}</ul>`
+          : `<div class="row"><button class="btn small" data-a="msAdd" data-id="${x.id}">Add to My Life</button><button class="btn link" data-a="msNo" data-id="${x.id}">Not quite</button></div>`}</li>`).join("")}</ul>`
       : `<p class="hint">Claude can look across your ${ms.length} moments for things worth keeping on your list: a first, something brave, or a pattern that adds up to something.</p>`}
     ${msRun.loading ? `<p class="hint">Looking through your moments...</p>` : ""}
     ${msRun.error ? `<p class="note">${esc(msRun.error)}</p>` : ""}
@@ -505,7 +511,7 @@ function vInterests(){ return `<div class="stack-lg">${progress()}
   <div class="row"><button class="btn" data-a="next">Continue</button><button class="btn link" data-a="back">Back</button></div></div>`; }
 function vProud(){ const l = onList();
   return `<div class="stack-lg">${progress()}
-  <div class="stack"><p class="eyebrow">Your Milestones</p><h2>What are a few things you're proud of?</h2><p class="lede">Big or small, whether or not anyone else knows about them. These start your list, and you can add details later.</p></div>
+  <div class="stack"><p class="eyebrow">My Life</p><h2>What are a few things you're proud of?</h2><p class="lede">Big or small, whether or not anyone else knows about them. These start your list, and you can add details later.</p></div>
   ${l.length ? `<div class="card"><ol class="rb-list">${l.map((e,i) => `<li class="rb"><span class="num">${i+1}</span><div class="rb-title">${esc(e.title)}</div><button class="x" data-a="unlist" data-id="${e.id}" aria-label="Remove ${esc(e.title)}">&times;</button></li>`).join("")}</ol></div>` : ""}
   <div class="pills">${IDEAS.filter(t => !l.some(e => e.title === t)).slice(0,14).map(t => `<button class="pill sm" data-a="idea" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("")}</div>
   <div class="inline"><input type="text" id="ownProud" placeholder="Add your own" aria-label="Add something you're proud of"><button class="btn small ghost" data-a="addProud">Add</button></div>
@@ -527,13 +533,14 @@ function todoRow(t){ return `<li class="todo${t.done ? " done" : ""}"><button cl
   <div class="rb-body"><div class="t">${esc(t.title)}</div>${t.when || t.where ? `<p class="meta">${esc([t.when, t.where].filter(Boolean).join(" · "))}</p>` : ""}</div>
   <button class="x" data-a="todoDel" data-id="${t.id}" aria-label="Remove ${esc(t.title)}" title="Remove">&times;</button></li>`; }
 
-/* ---------- Milestones ---------- */
+/* ---------- My Life ---------- */
 function rbItem(e, i){ const open = editing.has(e.id);
   return `<li class="rb" id="rb-${e.id}"><span class="num">${i+1}</span><div class="rb-body">${open ? editor(e, false) : `<div class="rb-title">${esc(e.title)}</div>${e.note ? `<p class="my-note">${esc(e.note)}</p>` : ""}<div class="links"><button class="btn link" data-a="editOpen" data-id="${e.id}">${e.note ? "Edit" : "Add details"}</button></div>`}</div>
   <button class="x" data-a="unlist" data-id="${e.id}" aria-label="Take ${esc(e.title)} off my list" title="Take off my list">&times;</button></li>`; }
 function vList(){ const c = onList(); const have = new Set(c.map(e => e.title.toLowerCase())); const ideas = IDEAS.filter(t => !have.has(t.toLowerCase())); const shown = showAllIdeas ? ideas : ideas.slice(0,10);
-  return `<div class="stack-lg"><div class="stack"><h1>${S.name ? esc(S.name) + "'s" : "Your"} Milestones</h1><p class="tiny">Big, small, or anything in between.</p><p class="lede">The moments you can look back on and feel proud of.</p></div>
-  ${S.welcome && !S.example ? `<div class="card welcome stack"><h3>Your Milestones are started${c.length ? ` with ${c.length} ${c.length === 1 ? "thing" : "things"}` : ""}.</h3>
+  return `<div class="stack-lg"><div class="brand" aria-label="Diya">${FLAME}<div class="brand-name">Diya</div><div class="brand-tag">Your life, in a different light</div></div>
+  <div class="stack"><h1>My life so far</h1><p class="lede">The moments that changed things, and what you've nurtured over the years. Big, small, or anything in between.</p></div>
+  ${S.welcome && !S.example ? `<div class="card welcome stack"><h3>Your list has started${c.length ? ` with ${c.length} ${c.length === 1 ? "thing" : "things"}` : ""}.</h3>
     <p>Next, fill in your year. Your calendar already knows where you've been, so the quickest way is to bring it in and keep the moments that mattered.</p>
     <div class="row"><button class="btn small" data-a="goCal">Bring in my calendar</button><button class="btn small ghost" data-a="goMoments">Add moments myself</button><button class="btn link" data-a="welcomeDone">Later</button></div></div>` : ""}
   ${storyCard()}
@@ -546,10 +553,10 @@ function vList(){ const c = onList(); const have = new Set(c.map(e => e.title.to
 
 /* ---------- Moments ---------- */
 function momentRow(e){ const open = editing.has(e.id), on = e.listStatus === "confirmed";
-  return `<li class="mrow"><button class="star${on ? " on" : ""}" data-a="star" data-id="${e.id}" aria-pressed="${on}" aria-label="${on ? "One of my Milestones" : "Make this a Milestone"}" title="${on ? "One of your Milestones" : "Make this a Milestone"}">${on ? "&#9733;" : "&#9734;"}</button>
+  return `<li class="mrow"><button class="star${on ? " on" : ""}" data-a="star" data-id="${e.id}" aria-pressed="${on}" aria-label="${on ? "On My Life" : "Add to My Life"}" title="${on ? "On My Life" : "Add to My Life"}">${on ? "&#9733;" : "&#9734;"}</button>
   <div class="rb-body">${open ? editor(e, true, true) : `<button class="mtitle" data-a="editOpen" data-id="${e.id}">${esc(e.title)}${e.note ? `<span class="mnote">${esc(e.note)}</span>` : ""}</button>`}</div></li>`; }
 function vMoments(){ const all = moments().filter(e => e.year); const years = [...new Set(all.map(e => e.year))].sort((a,b) => b - a);
-  return `<div class="stack-lg"><div class="stack"><h1>Moments</h1><p class="lede">The things you're doing in your life, year by year. Star the ones that matter most to make them Milestones.</p></div>
+  return `<div class="stack-lg"><div class="stack"><h1>My Days</h1><p class="lede">The things you're doing in your life, year by year. Star the ones that matter most to add them to My Life.</p></div>
   <div class="inline"><input type="text" id="newMoment" placeholder="Add a moment from this year" aria-label="Add a moment"><button class="btn small" data-a="addMoment">Add</button></div>
   ${!all.length ? `<div class="stack"><p class="hint">Nothing here yet. What have you done this year? Tap one to start, or bring in your calendar below.</p>
     <div class="pills">${PROMPTS.map(t => `<button class="pill sm" data-a="prompt" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>` : ""}
@@ -561,7 +568,7 @@ function weekBlock(){ const open = S.todos.filter(t => !t.done), done = S.todos.
   return `<div class="stack"><h2>Your maybes</h2><div class="card stack">
   ${open.length ? `<ul class="todos">${open.map(todoRow).join("")}</ul>` : `<p class="hint">Nothing here yet. Add something you might like to do, or pick from today's ideas below. No deadlines.</p>`}
   <div class="inline"><input type="text" id="newTodo" placeholder="Something you might like to do" aria-label="Add a maybe"><button class="btn small" data-a="addTodo">Add</button></div>
-  ${done.length ? `<hr><p class="eyebrow">Done, saved to Moments</p><ul class="todos">${done.map(todoRow).join("")}</ul>` : ""}</div></div>`; }
+  ${done.length ? `<hr><p class="eyebrow">Done, saved to My Days</p><ul class="todos">${done.map(todoRow).join("")}</ul>` : ""}</div></div>`; }
 function locLine(){ return `<div class="row" style="justify-content:space-between"><p class="hint">Near ${esc(S.loc || "(no location yet)")}</p><button class="btn link" data-a="locOpen">${S.loc ? "Change" : "Add location"}</button></div>
   ${editLoc ? `<div class="stack" style="gap:8px">${cityPicker("locEdit")}<button class="btn small" data-a="locSave" style="align-self:flex-start">Save</button></div>` : ""}`; }
 function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("https://") ? p.url : ""; const id = esc(p.id);
@@ -590,7 +597,7 @@ function picksBlock(){
 function dataBlock(){ return `<div class="stack foot"><h3>Your data</h3><p class="hint">Everything is saved only in this browser. Export a copy now and then so you never lose it.</p>
   <div class="row"><button class="btn small ghost" data-a="export">Export my data</button><label class="btn small ghost file-label">Import<input type="file" id="importFile" accept="application/json,.json"></label><button class="btn link" data-a="startOver">Start over</button></div>
   ${importMsg ? `<p class="note">${esc(importMsg)}</p>` : ""}</div>`; }
-function vNow(){ return `<div class="stack-lg"><div class="stack"><h1>Maybes</h1><p class="lede">Things you might like to do, whenever the time is right. Do one and it becomes a Moment.</p></div>
+function vNow(){ return `<div class="stack-lg"><div class="stack"><h1>Spark</h1><p class="lede">Things you might like to do, whenever the time is right. Do one and it lands in My Days.</p></div>
   ${weekBlock()}
   <div class="stack"><h2>Today's picks</h2>${locLine()}${picksBlock()}</div>
   <div class="stack"><div class="row" style="justify-content:space-between"><h3>Your interests</h3><button class="btn link" data-a="intToggle">${editInterests ? "Done" : "Edit"}</button></div>
@@ -606,7 +613,7 @@ function render(){
   if (!TABS.some(t => t[0] === S.tab)) S.tab = "list";
   app.innerHTML = ({ list:vList, moments:vMoments, now:vNow })[S.tab]();
   nav.hidden = false;
-  nav.innerHTML = `<div class="nav-in">${TABS.map(([k,l]) => `<button class="tab ${S.tab === k ? "on" : ""}" data-a="tab" data-k="${k}" ${S.tab === k ? 'aria-current="page"' : ""}><i></i>${l}</button>`).join("")}</div>`;
+  nav.innerHTML = `<div class="nav-in">${TABS.map(([k,l]) => `<button class="tab ${S.tab === k ? "on" : ""}" data-a="tab" data-k="${k}" ${S.tab === k ? 'aria-current="page"' : ""}><span class="tab-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${TAB_ICONS[k]}</svg></span>${l}</button>`).join("")}</div>`;
 }
 function go(step){ S.step = step; save(); render(); window.scrollTo(0,0); }
 function eventById(id){ return itemById(id); }
@@ -618,7 +625,7 @@ function markAnswer(e, ans, reason){
 /* ---------- Export and import ---------- */
 function exportData(){
   const blob = new Blob([JSON.stringify({ app:"living-list", version:1, exported:new Date().toISOString(), data:S }, null, 2)], { type:"application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `living-list-${todayKey()}.json`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `diya-${todayKey()}.json`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast("Exported. Keep the file somewhere safe.");
 }
@@ -630,7 +637,7 @@ function importData(file){
       if (!o || o.app !== "living-list" || !o.data) throw new Error("bad");
       S = normalize(o.data); S.example = false; if (S.step !== "app") S.step = "app";
       importMsg = ""; save(); render(); loadCity(); toast("Your data is back.");
-    } catch(e) { importMsg = "That file isn't a Living List export. Choose a file made with Export my data."; render(); }
+    } catch(e) { importMsg = "That file isn't a Diya export. Choose a file made with Export my data."; render(); }
   };
   r.readAsText(file);
 }
@@ -652,7 +659,7 @@ document.addEventListener("change", ev => {
   if (ev.target.id === "calFile" && ev.target.files && ev.target.files[0]) readCalendar(ev.target.files[0]);
   if (ev.target.id === "calAi"){ S.calAi = ev.target.checked; save(); }
   const c = ev.target.dataset && ev.target.dataset.cal;
-  if (c && cal && cal.picked){ ev.target.checked ? cal.picked.add(c) : cal.picked.delete(c); const b = document.querySelector('[data-a="calAdd"]'); if (b) b.textContent = `Add ${cal.picked.size} to Moments`; }
+  if (c && cal && cal.picked){ ev.target.checked ? cal.picked.add(c) : cal.picked.delete(c); const b = document.querySelector('[data-a="calAdd"]'); if (b) b.textContent = `Add ${cal.picked.size} to My Days`; }
 });
 
 document.addEventListener("click", ev => {
@@ -668,7 +675,7 @@ document.addEventListener("click", ev => {
   case "msFind": findMilestones(); break;
   case "msAdd": { const x = (S.msSuggest || []).find(y => y.id === id); if (!x || !x.title.trim()) break;
     addMoment(x.title.trim(), { list:true, year:null, note:x.from && x.from.length ? "From: " + x.from.slice(0, 4).join("; ") : "" });
-    S.msSuggest = S.msSuggest.filter(y => y !== x); save(); render(); toast("Added to your Milestones"); break; }
+    S.msSuggest = S.msSuggest.filter(y => y !== x); save(); render(); toast("Added to My Life"); break; }
   case "msNo": msAsk = id; render(); break;
   case "msPass": { const x = (S.msSuggest || []).find(y => y.id === id); if (!x) break;
     S.msPassed = [...(S.msPassed || []), { title:x.title, reason:b.dataset.r || "" }].slice(-60); S.msSuggest = S.msSuggest.filter(y => y !== x); msAsk = ""; save(); render(); break; }
@@ -677,7 +684,7 @@ document.addEventListener("click", ev => {
   case "calCancel": cal = null; render(); break;
   case "calAdd": { if (!cal || !cal.items) break; let n = 0;
     cal.items.filter(x => cal.picked.has(x.id) && x.title.trim()).forEach(x => { const e = addMoment(x.title, { year:x.date.getFullYear(), note:[(x.series ? "Started " : "") + x.date.toLocaleDateString(undefined, { month:"long", day:"numeric" }) + (x.series && x.sessions ? `, ${x.sessions} sessions` + (x.until ? " through " + new Date(x.until).toLocaleDateString(undefined, { month:"long" }) : "") : ""), x.where].filter(Boolean).join(", ") }); if (e) n++; });
-    cal = null; save(); render(); window.scrollTo(0,0); toast(`Added ${n} ${n === 1 ? "moment" : "moments"}. Star the ones that matter most to make them Milestones.`); if (AI_URL && S.aiOk) setTimeout(writeStory, 0); break; }
+    cal = null; save(); render(); window.scrollTo(0,0); toast(`Added ${n} ${n === 1 ? "moment" : "moments"}. Star the ones that matter most to add them to My Life.`); if (AI_URL && S.aiOk) setTimeout(writeStory, 0); break; }
   case "pickCity": pickCity(b.dataset.box, +b.dataset.i); break;
   case "begin": S.name = val("name").trim(); if (!readCity("loc")) break; S.example = false; city = { slug:"", data:null, error:"" }; go("interests"); break;
   case "example": loadExample(); break;
@@ -697,14 +704,14 @@ document.addEventListener("click", ev => {
     save(); render(); break; }
   case "todoDel": S.todos = S.todos.filter(x => x.id !== id); save(); render(); break;
   case "addMoment": { const e = addMoment(val("newMoment")); if (e) toast("Saved to this year"); save(); render(); break; }
-  case "star": { const e = findExp(id); if (e){ e.listStatus = e.listStatus === "confirmed" ? "none" : "confirmed"; toast(e.listStatus === "confirmed" ? "Now one of your Milestones" : "No longer a Milestone. It's still a moment."); } save(); render(); break; }
+  case "star": { const e = findExp(id); if (e){ e.listStatus = e.listStatus === "confirmed" ? "none" : "confirmed"; toast(e.listStatus === "confirmed" ? "Added to My Life" : "Taken off My Life. It's still in My Days."); } save(); render(); break; }
   case "remove": { const e = findExp(id); if (e){ e.listStatus = "removed"; editing.delete(e.id); } save(); render(); toast("Removed"); break; }
   case "unlist": { const e = findExp(id); if (!e) break;
     if (S.step !== "app") S.exp = S.exp.filter(x => x !== e);
-    else if (e.year){ e.listStatus = "none"; toast("No longer a Milestone. It's still in Moments."); }
-    else { e.listStatus = "removed"; toast("Taken off your Milestones."); }
+    else if (e.year){ e.listStatus = "none"; toast("Taken off My Life. It's still in My Days."); }
+    else { e.listStatus = "removed"; toast("Taken off My Life."); }
     save(); render(); break; }
-  case "addList": { const e = addMoment(val("newList"), { list:true, year:null }); if (e){ editing.add(e.id); toast("Added to your Milestones"); } save(); render(); break; }
+  case "addList": { const e = addMoment(val("newList"), { list:true, year:null }); if (e){ editing.add(e.id); toast("Added to My Life"); } save(); render(); break; }
   case "moreIdeas": showAllIdeas = !showAllIdeas; render(); break;
   case "editOpen": editing.add(id); render(); document.getElementById("t-" + id)?.focus(); break;
   case "editDone": editing.delete(id); save(); render(); break;

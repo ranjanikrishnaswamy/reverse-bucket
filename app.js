@@ -242,28 +242,33 @@ function pastYear(events){
 }
 async function aiCalendar(events){
   const list = pastYear(events);
-  if (!list.length){ cal = { error:"I didn't find any events from the past year in that file." }; render(); return; }
+  if (!list.length){ cal = { error:"That file has no events from the past year, so nothing was added." }; render(); return; }
   cal = { loading:true }; render(); document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth" });
   const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
   try {
     const d = await aiPost("/calendar", { events:list.map(e => ({ title:e.title, date:iso(e.start.d), where:e.where || "", days:e.end ? (e.end.d - e.start.d) / 864e5 : 0 })) });
     const items = (d.picks || []).map((p, k) => { const e = list[p.i]; return e && { id:"a" + k, title:p.title || e.title, date:e.start.d, where:e.where || "" }; }).filter(Boolean).sort((a,b) => b.date - a.date);
-    cal = items.length ? { items, picked:new Set(items.map(x => x.id)), ai:true } : { error:"Claude didn't find moments worth keeping in that file. You can add them by hand above." };
+    if (items.length) cal = { items, picked:new Set(items.map(x => x.id)), ai:true };
+    else {
+      const rules = suggestFromCalendar(events);
+      cal = rules.length ? { items:rules, picked:new Set(rules.filter(x => x.score >= 3).map(x => x.id)), note:`Claude didn't pick any of the ${list.length} events, so these were found with simple rules.` }
+        : { error:`I looked at ${list.length} events from the past year and didn't find likely moments, like trips, shows or celebrations, so nothing was added. You can add moments by hand above.` };
+    }
   } catch(e) {
     const items = suggestFromCalendar(events);
-    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 3).map(x => x.id)), note:"Claude couldn't read it just now, so these were picked with simple rules." } : { error:"Couldn't read that calendar just now. Try again in a bit." };
+    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 3).map(x => x.id)), note:"Claude couldn't read it just now, so these were picked with simple rules." } : { error:"Couldn't read that calendar just now, so nothing was added. Try again in a bit." };
   }
-  if (S.tab === "moments") render();
+  if (S.tab === "moments"){ render(); setTimeout(() => document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth", block:"start" }), 50); }
 }
 function readCalendar(file){
   const r = new FileReader();
   r.onload = () => {
     const text = String(r.result || "");
-    if (!/BEGIN:VCALENDAR/.test(text)){ cal = { error:"That file isn't a calendar file. Choose a file that ends in .ics." }; render(); return; }
+    if (!/BEGIN:VCALENDAR/.test(text)){ cal = { error:"That file isn't a calendar file, so nothing was added. Choose a file that ends in .ics." }; render(); return; }
     const events = parseIcs(text);
     if (AI_URL && S.calAi !== false){ aiCalendar(events); return; }
     const items = suggestFromCalendar(events);
-    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 3).map(x => x.id)) } : { error:"I didn't find any likely moments from the past year in that file. You can add them by hand above." };
+    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 3).map(x => x.id)) } : { error:"I didn't find any likely moments from the past year in that file, so nothing was added. You can add moments by hand above." };
     render(); document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth" });
   };
   r.readAsText(file);

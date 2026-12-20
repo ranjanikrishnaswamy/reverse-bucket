@@ -54,6 +54,7 @@ export default {
     try {
       if (path.endsWith("/story")) return reply(await story(body, env));
       if (path.endsWith("/calendar")) return reply(await calendar(body, env));
+      if (path.endsWith("/milestones")) return reply(await milestones(body, env));
       return reply({ error: "Not found" }, 404);
     } catch (e) {
       console.log("AI error:", String(e && e.message || e));
@@ -152,4 +153,45 @@ Answer with the save_moments tool. If you can't use the tool, reply with JSON on
     .slice(0, 30);
   // When nothing could be used, say what came back, to help find the cause.
   return picks.length ? { picks } : { picks, note: "Claude replied: " + out.replace(/\s+/g, " ").slice(0, 140) };
+}
+
+/* Milestone suggestions: look across Moments for what deserves to be a Milestone. */
+const MILESTONE_MODEL = STORY_MODEL;
+async function milestones(b, env) {
+  const moments = (b.moments || []).slice(0, 150).map((m, i) => `${i}. ${m.year ? m.year + " | " : ""}${clip(m.title, 120)}${m.note ? " | " + clip(m.note, 160) : ""}`);
+  if (moments.length < 2) return { suggestions: [] };
+  const have = (b.milestones || []).slice(0, 40).map(m => "- " + clip(m.title, 120)).join("\n") || "(none yet)";
+  const passed = (b.passed || []).slice(0, 40).map(t => "- " + clip(t, 120)).join("\n") || "(none)";
+  const system = `You help someone notice which things in their life deserve to be Milestones: the moments they can look back on and feel proud of, big or small, whether or not anyone else knows about them. This is a private reflection app. The person always decides; you only suggest, and you always say why.
+Look across their Moments and suggest up to 5 Milestones they haven't listed yet. A Milestone can be:
+- one moment that stands out (a first, a stretch, something brave or meaningful), or
+- a pattern across several moments that adds up to something ("Made dance a real part of my life", "Kept showing up for my friends").
+Rules:
+- "title": how they'd write it on their own list, first person without "I", past tense or present perfect, under 70 characters. No stats or counts ("went to 15 shows" is wrong); say what it means instead.
+- "why": one or two warm, specific sentences saying why it might matter, naming the moments it comes from. Plain words. Don't flatter, don't exaggerate, don't invent anything that isn't in their moments.
+- Don't repeat their existing Milestones or anything they already said no to.
+- Quiet things count as much as big ones. Skip anything routine or work admin.
+- Fewer is better than padded. If nothing truly stands out, suggest one or two patterns, or none at all. Never stretch an ordinary outing into something grand.
+- No em dashes or en dashes; use commas or periods.
+Answer with the suggest_milestones tool. If you can't use the tool, reply with JSON only: {"suggestions":[{"title":"...","why":"...","from":[numbers]}]}`;
+  const user = `Their Moments (number. year | moment | details):\n${moments.join("\n")}\n\nTheir Milestones so far:\n${have}\n\nSuggestions they already said no to:\n${passed}`;
+  const tool = {
+    name: "suggest_milestones",
+    description: "Suggest Milestones the person might add, each with why.",
+    input_schema: { type: "object", properties: { suggestions: { type: "array", maxItems: 5, items: { type: "object",
+      properties: { title: { type: "string" }, why: { type: "string" }, from: { type: "array", items: { type: "integer" } } },
+      required: ["title", "why"] } } }, required: ["suggestions"] },
+  };
+  const out = await claude(env, MILESTONE_MODEL, system, user, 2000, tool);
+  let list = [];
+  const text = String(out || "").replace(/```(?:json)?/gi, "");
+  const start = text.indexOf("{");
+  for (let end = text.lastIndexOf("}"); start >= 0 && end > start; end = text.lastIndexOf("}", end - 1)) {
+    try { const v = JSON.parse(text.slice(start, end + 1)); list = Array.isArray(v.suggestions) ? v.suggestions : []; break; } catch (e) {}
+  }
+  const suggestions = list.filter(x => x && x.title).slice(0, 5).map(x => ({
+    title: noDashes(clip(x.title, 90)), why: noDashes(clip(x.why, 400)),
+    from: (Array.isArray(x.from) ? x.from : []).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < moments.length).slice(0, 8),
+  }));
+  return suggestions.length ? { suggestions } : { suggestions, note: "Claude replied: " + String(out).replace(/\s+/g, " ").slice(0, 140) };
 }

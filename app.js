@@ -380,7 +380,7 @@ function calCard(){
 /* ---------- Your story so far (AI) ---------- */
 function storyInput(){
   // Only what the person confirmed in My Life. My Days stays private to the story until they star it.
-  return { name:S.name, milestones:onList().map(e => ({ title:e.title, note:e.note, why:e.why || [], size:e.size || "" })) };
+  return { name:S.name, style:S.storyStyle === "plain" ? "plain" : "strengths", milestones:onList().map(e => ({ title:e.title, note:e.note, why:e.why || [], size:e.size || "" })) };
 }
 const STORY_STYLE = 7; // bump when the story instructions change, so stories rewrite themselves
 const storySig = () => String(hash(JSON.stringify([STORY_STYLE, storyInput()])));
@@ -403,7 +403,7 @@ function storyCard(){
     ${has ? `<p class="story">${esc(S.story.text)}</p>` : ""}
     ${storyRun.loading ? `<p class="hint">${has ? "Updating with your newest moments..." : "Writing your story..."}</p>` : ""}
     ${storyRun.error ? `<p class="note">${esc(storyRun.error)}</p><button class="btn link" data-a="storyRetry" style="align-self:flex-start">Try again</button>` : ""}
-    ${has && !storyRun.loading && !storyRun.error ? `<button class="btn link" data-a="storyRetry" style="align-self:flex-start">Write it again</button>` : ""}
+    ${has && !storyRun.loading && !storyRun.error ? `<div class="row"><button class="btn link" data-a="storyRetry">Write it again</button><button class="btn link" data-a="storyStyle">${S.storyStyle === "plain" ? "Try strengths first" : "Try it without strengths"}</button></div>` : ""}
     ${note}</div>`;
 }
 
@@ -691,6 +691,7 @@ document.addEventListener("click", ev => {
   case "msPass": { const x = (S.msSuggest || []).find(y => y.id === id); if (!x) break;
     S.msPassed = [...(S.msPassed || []), { title:x.title, reason:b.dataset.r || "" }].slice(-60); S.msSuggest = S.msSuggest.filter(y => y !== x); msAsk = ""; save(); render(); break; }
   case "storyGo": S.aiOk = true; save(); writeStory(); break;
+  case "storyStyle": S.storyStyle = S.storyStyle === "plain" ? "strengths" : "plain"; save(); storyRun = { loading:false, error:"" }; writeStory(); break;
   case "storyRetry": storyRun = { loading:false, error:"" }; writeStory(); break;
   case "calCancel": cal = null; render(); break;
   case "calAdd": { if (!cal || !cal.items) break; let n = 0;

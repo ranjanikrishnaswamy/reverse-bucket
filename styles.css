@@ -168,3 +168,9 @@ body{background:transparent}
 .tab{font-size:.78rem;padding:8px 2px 10px;gap:4px}
 
 .rb .num{color:var(--accent);font-weight:600}
+
+/* My Life: the strengths line sits on the page, no card */
+.story-plain{gap:2px}
+.story-line{font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1.45;margin:0}
+.btn.link.small-link{font-size:.8rem;padding:2px 0;margin-right:14px}
+.story-links{gap:0}

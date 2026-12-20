@@ -380,9 +380,9 @@ function calCard(){
 /* ---------- Your story so far (AI) ---------- */
 function storyInput(){
   // Only what the person confirmed in My Life. My Days stays private to the story until they star it.
-  return { name:S.name, milestones:onList().map(e => ({ title:e.title, note:e.note })) };
+  return { name:S.name, milestones:onList().map(e => ({ title:e.title, note:e.note, why:e.why || [], size:e.size || "" })) };
 }
-const STORY_STYLE = 5; // bump when the story instructions change, so stories rewrite themselves
+const STORY_STYLE = 6; // bump when the story instructions change, so stories rewrite themselves
 const storySig = () => String(hash(JSON.stringify([STORY_STYLE, storyInput()])));
 async function writeStory(){
   if (!AI_URL || storyRun.loading || !onList().length) return;
@@ -526,9 +526,19 @@ function vTop(){
 }
 
 /* ---------- Shared pieces ---------- */
+const WHY = ["The people I was with", "It inspired me", "Something new to me", "I learned or grew", "It was a first", "Pure fun"];
+const SIZES = ["A small joy", "Meaningful", "One of the big ones"];
+function mattered(e){ const why = e.why || [];
+  return `<p class="hint">What made it matter? <span class="tiny">Optional. Helps your story know what to name and what to sum up.</span></p>
+  <div class="pills">${WHY.map(v => { const on = why.includes(v); return `<button class="pill sm ${on ? "on" : ""}" data-a="toggleWhy" data-id="${e.id}" data-v="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`; }).join("")}</div>
+  <p class="hint">How big was it?</p>
+  <div class="pills">${SIZES.map(v => { const on = e.size === v; return `<button class="pill sm ${on ? "on" : ""}" data-a="setSize" data-id="${e.id}" data-v="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`; }).join("")}</div>`; }
+function matteredTags(e){ const t = [...(e.why || []), ...(e.size ? [e.size] : [])];
+  return t.length ? `<div class="chips">${t.map(v => `<span class="tag quiet">${esc(v)}</span>`).join("")}</div>` : ""; }
 function editor(e, withYear, canRemove){ return `<label for="t-${e.id}" class="hint">Title</label><input type="text" id="t-${e.id}" value="${esc(e.title)}">
   ${withYear ? `<label for="y-${e.id}" class="hint">Year</label><input type="text" inputmode="numeric" id="y-${e.id}" value="${e.year || ""}" placeholder="${THIS_YEAR}">` : ""}
   <label for="n-${e.id}" class="hint">Details</label><textarea class="note-box" id="n-${e.id}" placeholder="Where, when, who, and what it meant to you">${esc(e.note)}</textarea>
+  ${e.listStatus === "confirmed" ? mattered(e) : ""}
   <div class="row"><button class="btn small ghost" data-a="editDone" data-id="${e.id}">Done</button>${canRemove ? `<button class="btn link" data-a="remove" data-id="${e.id}">Remove this moment</button>` : ""}</div>`; }
 function todoRow(t){ return `<li class="todo${t.done ? " done" : ""}"><button class="check" data-a="todo" data-id="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="${esc(t.title)}">${t.done ? "&#10003;" : ""}</button>
   <div class="rb-body"><div class="t">${esc(t.title)}</div>${t.when || t.where ? `<p class="meta">${esc([t.when, t.where].filter(Boolean).join(" · "))}</p>` : ""}</div>
@@ -536,7 +546,7 @@ function todoRow(t){ return `<li class="todo${t.done ? " done" : ""}"><button cl
 
 /* ---------- My Life ---------- */
 function rbItem(e, i){ const open = editing.has(e.id);
-  return `<li class="rb" id="rb-${e.id}"><span class="num">${i+1}</span><div class="rb-body">${open ? editor(e, false) : `<div class="rb-title">${esc(e.title)}</div>${e.note ? `<p class="my-note">${esc(e.note)}</p>` : ""}<div class="links"><button class="btn link" data-a="editOpen" data-id="${e.id}">${e.note ? "Edit" : "Add details"}</button></div>`}</div>
+  return `<li class="rb" id="rb-${e.id}"><span class="num">${i+1}</span><div class="rb-body">${open ? editor(e, false) : `<div class="rb-title">${esc(e.title)}</div>${e.note ? `<p class="my-note">${esc(e.note)}</p>` : ""}${matteredTags(e)}<div class="links"><button class="btn link" data-a="editOpen" data-id="${e.id}">${e.note || (e.why || []).length || e.size ? "Edit" : "Add details"}</button></div>`}</div>
   <button class="x" data-a="unlist" data-id="${e.id}" aria-label="Take ${esc(e.title)} off my list" title="Take off my list">&times;</button></li>`; }
 function vList(){ const c = onList(); const have = new Set(c.map(e => e.title.toLowerCase())); const ideas = IDEAS.filter(t => !have.has(t.toLowerCase())); const shown = showAllIdeas ? ideas : ideas.slice(0,10);
   return `<div class="stack-lg"><div class="brand" aria-label="Diya">${FLAME}<div class="brand-name">Diya</div><div class="brand-tag">Your life, in a different light</div></div>
@@ -691,6 +701,8 @@ document.addEventListener("click", ev => {
   case "example": loadExample(); break;
   case "back": { const i = STEPS.indexOf(S.step); go(STEPS[Math.max(0, i - 1)]); break; }
   case "next": { const i = STEPS.indexOf(S.step); go(STEPS[i + 1]); break; }
+  case "toggleWhy": { const e = findExp(id); if (e){ const v = b.dataset.v, w = e.why || []; e.why = w.includes(v) ? w.filter(x => x !== v) : [...w, v]; } save(); render(); break; }
+  case "setSize": { const e = findExp(id); if (e){ const v = b.dataset.v; e.size = e.size === v ? "" : v; } save(); render(); break; }
   case "toggleInt": { const v = b.dataset.v; S.interests = S.interests.includes(v) ? S.interests.filter(x => x !== v) : [...S.interests, v]; S.picks = { date:"", ids:[] }; save(); render(); break; }
   case "addInt": { const v = val("ownInt").trim(); if (v && !S.interests.includes(v)) S.interests.push(v); S.picks = { date:"", ids:[] }; save(); render(); break; }
   case "intToggle": editInterests = !editInterests; render(); break;

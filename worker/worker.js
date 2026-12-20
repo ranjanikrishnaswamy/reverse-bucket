@@ -62,17 +62,21 @@ export default {
   },
 };
 
-async function claude(env, model, system, user, maxTokens) {
+async function claude(env, model, system, user, maxTokens, tool) {
+  const body = { model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }] };
+  // With a tool, Claude must answer by filling in the tool's fields, which always gives clean JSON.
+  if (tool) { body.tools = [tool]; body.tool_choice = { type: "tool", name: tool.name }; }
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }] }),
+    body: JSON.stringify(body),
   });
   if (!r.ok) {
     const detail = await r.text().catch(() => "");
     throw new Error("Claude API " + r.status + ": " + detail.replace(/\s+/g, " ").slice(0, 160));
   }
   const d = await r.json();
+  if (tool) { const use = (d.content || []).find(b => b.type === "tool_use"); return use ? JSON.stringify(use.input) : ""; }
   return (d.content || []).filter(b => b.type === "text").map(b => b.text).join("").trim();
 }
 
@@ -124,11 +128,18 @@ async function calendar(b, env) {
   const system = `You help someone find the meaningful moments of their past year in their calendar, for a private reflection app.
 Pick the events most likely to be personal moments worth remembering: trips and getaways, performances and shows they went to or gave, celebrations (birthdays, weddings, graduations, reunions), classes or workshops that were special, races and personal bests, volunteering, time with family and friends, firsts.
 Skip work meetings, routine or repeating activities, errands, admin, appointments, medical visits, reminders and placeholders. Skip online webinars, video calls and professional workshops unless they were clearly special. When unsure, leave it out. Most calendars have between 5 and 25 real moments in a year.
-Reply with JSON only, no other text: {"picks":[{"i":<number from the list>,"title":"<short title>"}]}
+Answer with the save_moments tool.
 - At most 30 picks, most meaningful first.
 - "title": rewrite the event as a short moment, the way the person would say it looking back: past tense, starting with a verb, under 60 characters. Examples: "Ilaiyaraja concert" becomes "Saw Ilaiyaraja live"; "FREE THRILLER DANCE CLASS - Learn some MJ moves" becomes "Learned Michael Jackson's Thriller dance"; "Singapore trip" becomes "Traveled to Singapore"; "Milkiyas graduation party" becomes "Celebrated Milkiyas's graduation". No emoji, codes or ALL CAPS, and don't repeat the date or place (they're shown separately). Keep the meaning; add nothing that isn't in the event.`;
   const user = `Calendar events from the past year (number. date | title | place | length):\n${events.join("\n")}`;
-  const out = await claude(env, CALENDAR_MODEL, system, user, 2000);
+  const tool = {
+    name: "save_moments",
+    description: "Save the chosen moments from the calendar.",
+    input_schema: { type: "object", properties: { picks: { type: "array", maxItems: 30, items: { type: "object",
+      properties: { i: { type: "integer", description: "The event's number from the list" }, title: { type: "string", description: "The event rewritten as a short past-tense moment" } },
+      required: ["i", "title"] } } }, required: ["picks"] },
+  };
+  const out = await claude(env, CALENDAR_MODEL, system, user, 4000, tool);
   console.log("calendar: events", events.length, "reply chars", out.length, "reply start", out.slice(0, 200));
   const seen = new Set();
   const picks = parsePicks(out)

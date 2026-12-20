@@ -553,14 +553,15 @@ function rbItem(e, i){ const open = editing.has(e.id);
   <button class="x" data-a="unlist" data-id="${e.id}" aria-label="Take ${esc(e.title)} off my list" title="Take off my list">&times;</button></li>`; }
 function vList(){ const c = onList(); const have = new Set(c.map(e => e.title.toLowerCase())); const ideas = IDEAS.filter(t => !have.has(t.toLowerCase())); const shown = showAllIdeas ? ideas : ideas.slice(0,10);
   return `<div class="stack-lg"><div class="brand" aria-label="Diya">${FLAME}<div class="brand-name">Diya</div><div class="brand-tag">Your life, in a different light</div></div>
-  <div class="stack"><h1>My life so far</h1><p class="lede tagline-like">The moments that changed things, and what you've nurtured over the years. Big, small, or anything in between.</p></div>
+  <h1>My life so far</h1>
   ${S.welcome && !S.example ? `<div class="card welcome stack"><h3>Your list has started${c.length ? ` with ${c.length} ${c.length === 1 ? "thing" : "things"}` : ""}.</h3>
     <p>Next, fill in your year. Your calendar already knows where you've been, so the quickest way is to bring it in and keep the moments that mattered.</p>
     <div class="row"><button class="btn small" data-a="goCal">Bring in my calendar</button><button class="btn small ghost" data-a="goMoments">Add moments myself</button><button class="btn link" data-a="welcomeDone">Later</button></div></div>` : ""}
   ${storyCard()}
   ${msCard()}
+  <div class="stack"><p class="lede tagline-like">The moments that changed things, and what you've nurtured over the years. Big, small, or anything in between.</p>
   <div class="card stack">${c.length ? `<ol class="rb-list">${c.map(rbItem).join("")}</ol><hr>` : ""}
-  <div class="inline"><input type="text" id="newList" placeholder="Add something that's part of your story" aria-label="Add something that's part of your story"><button class="btn small" data-a="addList">Add</button></div></div>
+  <div class="inline"><input type="text" id="newList" placeholder="Add something that's part of your story" aria-label="Add something that's part of your story"><button class="btn small" data-a="addList">Add</button></div></div></div>
   ${ideas.length ? `<div class="stack"><h3>Ideas for your list</h3><p class="hint">Tap any that are true for you, then make it yours with a few details.</p>
   <div class="pills">${shown.map(t => `<button class="pill sm" data-a="idea" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("")}</div>
   ${ideas.length > 10 ? `<button class="btn link" data-a="moreIdeas" style="align-self:flex-start">${showAllIdeas ? "Fewer ideas" : "More ideas"}</button>` : ""}</div>` : ""}</div>`; }

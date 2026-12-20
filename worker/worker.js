@@ -55,6 +55,7 @@ export default {
       if (path.endsWith("/story")) return reply(await story(body, env));
       if (path.endsWith("/calendar")) return reply(await calendar(body, env));
       if (path.endsWith("/milestones")) return reply(await milestones(body, env));
+      if (path.endsWith("/spark")) return reply(await spark(body, env));
       return reply({ error: "Not found" }, 404);
     } catch (e) {
       console.log("AI error:", String(e && e.message || e));
@@ -107,6 +108,20 @@ const lastFullSentence = t => { const m = String(t).match(/^[\s\S]*[.!?]["')\u20
 
 const clip = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
 const noDashes = s => s.replace(/\s*[\u2013\u2014]\s*/g, ", ").replace(/ ,/g, ",");
+
+/* Spark: shorten a spoken or long thought to 15 words or fewer, in their own words. */
+async function spark(b, env) {
+  const text = clip(b.text, 1500);
+  if (!text) return { short: "" };
+  const system = `${DIYA_VOICE}
+
+Your job here is capturing. Someone spoke or typed a passing thought: an idea, something they'd like to try, or an interest to pursue. Rewrite it as one short note to self, 15 words or fewer, in their own words and voice. Keep the idea and any specific names; drop filler like um, so, I was thinking. Add nothing and don't interpret it. Reply with the note only.`;
+  for (let i = 0; i < 2; i++) {
+    const t = noDashes(await claude(env, STORY_MODEL, system, text, 80)).split(/\n/)[0].trim().replace(/^["']|["']$/g, "");
+    if (t && t.split(/\s+/).length <= 15) return { short: t };
+  }
+  return { short: "" };
+}
 
 /* "Your story so far": a short, warm portrait from what the person kept. */
 async function story(b, env) {

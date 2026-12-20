@@ -174,3 +174,8 @@ body{background:transparent}
 .story-line{font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1.45;margin:0}
 .btn.link.small-link{font-size:.8rem;padding:2px 0;margin-right:14px}
 .story-links{gap:0}
+
+/* Spark: thoughts box and divider */
+.btn.mic{min-width:44px;font-size:1.05rem}
+.btn.mic.on{background:var(--accent-soft);color:var(--accent);font-size:.85rem}
+.divider{height:1px;background:var(--line);margin:4px 0}

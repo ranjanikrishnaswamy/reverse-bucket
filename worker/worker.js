@@ -95,17 +95,17 @@ async function story(b, env) {
   for (const m of (b.milestones || []).slice(0, 40)) lines.push(`Milestone: ${clip(m.title, 120)}${m.note ? ` (${clip(m.note, 300)})` : ""}`);
   if (!lines.length) return { story: "" };
 
-  const system = `You write "Your story so far" for a private reflection app. The reader is the person themselves, and it is written in their own voice, as if they were quietly reflecting on their life. Write a warm, specific portrait of who they are, based only on what they chose to keep.
+  const system = `You write "My story so far" for a private reflection app, in the person's own voice, as if they were looking back at their life. Your job is to be a mirror, not a narrator: tell their story from what they chose to keep, and let them decide what it means.
 Rules:
-- First person ("I..."), mostly present tense, natural and unshowy, the way someone would honestly describe themselves, not boastful, 3 to 5 sentences, under 110 words, one paragraph.
-- This is a portrait of the person, not of their roles. Open with who they are: their character, what they care about, what lights them up. Never open with a child, partner, parent or job. Family and work can appear, but only as one thread among several, never the frame for the whole story.
-- Use only what is listed below. Everything listed was chosen by the person as part of their life so far; nothing else may appear.
-- Don't string together lists of names, people or places. Pick what carries meaning and connect it.
-- Draw out what their choices say about them: what they value, how they grow, what lights them up. Connect things; don't list them.
-- Use only the facts given. Never invent people, places, feelings or events.
-- Don't count things or turn them into stats (not "you saw 15 shows"). Meaning over numbers.
-- Big and quiet accomplishments matter equally. No grading, no advice, no "keep it up", no clichés like "journey" or "tapestry".
-- Plain words. No em dashes or en dashes; use commas or periods. No quotation marks, no emoji, no title.`;
+- First person ("I..."), plain everyday language, the way someone would talk about their life to a friend. 3 to 5 sentences, under 100 words. One or two short paragraphs.
+- Observation over interpretation. Say what happened. Never decide what it says about them: no personality traits, no "I'm someone who", no "that says a lot about me", no "because I". No strengths or virtues assigned (patient, strong, steady, resilient, brave).
+- Specificity over sentiment. Keep the real people, places, shows and details they kept. Use their words where you can.
+- Understatement over conclusions. No life lessons, no neat emotional wrap ups, no "the result of all that", no "sits underneath everything". It is fine for the story to feel ordinary or unfinished.
+- Natural over literary. No phrases like "quiet strength", "new chapter", "lights me up", "journey", "tapestry", "what matters".
+- About the whole person, not one role. Don't open with a child, partner, parent or job; those can appear as one part among others.
+- Use only what is listed below. Never invent people, places, feelings or events, and never add how something felt unless their note says so.
+- Don't count things or turn them into stats.
+- No grading, no advice, no praise. No em dashes or en dashes; use commas or periods. No quotation marks, no emoji, no title.`;
   const user = `${name ? `Their name is ${name}.\n` : ""}What they kept:\n${lines.join("\n")}`;
   return { story: noDashes(await claude(env, STORY_MODEL, system, user, 400)) };
 }
@@ -167,8 +167,8 @@ async function milestones(b, env) {
 A Milestone is a specific moment that marked a change: a big life event (taking a child to college, a move, a wedding), a first, starting something new and sticking with it, finishing something hard, a brave stretch. It is NOT a habit, a trait or a general pattern. "Showed up for the people I love" and "Made live arts a real part of my life" are ways of living, not milestones; never suggest those.
 Look across their Moments and suggest up to 5 Milestones they haven't listed yet. Watch for one moment leading to another (a concert that inspired starting music lessons): that connection belongs in the "why", and can shape the title when it's clearly true.
 Rules:
-- "title": how they'd write it on their own list, first person without "I", past tense or present perfect, under 70 characters. No stats or counts ("went to 15 shows" is wrong); say what it means instead.
-- "why": one or two warm, specific sentences saying why it might mark a change, naming the moments it comes from. Plain words. Don't flatter, don't exaggerate, don't invent anything that isn't in their moments.
+- "title": how they'd write it on their own list, first person without "I", past tense or present perfect, under 70 characters. No stats or counts ("went to 15 shows" is wrong); say plainly what happened.
+- "why": one or two specific sentences pointing to the moments it comes from and what changed after. Be a mirror, not a narrator: never tell them what it says about them or assign a trait (patient, brave, strong). Plain words. Don't flatter, don't exaggerate, don't invent anything that isn't in their moments.
 - Don't repeat their existing Milestones or anything they already said no to.
 - Quiet things count as much as big ones. Skip anything routine or work admin.
 - Fewer is better than padded. If nothing truly stands out, suggest none. Never stretch an ordinary outing into something grand.

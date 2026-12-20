@@ -3,5 +3,5 @@
 // for example "https://diya-ai.yourname.workers.dev". Leave it empty to run
 // without AI: the story is hidden and the calendar import uses simple rules.
 window.APP_CONFIG = {
-  aiUrl: ""
+  aiUrl: "https://diya-ai.ranjani-krishnaswamy.workers.dev"
 };

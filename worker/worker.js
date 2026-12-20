@@ -116,9 +116,11 @@ async function spark(b, env) {
   const system = `${DIYA_VOICE}
 
 Your job here is capturing. Someone spoke or typed a passing thought: an idea, something they'd like to try, or an interest to pursue. Rewrite it as one short note to self, 15 words or fewer, in their own words and voice. Keep the idea and any specific names; drop filler like um, so, I was thinking. Add nothing and don't interpret it. Reply with the note only.`;
-  for (let i = 0; i < 2; i++) {
-    const t = noDashes(await claude(env, STORY_MODEL, system, text, 80)).split(/\n/)[0].trim().replace(/^["']|["']$/g, "");
+  let input = text;
+  for (let i = 0; i < 3; i++) {
+    const t = noDashes(await claude(env, STORY_MODEL, system, input, 120)).split(/\n/)[0].trim().replace(/^["']|["']$/g, "");
     if (t && t.split(/\s+/).length <= 15) return { short: t };
+    if (t) input = `This is still too long. Cut it to 15 words or fewer, keeping the idea: ${t}`;
   }
   return { short: "" };
 }

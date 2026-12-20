@@ -569,7 +569,7 @@ function editor(e, withYear, canRemove){ return `<label for="t-${e.id}" class="h
   ${e.listStatus === "confirmed" ? mattered(e) : ""}
   <div class="row"><button class="btn small ghost" data-a="editDone" data-id="${e.id}">Done</button>${canRemove ? `<button class="btn link" data-a="remove" data-id="${e.id}">Remove this moment</button>` : ""}</div>`; }
 function todoRow(t){ return `<li class="todo${t.done ? " done" : ""}"><button class="check" data-a="todo" data-id="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="${esc(t.title)}">${t.done ? "&#10003;" : ""}</button>
-  <div class="rb-body"><div class="t">${esc(t.title)}</div>${t.when || t.where ? `<p class="meta">${esc([t.when, t.where].filter(Boolean).join(" · "))}</p>` : ""}${t.said ? `<p class="meta">You said: ${esc(t.said)}</p>` : ""}</div>
+  <div class="rb-body"><div class="t">${esc(t.title)}</div>${t.when || t.where ? `<p class="meta">${esc([t.when, t.where].filter(Boolean).join(" · "))}</p>` : ""}${t.said ? `<p class="meta">You said: ${esc(t.said)}</p>` : ""}${!t.said && !t.done && tooLong(t.title) ? `<button class="btn link small-link" data-a="shorten" data-id="${t.id}">Shorten</button>` : ""}</div>
   <button class="x" data-a="todoDel" data-id="${t.id}" aria-label="Remove ${esc(t.title)}" title="Remove">&times;</button></li>`; }
 
 /* ---------- My Life ---------- */
@@ -617,20 +617,23 @@ function startListening(){
   if (!SpeechRec) return;
   const r = new SpeechRec(); r.lang = navigator.language || "en-US"; r.interimResults = true; r.continuous = true;
   const box = document.getElementById("newTodo"); const before = box ? box.value.trim() : "";
-  r.onresult = ev => { let t = ""; for (const res of ev.results) t += res[0].transcript; const el = document.getElementById("newTodo"); if (el) el.value = (before ? before + " " : "") + t.trim(); };
+  r.onresult = ev => { const t = Array.from(ev.results).map(res => res[0].transcript.trim()).join(" ").replace(/\s+/g, " "); const el = document.getElementById("newTodo"); if (el) el.value = (before ? before + " " : "") + t.trim(); };
   r.onerror = ev => { listening = null; render(); toast(ev.error === "not-allowed" ? "The microphone isn't allowed. You can type instead." : "Couldn't hear that. Try again or type it."); };
   r.onend = () => { const v = document.getElementById("newTodo")?.value || ""; listening = null; render(); const el = document.getElementById("newTodo"); if (el){ el.value = v; el.focus(); } };
   listening = r; render(); r.start();
 }
+const tooLong = t => t.split(/\s+/).length > 15;
+async function shorten(text){
+  // Returns { short } or { why } so the person always knows what happened.
+  if (!AI_URL) return { why:"the AI isn't set up" };
+  try { const d = await aiPost("/spark", { text }); return d.short ? { short:d.short } : { why:"it couldn't fit it in 15 words" }; }
+  catch(e) { return { why:String(e && e.message || e).slice(0, 120) }; }
+}
 async function addThought(text){
-  let title = text, said = "";
-  if (text.split(/\s+/).length > 15 && AI_URL){
-    thinking = true; render();
-    try { const d = await aiPost("/spark", { text }); if (d.short){ title = d.short; said = text; } } catch(e) {}
-    thinking = false;
-  }
+  let title = text, said = "", why = "";
+  if (tooLong(text)){ thinking = true; render(); const r = await shorten(text); thinking = false; if (r.short){ title = r.short; said = text; } else why = r.why; }
   S.todos.push({ id:uid(), title, said, thought:true, when:"", where:"", done:false, added:todayKey() });
-  save(); render(); toast(said ? "Saved, in 15 words or fewer." : "Saved.");
+  save(); render(); toast(said ? "Saved, in 15 words or fewer." : why ? `Saved as you said it. Couldn't shorten it just now (${why}). Tap Shorten to try again.` : "Saved.");
 }
 function locLine(){ return `<div class="row" style="justify-content:space-between"><p class="hint">Near ${esc(S.loc || "(no location yet)")}</p><button class="btn link" data-a="locOpen">${S.loc ? "Change" : "Add location"}</button></div>
   ${editLoc ? `<div class="stack" style="gap:8px">${cityPicker("locEdit")}<button class="btn small" data-a="locSave" style="align-self:flex-start">Save</button></div>` : ""}`; }
@@ -768,6 +771,7 @@ document.addEventListener("click", ev => {
   case "finish": { const w = val("words").trim(); if (w){ splitWords(w).forEach(t => addMoment(t, { list:true, year:null })); S.words = ""; } S.step = "app"; S.tab = "list"; S.welcome = true; save(); render(); loadCity(); window.scrollTo(0,0); break; }
   case "tab": S.tab = b.dataset.k; if (S.tab !== "moments") cal = null; editLoc = false; editInterests = false; passing = null; editing.clear(); save(); render(); window.scrollTo(0,0); if (S.tab === "now") loadCity(); break;
   case "addTodo": { const t = val("newTodo").trim(); if (!t || thinking) break; if (listening){ try { listening.stop(); } catch(e) {} listening = null; } addThought(t); break; }
+  case "shorten": { const t = S.todos.find(x => x.id === id); if (!t || thinking) break; thinking = true; render(); shorten(t.title).then(r => { thinking = false; if (r.short){ t.said = t.title; t.title = r.short; save(); toast("Shortened."); } else toast(`Couldn't shorten it just now (${r.why}).`); render(); }); break; }
   case "mic": { if (listening){ try { listening.stop(); } catch(e) {} } else startListening(); break; }
   case "todo": { const t = S.todos.find(x => x.id === id); if (!t) break; t.done = !t.done;
     if (t.done){ const e = addMoment(t.title, { note:[t.when, t.where].filter(Boolean).join(", ") }); t.momentId = e && e.id; toast("Done. Saved to your moments."); }

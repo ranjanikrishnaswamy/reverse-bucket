@@ -381,6 +381,39 @@ function storyCard(){
     ${note}</div>`;
 }
 
+/* ---------- Milestone suggestions (AI) ---------- */
+let msRun = { loading:false, error:"" };
+async function findMilestones(){
+  if (!AI_URL || msRun.loading) return;
+  msRun = { loading:true, error:"" }; render();
+  const ms = moments().filter(e => e.listStatus !== "confirmed");
+  try {
+    const d = await aiPost("/milestones", { moments:ms.map(e => ({ title:e.title, year:e.year, note:e.note })), milestones:onList().map(e => ({ title:e.title })), passed:S.msPassed || [] });
+    S.msSuggest = (d.suggestions || []).map((x, k) => ({ id:"m" + Date.now().toString(36) + k, title:x.title, why:x.why || "", from:(x.from || []).map(i => ms[i] && ms[i].title).filter(Boolean) }));
+    S.msChecked = todayKey();
+    msRun = { loading:false, error:S.msSuggest.length ? "" : "Claude didn't find new Milestones in your moments this time." + (d.note ? " (" + String(d.note).slice(0, 140) + ")" : "") };
+    save();
+  } catch(e) { msRun = { loading:false, error:`Couldn't look just now. Try again in a bit. (${String(e && e.message || e).slice(0, 140)})` }; }
+  if (S.tab === "list") render();
+}
+function msCard(){
+  if (!AI_URL || S.example) return "";
+  const ms = moments().filter(e => e.listStatus !== "confirmed");
+  const sug = S.msSuggest || [];
+  if (ms.length < 3 && !sug.length) return "";
+  const note = `<p class="tiny">Your Moments and Milestones are sent to Claude only to make these suggestions, and aren't kept. You decide what goes on your list.</p>`;
+  return `<div class="card stack" id="msCard"><h3>Milestones hiding in your moments</h3>
+    ${sug.length ? `<p class="hint">Claude noticed these. Add the ones that feel true, and change the wording if you like.</p>
+      <ul class="mssug">${sug.map(x => `<li><input type="text" class="caltitle" data-mst="${x.id}" value="${esc(x.title)}" aria-label="Milestone title">
+        ${x.why ? `<p class="why">${esc(x.why)}</p>` : ""}
+        <div class="row"><button class="btn small" data-a="msAdd" data-id="${x.id}">Add to Milestones</button><button class="btn link" data-a="msNo" data-id="${x.id}">Not quite</button></div></li>`).join("")}</ul>`
+      : `<p class="hint">Claude can look across your ${ms.length} moments for things worth keeping on your list: a first, something brave, or a pattern that adds up to something.</p>`}
+    ${msRun.loading ? `<p class="hint">Looking through your moments...</p>` : ""}
+    ${msRun.error ? `<p class="note">${esc(msRun.error)}</p>` : ""}
+    ${msRun.loading ? "" : `<button class="btn small${sug.length ? " ghost" : ""}" data-a="msFind" style="align-self:flex-start">${sug.length ? "Look again" : "Find milestones in my moments"}</button>`}
+    ${note}</div>`;
+}
+
 /* ---------- Example person ---------- */
 function loadExample(){
   S = fresh(); S.example = true; S.name = "Maya"; S.cityId = "san-francisco"; S.loc = cityLabel("san-francisco"); S.geo = { lat:37.7749, lon:-122.4194 };
@@ -484,6 +517,7 @@ function vList(){ const c = onList(); const have = new Set(c.map(e => e.title.to
     <p>Next, fill in your year. Your calendar already knows where you've been, so the quickest way is to bring it in and keep the moments that mattered.</p>
     <div class="row"><button class="btn small" data-a="goCal">Bring in my calendar</button><button class="btn small ghost" data-a="goMoments">Add moments myself</button><button class="btn link" data-a="welcomeDone">Later</button></div></div>` : ""}
   ${storyCard()}
+  ${msCard()}
   <div class="card stack">${c.length ? `<ol class="rb-list">${c.map(rbItem).join("")}</ol><hr>` : ""}
   <div class="inline"><input type="text" id="newList" placeholder="Add something you're proud of" aria-label="Add something you're proud of"><button class="btn small" data-a="addList">Add</button></div></div>
   ${ideas.length ? `<div class="stack"><h3>Ideas for your list</h3><p class="hint">Tap any that are true for you, then make it yours with a few details.</p>
@@ -589,6 +623,7 @@ document.addEventListener("input", ev => {
   if (k === "t-" && e){ const v = t.value.trim(); if (v){ e.title = v; save(); } }
   if (k === "y-" && e){ const y = parseInt(t.value, 10); if (y > 1900 && y <= THIS_YEAR + 1){ e.year = y; save(); } }
   if (t.id === "words"){ S.words = t.value; save(); }
+  if (t.dataset && t.dataset.mst){ const x = (S.msSuggest || []).find(y => y.id === t.dataset.mst); if (x){ x.title = t.value; save(); } }
   if (t.dataset && t.dataset.calt && cal && cal.items){ const it = cal.items.find(x => x.id === t.dataset.calt); if (it) it.title = t.value; }
   if (t.dataset && t.dataset.geo) searchCity(t.id);
 });
@@ -610,6 +645,12 @@ document.addEventListener("click", ev => {
   case "prompt": { const box = document.getElementById("newMoment"); if (box){ box.value = ""; box.placeholder = b.dataset.t + ": what was it?"; box.focus(); } break; }
   case "discYes": if (discover && !S.interests.includes(discover)) S.interests.push(discover); toast(`Added ${discover} to your interests`); discover = ""; save(); render(); break;
   case "discNo": discover = ""; render(); break;
+  case "msFind": findMilestones(); break;
+  case "msAdd": { const x = (S.msSuggest || []).find(y => y.id === id); if (!x || !x.title.trim()) break;
+    addMoment(x.title.trim(), { list:true, year:null, note:x.from && x.from.length ? "From: " + x.from.slice(0, 4).join("; ") : "" });
+    S.msSuggest = S.msSuggest.filter(y => y !== x); save(); render(); toast("Added to your Milestones"); break; }
+  case "msNo": { const x = (S.msSuggest || []).find(y => y.id === id); if (!x) break;
+    S.msPassed = [...(S.msPassed || []), x.title].slice(-60); S.msSuggest = S.msSuggest.filter(y => y !== x); save(); render(); break; }
   case "storyGo": S.aiOk = true; save(); writeStory(); break;
   case "storyRetry": storyRun = { loading:false, error:"" }; writeStory(); break;
   case "calCancel": cal = null; render(); break;

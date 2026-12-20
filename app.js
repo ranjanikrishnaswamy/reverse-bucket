@@ -396,20 +396,18 @@ async function writeStory(){
 const storyMin = () => 3; // strengths need at least 3 milestones; the longer story needs 2
 function storyCard(){
   if (!AI_URL || S.example) return "";
-  if (onList().length < storyMin()) return `<div class="card story-card stack"><h3>My story so far</h3>
-    <p class="hint">That's OK. Let's learn more about your life so far before writing anything. Add a few things that mattered to you, big or small, and your story will start here.</p></div>`;
+  if (onList().length < storyMin()) return `<div class="story-plain stack"><p class="hint">That's OK. Let's learn more about your life so far before writing anything. Add a few things that are part of your story, and a line about you will start here.</p></div>`;
   const has = S.story && S.story.text, stale = has && S.story.sig !== storySig();
   if (S.aiOk && (!has || stale) && !storyRun.loading && !storyRun.error && onList().length) setTimeout(writeStory, 0);
-  const note = `<p class="tiny">${S.story && S.story.edited ? "Your words. Claude adjusts them only when you add to My Life." : "Written by Claude from My Life only. Edit it to make it yours."} Sent just to write this, and not kept.</p>`;
-  if (!has && !S.aiOk) return `<div class="card story-card stack"><h3>My story so far</h3><p class="hint">A short portrait of you, written from what you've kept here. It changes as your story grows.</p>
-    <button class="btn small" data-a="storyGo" style="align-self:flex-start">Write my story so far</button>${note}</div>`;
-  return `<div class="card story-card stack"><h3>My story so far</h3>
+  if (!has && !S.aiOk) return `<div class="story-plain stack"><p class="hint">A line about you, drawn from what you've kept here. Written by Claude, and yours to edit.</p>
+    <button class="btn small" data-a="storyGo" style="align-self:flex-start">Write it</button></div>`;
+  return `<div class="story-plain stack">
     ${has && storyEdit ? `<label for="storyText" class="hint">In your own words</label><textarea class="note-box" id="storyText">${esc(S.story.text)}</textarea>
-      <div class="row"><button class="btn small" data-a="storySave">Save</button><button class="btn link" data-a="storyCancel">Cancel</button></div>` : has ? `<p class="story">${esc(S.story.text)}</p>` : ""}
-    ${storyRun.loading ? `<p class="hint">${has ? "Updating with your newest moments..." : "Writing your story..."}</p>` : ""}
-    ${storyRun.error ? `<p class="note">${esc(storyRun.error)}</p><button class="btn link" data-a="storyRetry" style="align-self:flex-start">Try again</button>` : ""}
-    ${has && !storyRun.loading && !storyRun.error ? `${storyEdit ? "" : `<div class="row"><button class="btn link" data-a="storyEdit">Edit</button><button class="btn link" data-a="storyRetry">Write it again</button></div>`}` : ""}
-    ${note}</div>`;
+      <div class="row"><button class="btn small" data-a="storySave">Save</button><button class="btn link small-link" data-a="storyCancel">Cancel</button></div>` : has ? `<p class="story-line">${esc(S.story.text)}</p>` : ""}
+    ${storyRun.loading ? `<p class="hint">${has ? "Updating with your newest moments..." : "Writing..."}</p>` : ""}
+    ${storyRun.error ? `<p class="note">${esc(storyRun.error)}</p><button class="btn link small-link" data-a="storyRetry" style="align-self:flex-start">Try again</button>` : ""}
+    ${has && !storyRun.loading && !storyRun.error && !storyEdit ? `<div class="row story-links"><button class="btn link small-link" data-a="storyEdit">Edit</button><button class="btn link small-link" data-a="storyRetry">Write it again</button></div>` : ""}
+  </div>`;
 }
 
 /* ---------- Milestone suggestions (AI) ---------- */

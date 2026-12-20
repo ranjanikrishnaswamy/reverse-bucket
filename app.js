@@ -382,13 +382,13 @@ function storyInput(){
   // Only what the person confirmed in My Life. My Days stays private to the story until they star it.
   return { name:S.name, style:S.storyStyle === "plain" ? "plain" : "strengths", milestones:onList().map(e => ({ title:e.title, note:e.note, why:e.why || [], size:e.size || "" })) };
 }
-const STORY_STYLE = 7; // bump when the story instructions change, so stories rewrite themselves
+const STORY_STYLE = 8; // bump when the story instructions change, so stories rewrite themselves
 const storySig = () => String(hash(JSON.stringify([STORY_STYLE, storyInput()])));
 async function writeStory(){
   if (!AI_URL || storyRun.loading || onList().length < STORY_MIN) return;
   storyRun = { loading:true, error:"" }; if (S.tab === "list") render();
   const sig = storySig();
-  try { const d = await aiPost("/story", storyInput()); if (d.story && d.story.trim().split(/\s+/).length >= 20){ S.story = { text:d.story, sig, date:todayKey() }; save(); storyRun = { loading:false, error:"" }; } else storyRun = { loading:false, error:"The story came back too short. Try again in a bit." }; }
+  try { const d = await aiPost("/story", storyInput()); if (d.story && d.story.trim().split(/\s+/).length >= (S.storyStyle === "plain" ? 20 : 3)){ S.story = { text:d.story, sig, date:todayKey() }; save(); storyRun = { loading:false, error:"" }; } else storyRun = { loading:false, error:"The story came back too short. Try again in a bit." }; }
   catch(e) { storyRun = { loading:false, error:`Couldn't write your story just now. Try again in a bit. (${String(e && e.message || e).slice(0, 160)})` }; }
   if (S.step === "app" && S.tab === "list") render();
 }
@@ -406,7 +406,7 @@ function storyCard(){
     ${has ? `<p class="story">${esc(S.story.text)}</p>` : ""}
     ${storyRun.loading ? `<p class="hint">${has ? "Updating with your newest moments..." : "Writing your story..."}</p>` : ""}
     ${storyRun.error ? `<p class="note">${esc(storyRun.error)}</p><button class="btn link" data-a="storyRetry" style="align-self:flex-start">Try again</button>` : ""}
-    ${has && !storyRun.loading && !storyRun.error ? `<div class="row"><button class="btn link" data-a="storyRetry">Write it again</button><button class="btn link" data-a="storyStyle">${S.storyStyle === "plain" ? "Try strengths first" : "Try it without strengths"}</button></div>` : ""}
+    ${has && !storyRun.loading && !storyRun.error ? `<div class="row"><button class="btn link" data-a="storyRetry">Write it again</button><button class="btn link" data-a="storyStyle">${S.storyStyle === "plain" ? "Try just my strengths" : "Try the longer story"}</button></div>` : ""}
     ${note}</div>`;
 }
 

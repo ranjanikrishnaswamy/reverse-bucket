@@ -626,7 +626,7 @@ const tooLong = t => t.split(/\s+/).length > 15;
 async function shorten(text){
   // Returns { short } or { why } so the person always knows what happened.
   if (!AI_URL) return { why:"the AI isn't set up" };
-  try { const d = await aiPost("/spark", { text }); return d.short ? { short:d.short } : { why:"it couldn't fit it in 15 words" }; }
+  try { const d = await aiPost("/spark", { text }); return d.short ? { short:d.short } : { why:d.tried ? `it came back as ${d.tried.split(/\s+/).length} words: ${d.tried}` : "it came back empty" }; }
   catch(e) { return { why:String(e && e.message || e).slice(0, 120) }; }
 }
 async function addThought(text){

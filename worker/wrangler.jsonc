@@ -1,0 +1,8 @@
+// Settings Cloudflare uses to deploy the AI helper from this folder.
+// The API key is NOT here: it stays a secret in the Cloudflare dashboard.
+{
+  "name": "diya-ai",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "keep_vars": true
+}

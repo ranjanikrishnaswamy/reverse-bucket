@@ -1,0 +1,25 @@
+{
+  "persona": "A1: Full life, working parent",
+  "source": "Test personas sheet, row A1: What their calendar looks like, Good calendar import looks like",
+  "keep": [
+    { "event": "Tahoe ski trip w/ kids", "title_must_include": ["Tahoe"], "example": "Went skiing in Tahoe with the kids" },
+    { "event": "Spring Showcase - Studio 8 Dance", "title_must_include": ["showcase"], "example": "Performed in my dance studio's spring showcase" },
+    { "event": "Portugal!!", "title_must_include": ["Portugal"], "example": "Traveled to Portugal" },
+    { "event": "Maya's piano recital", "title_must_include": ["recital"], "example": "Watched Maya's first piano recital" }
+  ],
+  "skip": [
+    "Recital rehearsal", "Weekly 1:1 w/ Priya", "Exec staff meeting", "Carpool - soccer",
+    "Ben soccer practice", "Dentist - Dr. Lee", "Webinar: Q2 planning best practices (Zoom)",
+    "Q3 roadmap review", "Back to school night", "Car service"
+  ],
+  "judgment_calls": [
+    { "event": "Dance class", "note": "A weekly routine she already had. Fine to skip. Fine to keep only as one entry, never as 40." }
+  ],
+  "checks_for_every_kept_title": [
+    "Not the raw calendar title",
+    "Not in ALL CAPS",
+    "Starts with a verb, past tense",
+    "Under 60 characters",
+    "No dashes"
+  ]
+}

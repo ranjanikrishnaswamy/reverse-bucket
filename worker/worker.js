@@ -95,9 +95,9 @@ async function story(b, env) {
   for (const m of (b.milestones || []).slice(0, 40)) lines.push(`Milestone: ${clip(m.title, 120)}${m.note ? ` (${clip(m.note, 300)})` : ""}`);
   if (!lines.length) return { story: "" };
 
-  const system = `You write "Your story so far" for a private reflection app. The reader is the person themselves. Write a warm, specific portrait of who they are, based only on what they chose to keep.
+  const system = `You write "Your story so far" for a private reflection app. The reader is the person themselves, and it is written in their own voice, as if they were quietly reflecting on their life. Write a warm, specific portrait of who they are, based only on what they chose to keep.
 Rules:
-- Second person ("You..."), present tense, 3 to 5 sentences, under 110 words, one paragraph.
+- First person ("I..."), mostly present tense, natural and unshowy, the way someone would honestly describe themselves, not boastful, 3 to 5 sentences, under 110 words, one paragraph.
 - This is a portrait of the person, not of their roles. Open with who they are: their character, what they care about, what lights them up. Never open with a child, partner, parent or job. Family and work can appear, but only as one thread among several, never the frame for the whole story.
 - Use only what is listed below. Everything listed was chosen by the person as part of their life so far; nothing else may appear.
 - Don't string together lists of names, people or places. Pick what carries meaning and connect it.

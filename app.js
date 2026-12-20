@@ -396,9 +396,9 @@ function storyCard(){
   const has = S.story && S.story.text, stale = has && S.story.sig !== storySig();
   if (S.aiOk && (!has || stale) && !storyRun.loading && !storyRun.error && onList().length) setTimeout(writeStory, 0);
   const note = `<p class="tiny">Written by Claude from My Life only. Sent just to write this, and not kept.</p>`;
-  if (!has && !S.aiOk) return `<div class="card story-card stack"><h3>Your story so far</h3><p class="hint">A short portrait of you, written from what you've kept here. It changes as your story grows.</p>
+  if (!has && !S.aiOk) return `<div class="card story-card stack"><h3>My story so far</h3><p class="hint">A short portrait of you, written from what you've kept here. It changes as your story grows.</p>
     <button class="btn small" data-a="storyGo" style="align-self:flex-start">Write my story so far</button>${note}</div>`;
-  return `<div class="card story-card stack"><h3>Your story so far</h3>
+  return `<div class="card story-card stack"><h3>My story so far</h3>
     ${has ? `<p class="story">${esc(S.story.text)}</p>` : ""}
     ${storyRun.loading ? `<p class="hint">${has ? "Updating with your newest moments..." : "Writing your story..."}</p>` : ""}
     ${storyRun.error ? `<p class="note">${esc(storyRun.error)}</p><button class="btn link" data-a="storyRetry" style="align-self:flex-start">Try again</button>` : ""}

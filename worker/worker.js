@@ -99,6 +99,11 @@ const DIYA_VOICE = `How Diya writes (applies to everything you write):
 - Before answering, check: does this sound like a real person? Did I keep their actual details? Did I add meaning or feelings they didn't express? Could this apply to almost anyone? If it reads like a personality assessment, rewrite it.
 - No em dashes or en dashes; use commas or periods.`;
 
+/* Does the text stop mid sentence? (no closing . ! ? at the end) */
+const midSentence = t => !/[.!?]["')\u201d\u2019]*\s*$/.test(String(t || ""));
+/* Last resort: cut back to the last complete sentence. */
+const lastFullSentence = t => { const m = String(t).match(/^[\s\S]*[.!?]["')\u201d\u2019]*/); return m ? m[0].trim() : String(t).trim(); };
+
 const clip = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
 const noDashes = s => s.replace(/\s*[\u2013\u2014]\s*/g, ", ").replace(/ ,/g, ",");
 
@@ -123,7 +128,15 @@ Build a narrative, not a list:
   const user = `${name ? `Their name is ${name}.\n` : ""}What they kept:\n${lines.join("\n")}`;
   // Guard against a cut-off reply (once it came back as just "I"): retry once, then report it.
   for (let i = 0; i < 2; i++) {
-    const text = noDashes(await claude(env, STORY_MODEL, system, user, 600));
+    let text = noDashes(await claude(env, STORY_MODEL, system, user, 800));
+    if (text.split(/\s+/).length < 20) continue;
+    // Check before showing: if it stops mid sentence, finish that sentence first.
+    if (midSentence(text)) {
+      const fixed = noDashes(await claude(env, STORY_MODEL,
+        `${DIYA_VOICE}\n\nThis story stops in the middle of a sentence. Finish only that last sentence in a few words, using only what the story already says. Change nothing else. Reply with the whole story and nothing else.`,
+        text, 800));
+      text = midSentence(fixed) || fixed.length < text.length ? lastFullSentence(text) : fixed;
+    }
     if (text.split(/\s+/).length >= 20) return { story: text };
   }
   throw new Error("The story came back too short. Please try again.");

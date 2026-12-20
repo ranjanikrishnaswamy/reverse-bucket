@@ -56,7 +56,8 @@ export default {
       if (path.endsWith("/calendar")) return reply(await calendar(body, env));
       return reply({ error: "Not found" }, 404);
     } catch (e) {
-      return reply({ error: "The AI couldn't answer just now" }, 502);
+      console.log("AI error:", String(e && e.message || e));
+      return reply({ error: "The AI couldn't answer just now (" + String(e && e.message || e).slice(0, 120) + ")" }, 502);
     }
   },
 };
@@ -67,7 +68,10 @@ async function claude(env, model, system, user, maxTokens) {
     headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({ model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }] }),
   });
-  if (!r.ok) throw new Error("api " + r.status);
+  if (!r.ok) {
+    const detail = await r.text().catch(() => "");
+    throw new Error("Claude API " + r.status + ": " + detail.replace(/\s+/g, " ").slice(0, 160));
+  }
   const d = await r.json();
   return (d.content || []).filter(b => b.type === "text").map(b => b.text).join("").trim();
 }
@@ -131,5 +135,6 @@ Reply with JSON only, no other text: {"picks":[{"i":<number from the list>,"titl
     .map(p => ({ i: Number(p.i ?? p.index ?? p.number), title: noDashes(clip(p.title || "", 80)) }))
     .filter(p => Number.isInteger(p.i) && p.i >= 0 && p.i < events.length && !seen.has(p.i) && seen.add(p.i))
     .slice(0, 30);
-  return { picks };
+  // When nothing could be used, say what came back, to help find the cause.
+  return picks.length ? { picks } : { picks, note: "Claude replied: " + out.replace(/\s+/g, " ").slice(0, 140) };
 }

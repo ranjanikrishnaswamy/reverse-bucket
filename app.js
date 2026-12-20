@@ -27,7 +27,7 @@ const TAB_ICONS = {
 
 let S = load();
 const AI_URL = String((window.APP_CONFIG || {}).aiUrl || "").replace(/\/+$/, "");
-let storyRun = { loading:false, error:"" };
+let storyRun = { loading:false, error:"" }, storyEdit = false;
 async function aiPost(path, body){
   const r = await fetch(AI_URL + path, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) });
   const d = await r.json().catch(() => ({}));
@@ -380,33 +380,35 @@ function calCard(){
 /* ---------- Your story so far (AI) ---------- */
 function storyInput(){
   // Only what the person confirmed in My Life. My Days stays private to the story until they star it.
-  return { name:S.name, style:S.storyStyle === "plain" ? "plain" : "strengths", milestones:onList().map(e => ({ title:e.title, note:e.note, why:e.why || [], size:e.size || "" })) };
+  return { name:S.name, style:"strengths", milestones:onList().map(e => ({ title:e.title, note:e.note, why:e.why || [], size:e.size || "" })) };
 }
 const STORY_STYLE = 8; // bump when the story instructions change, so stories rewrite themselves
 const storySig = () => String(hash(JSON.stringify([STORY_STYLE, storyInput()])));
 async function writeStory(){
-  if (!AI_URL || storyRun.loading || onList().length < STORY_MIN) return;
+  if (!AI_URL || storyRun.loading || onList().length < storyMin()) return;
   storyRun = { loading:true, error:"" }; if (S.tab === "list") render();
   const sig = storySig();
-  try { const d = await aiPost("/story", storyInput()); if (d.story && d.story.trim().split(/\s+/).length >= (S.storyStyle === "plain" ? 20 : 3)){ S.story = { text:d.story, sig, date:todayKey() }; save(); storyRun = { loading:false, error:"" }; } else storyRun = { loading:false, error:"The story came back too short. Try again in a bit." }; }
+  const mine = S.story && S.story.edited ? S.story.text : "";
+  try { const d = await aiPost("/story", { ...storyInput(), current:mine }); if (d.story && d.story.trim().split(/\s+/).length >= 3){ S.story = { text:d.story, sig, date:todayKey(), edited:!!mine }; save(); storyRun = { loading:false, error:"" }; } else storyRun = { loading:false, error:"The story came back too short. Try again in a bit." }; }
   catch(e) { storyRun = { loading:false, error:`Couldn't write your story just now. Try again in a bit. (${String(e && e.message || e).slice(0, 160)})` }; }
   if (S.step === "app" && S.tab === "list") render();
 }
-const STORY_MIN = 2; // fewer than this, and there isn't enough to write a story yet
+const storyMin = () => 3; // strengths need at least 3 milestones; the longer story needs 2
 function storyCard(){
   if (!AI_URL || S.example) return "";
-  if (onList().length < STORY_MIN) return `<div class="card story-card stack"><h3>My story so far</h3>
+  if (onList().length < storyMin()) return `<div class="card story-card stack"><h3>My story so far</h3>
     <p class="hint">That's OK. Let's learn more about your life so far before writing anything. Add a few things that mattered to you, big or small, and your story will start here.</p></div>`;
   const has = S.story && S.story.text, stale = has && S.story.sig !== storySig();
   if (S.aiOk && (!has || stale) && !storyRun.loading && !storyRun.error && onList().length) setTimeout(writeStory, 0);
-  const note = `<p class="tiny">Written by Claude from My Life only. Sent just to write this, and not kept.</p>`;
+  const note = `<p class="tiny">${S.story && S.story.edited ? "Your words. Claude adjusts them only when you add to My Life." : "Written by Claude from My Life only. Edit it to make it yours."} Sent just to write this, and not kept.</p>`;
   if (!has && !S.aiOk) return `<div class="card story-card stack"><h3>My story so far</h3><p class="hint">A short portrait of you, written from what you've kept here. It changes as your story grows.</p>
     <button class="btn small" data-a="storyGo" style="align-self:flex-start">Write my story so far</button>${note}</div>`;
   return `<div class="card story-card stack"><h3>My story so far</h3>
-    ${has ? `<p class="story">${esc(S.story.text)}</p>` : ""}
+    ${has && storyEdit ? `<label for="storyText" class="hint">In your own words</label><textarea class="note-box" id="storyText">${esc(S.story.text)}</textarea>
+      <div class="row"><button class="btn small" data-a="storySave">Save</button><button class="btn link" data-a="storyCancel">Cancel</button></div>` : has ? `<p class="story">${esc(S.story.text)}</p>` : ""}
     ${storyRun.loading ? `<p class="hint">${has ? "Updating with your newest moments..." : "Writing your story..."}</p>` : ""}
     ${storyRun.error ? `<p class="note">${esc(storyRun.error)}</p><button class="btn link" data-a="storyRetry" style="align-self:flex-start">Try again</button>` : ""}
-    ${has && !storyRun.loading && !storyRun.error ? `<div class="row"><button class="btn link" data-a="storyRetry">Write it again</button><button class="btn link" data-a="storyStyle">${S.storyStyle === "plain" ? "Try just my strengths" : "Try the longer story"}</button></div>` : ""}
+    ${has && !storyRun.loading && !storyRun.error ? `${storyEdit ? "" : `<div class="row"><button class="btn link" data-a="storyEdit">Edit</button><button class="btn link" data-a="storyRetry">Write it again</button></div>`}` : ""}
     ${note}</div>`;
 }
 
@@ -553,14 +555,14 @@ function rbItem(e, i){ const open = editing.has(e.id);
   <button class="x" data-a="unlist" data-id="${e.id}" aria-label="Take ${esc(e.title)} off my list" title="Take off my list">&times;</button></li>`; }
 function vList(){ const c = onList(); const have = new Set(c.map(e => e.title.toLowerCase())); const ideas = IDEAS.filter(t => !have.has(t.toLowerCase())); const shown = showAllIdeas ? ideas : ideas.slice(0,10);
   return `<div class="stack-lg"><div class="brand" aria-label="Diya">${FLAME}<div class="brand-name">Diya</div><div class="brand-tag">Your life, in a different light</div></div>
-  <div class="stack"><h1>My life so far</h1><p class="lede">The moments that changed things, and what you've nurtured over the years. Big, small, or anything in between.</p></div>
+  <div class="stack"><h1>My life so far</h1><p class="lede tagline-like">The moments that changed things, and what you've nurtured over the years. Big, small, or anything in between.</p></div>
   ${S.welcome && !S.example ? `<div class="card welcome stack"><h3>Your list has started${c.length ? ` with ${c.length} ${c.length === 1 ? "thing" : "things"}` : ""}.</h3>
     <p>Next, fill in your year. Your calendar already knows where you've been, so the quickest way is to bring it in and keep the moments that mattered.</p>
     <div class="row"><button class="btn small" data-a="goCal">Bring in my calendar</button><button class="btn small ghost" data-a="goMoments">Add moments myself</button><button class="btn link" data-a="welcomeDone">Later</button></div></div>` : ""}
   ${storyCard()}
   ${msCard()}
   <div class="card stack">${c.length ? `<ol class="rb-list">${c.map(rbItem).join("")}</ol><hr>` : ""}
-  <div class="inline"><input type="text" id="newList" placeholder="Add something you're proud of" aria-label="Add something you're proud of"><button class="btn small" data-a="addList">Add</button></div></div>
+  <div class="inline"><input type="text" id="newList" placeholder="Add something that's part of your story" aria-label="Add something that's part of your story"><button class="btn small" data-a="addList">Add</button></div></div>
   ${ideas.length ? `<div class="stack"><h3>Ideas for your list</h3><p class="hint">Tap any that are true for you, then make it yours with a few details.</p>
   <div class="pills">${shown.map(t => `<button class="pill sm" data-a="idea" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("")}</div>
   ${ideas.length > 10 ? `<button class="btn link" data-a="moreIdeas" style="align-self:flex-start">${showAllIdeas ? "Fewer ideas" : "More ideas"}</button>` : ""}</div>` : ""}</div>`; }
@@ -694,8 +696,11 @@ document.addEventListener("click", ev => {
   case "msPass": { const x = (S.msSuggest || []).find(y => y.id === id); if (!x) break;
     S.msPassed = [...(S.msPassed || []), { title:x.title, reason:b.dataset.r || "" }].slice(-60); S.msSuggest = S.msSuggest.filter(y => y !== x); msAsk = ""; save(); render(); break; }
   case "storyGo": S.aiOk = true; save(); writeStory(); break;
+  case "storyEdit": storyEdit = true; render(); document.getElementById("storyText")?.focus(); break;
+  case "storyCancel": storyEdit = false; render(); break;
+  case "storySave": { const v = (document.getElementById("storyText")?.value || "").trim(); if (v && S.story){ S.story.text = v; S.story.edited = true; save(); toast("Saved. It's yours now."); } storyEdit = false; render(); break; }
   case "storyStyle": S.storyStyle = S.storyStyle === "plain" ? "strengths" : "plain"; save(); storyRun = { loading:false, error:"" }; writeStory(); break;
-  case "storyRetry": storyRun = { loading:false, error:"" }; writeStory(); break;
+  case "storyRetry": if (S.story) S.story.edited = false; storyRun = { loading:false, error:"" }; writeStory(); break;
   case "calCancel": cal = null; render(); break;
   case "calAdd": { if (!cal || !cal.items) break; let n = 0;
     cal.items.filter(x => cal.picked.has(x.id) && x.title.trim()).forEach(x => { const e = addMoment(x.title, { year:x.date.getFullYear(), note:[(x.series ? "Started " : "") + x.date.toLocaleDateString(undefined, { month:"long", day:"numeric" }) + (x.series && x.sessions ? `, ${x.sessions} sessions` + (x.until ? " through " + new Date(x.until).toLocaleDateString(undefined, { month:"long" }) : "") : ""), x.where].filter(Boolean).join(", ") }); if (e) n++; });

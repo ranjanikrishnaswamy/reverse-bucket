@@ -116,7 +116,7 @@ async function story(b, env) {
     const tags = [m.size ? `size: ${clip(m.size, 30)}` : "", (m.why || []).length ? `what made it matter: ${(m.why || []).slice(0, 6).map(x => clip(x, 40)).join(", ")}` : ""].filter(Boolean).join("; ");
     lines.push(`- ${clip(m.title, 120)}${m.note ? ` | their note: ${clip(m.note, 300)}` : ""}${tags ? ` | ${tags}` : ""}`);
   }
-  if (lines.length < 2) return { story: "" }; // not enough to write a story yet; the app says so
+  if (lines.length < (b.style === "plain" ? 2 : 3)) return { story: "" }; // not enough to write a story yet; the app says so
 
   // Strengths style: one line naming two or three strengths. The My Life list below it is the proof.
   if (b.style !== "plain") {
@@ -127,7 +127,8 @@ Your job here: write one sentence, in the person's own voice, naming two or thre
 - Each strength must be clearly shown by at least one of their milestones. Prefer their own reasons ("what made it matter") and notes when choosing.
 - One sentence only, under 20 words, starting with "I'm". No explanation, no examples, nothing after it. Their list is shown right below it and speaks for itself.
 - In this one job, naming strengths is allowed, as an exception to the rule about traits, because their own milestones show them.`;
-    const user1 = `What they kept:\n${lines.join("\n")}`;
+    const current = clip(b.current, 200);
+    const user1 = `What they kept:\n${lines.join("\n")}${current ? `\n\nThey wrote this line themselves: ${current}\nKeep their words and phrasing. Change it only if a milestone clearly shows a strength their line is missing; then add or swap at most one, in the same style. If nothing new stands out, return their line exactly as it is.` : ""}`;
     for (let i = 0; i < 2; i++) {
       let t = noDashes(await claude(env, STORY_MODEL, sys, user1, 120)).split(/\n/)[0].trim();
       const words = t.split(/\s+/).length;

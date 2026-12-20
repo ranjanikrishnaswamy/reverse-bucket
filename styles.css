@@ -162,7 +162,7 @@ body{background:transparent}
 #app::before{content:"";position:fixed;top:-120px;left:50%;width:420px;height:320px;margin-left:-210px;background:radial-gradient(closest-side,var(--glow),rgba(0,0,0,0));pointer-events:none;z-index:-1}
 .brand{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding-top:8px}
 .brand-name{font-weight:600;font-size:20px;letter-spacing:.04em}
-.brand-tag{font-size:13px;color:var(--muted)}
+.brand-tag,.lede.tagline-like{font-size:13px;color:var(--muted)}
 .tab-ic{display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px}
 .tab.on .tab-ic{background:var(--tab-on-soft)}
 .tab{font-size:.78rem;padding:8px 2px 10px;gap:4px}

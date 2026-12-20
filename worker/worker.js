@@ -96,6 +96,23 @@ Rules:
   return { story: noDashes(await claude(env, STORY_MODEL, system, user, 400)) };
 }
 
+/* Find the JSON in Claude's reply, even with code fences or extra words around it. */
+function parsePicks(out) {
+  const text = String(out || "").replace(/```(?:json)?/gi, "");
+  const tryParse = t => { try { return JSON.parse(t); } catch (e) { return undefined; } };
+  const pairs = [["{", "}"], ["[", "]"]];
+  if (text.indexOf("[") >= 0 && (text.indexOf("{") < 0 || text.indexOf("[") < text.indexOf("{"))) pairs.reverse();
+  for (const [open, close] of pairs) {
+    const start = text.indexOf(open);
+    if (start < 0) continue;
+    for (let end = text.lastIndexOf(close); end > start; end = text.lastIndexOf(close, end - 1)) {
+      const v = tryParse(text.slice(start, end + 1));
+      if (v !== undefined) return Array.isArray(v) ? v : (Array.isArray(v.picks) ? v.picks : []);
+    }
+  }
+  return [];
+}
+
 /* Calendar import: choose which past-year events were moments worth keeping. */
 async function calendar(b, env) {
   const events = (b.events || []).slice(0, 400).map((e, i) => `${i}. ${clip(e.date, 12)} | ${clip(e.title, 100)}${e.where ? ` | ${clip(e.where, 60)}` : ""}${e.days > 1 ? ` | ${Math.round(e.days)} days` : ""}`);
@@ -108,11 +125,10 @@ Reply with JSON only, no other text: {"picks":[{"i":<number from the list>,"titl
 - "title": the event's title, tidied (no emoji, codes or ALL CAPS), under 60 characters. Keep its meaning; add nothing that isn't there.`;
   const user = `Calendar events from the past year (number. date | title | place | length):\n${events.join("\n")}`;
   const out = await claude(env, CALENDAR_MODEL, system, user, 2000);
-  const m = out.match(/\{[\s\S]*\}/);
-  let picks = [];
-  try { picks = (JSON.parse(m ? m[0] : out).picks || []); } catch (e) { picks = []; }
   const seen = new Set();
-  picks = picks.filter(p => Number.isInteger(p.i) && p.i >= 0 && p.i < events.length && !seen.has(p.i) && seen.add(p.i))
-    .slice(0, 30).map(p => ({ i: p.i, title: noDashes(clip(p.title, 80)) }));
+  const picks = parsePicks(out)
+    .map(p => ({ i: Number(p.i ?? p.index ?? p.number), title: noDashes(clip(p.title || "", 80)) }))
+    .filter(p => Number.isInteger(p.i) && p.i >= 0 && p.i < events.length && !seen.has(p.i) && seen.add(p.i))
+    .slice(0, 30);
   return { picks };
 }

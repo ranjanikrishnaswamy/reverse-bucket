@@ -128,11 +128,11 @@ function parsePicks(out) {
 
 /* Calendar import: choose which past-year events were moments worth keeping. */
 async function calendar(b, env) {
-  const events = (b.events || []).slice(0, 400).map((e, i) => `${i}. ${clip(e.date, 12)} | ${clip(e.title, 100)}${e.where ? ` | ${clip(e.where, 60)}` : ""}${e.days > 1 ? ` | ${Math.round(e.days)} days` : ""}${e.online ? " | online" : ""}`);
+  const events = (b.events || []).slice(0, 400).map((e, i) => `${i}. ${clip(e.date, 12)} | ${clip(e.title, 100)}${e.where ? ` | ${clip(e.where, 60)}` : ""}${e.days > 1 ? ` | ${Math.round(e.days)} days` : ""}${e.online ? " | online" : ""}${e.series ? ` | repeating: started here${e.sessions ? `, ${e.sessions} sessions` : ""}${e.until ? ` through ${clip(e.until, 12)}` : ""}` : ""}`);
   if (!events.length) return { picks: [] };
   const system = `You help someone find the meaningful moments of their past year in their calendar, for a private reflection app.
 Pick the events most likely to be personal moments worth remembering: trips and getaways, performances and shows they went to or gave, celebrations (birthdays, weddings, graduations, reunions), classes or workshops that were special, races and personal bests, volunteering, time with family and friends, firsts.
-Skip work meetings, routine or repeating activities, errands, admin, appointments, medical visits, reminders and placeholders. Skip online webinars, video calls and professional workshops unless they were clearly special. When unsure, leave it out. Most calendars have between 5 and 25 real moments in a year.
+Starting something new and sticking with it is a real moment: for a repeating class, lesson or club, write it as starting it ("Started Spanish lessons", "Started South Indian film music singing classes"). If an earlier event plausibly inspired it (a concert before music lessons), you may mention that in the title only if it's short and clearly true. Skip work meetings, routine chores and kids' activities that repeat, errands, admin, appointments, medical visits, reminders and placeholders. Skip online webinars, video calls and professional workshops unless they were clearly special. When unsure, leave it out. Most calendars have between 5 and 25 real moments in a year.
 Answer with the save_moments tool. If you can't use the tool, reply with JSON only: {"picks":[{"i":<number from the list>,"title":"<short moment>"}]}
 - At most 30 picks, most meaningful first.
 - "title": rewrite the event as a short moment, the way the person would say it looking back: past tense, starting with a verb, under 60 characters. Examples: "Ilaiyaraja concert" becomes "Saw Ilaiyaraja live"; "FREE THRILLER DANCE CLASS - Learn some MJ moves" becomes "Learned Michael Jackson's Thriller dance"; "Singapore trip" becomes "Traveled to Singapore"; "Milkiyas graduation party" becomes "Celebrated Milkiyas's graduation". No emoji, codes or ALL CAPS, and don't repeat the date or place (they're shown separately). Keep the meaning; add nothing that isn't in the event.`;
@@ -161,17 +161,17 @@ async function milestones(b, env) {
   const moments = (b.moments || []).slice(0, 150).map((m, i) => `${i}. ${m.year ? m.year + " | " : ""}${clip(m.title, 120)}${m.note ? " | " + clip(m.note, 160) : ""}`);
   if (moments.length < 2) return { suggestions: [] };
   const have = (b.milestones || []).slice(0, 40).map(m => "- " + clip(m.title, 120)).join("\n") || "(none yet)";
-  const passed = (b.passed || []).slice(0, 40).map(t => "- " + clip(t, 120)).join("\n") || "(none)";
+  const passed = (b.passed || []).slice(0, 40).map(t => typeof t === "string" ? "- " + clip(t, 120) : `- ${clip(t.title, 120)}${t.reason ? ` (why not: ${clip(t.reason, 60)})` : ""}`).join("\n") || "(none)";
   const system = `You help someone notice which things in their life deserve to be Milestones: the moments they can look back on and feel proud of, big or small, whether or not anyone else knows about them. This is a private reflection app. The person always decides; you only suggest, and you always say why.
-Look across their Moments and suggest up to 5 Milestones they haven't listed yet. A Milestone can be:
-- one moment that stands out (a first, a stretch, something brave or meaningful), or
-- a pattern across several moments that adds up to something ("Made dance a real part of my life", "Kept showing up for my friends").
+A Milestone is a specific moment that marked a change: a big life event (taking a child to college, a move, a wedding), a first, starting something new and sticking with it, finishing something hard, a brave stretch. It is NOT a habit, a trait or a general pattern. "Showed up for the people I love" and "Made live arts a real part of my life" are ways of living, not milestones; never suggest those.
+Look across their Moments and suggest up to 5 Milestones they haven't listed yet. Watch for one moment leading to another (a concert that inspired starting music lessons): that connection belongs in the "why", and can shape the title when it's clearly true.
 Rules:
 - "title": how they'd write it on their own list, first person without "I", past tense or present perfect, under 70 characters. No stats or counts ("went to 15 shows" is wrong); say what it means instead.
-- "why": one or two warm, specific sentences saying why it might matter, naming the moments it comes from. Plain words. Don't flatter, don't exaggerate, don't invent anything that isn't in their moments.
+- "why": one or two warm, specific sentences saying why it might mark a change, naming the moments it comes from. Plain words. Don't flatter, don't exaggerate, don't invent anything that isn't in their moments.
 - Don't repeat their existing Milestones or anything they already said no to.
 - Quiet things count as much as big ones. Skip anything routine or work admin.
-- Fewer is better than padded. If nothing truly stands out, suggest one or two patterns, or none at all. Never stretch an ordinary outing into something grand.
+- Fewer is better than padded. If nothing truly stands out, suggest none. Never stretch an ordinary outing into something grand.
+- Learn from what they said no to, and why: avoid suggestions like those.
 - No em dashes or en dashes; use commas or periods.
 Answer with the suggest_milestones tool. If you can't use the tool, reply with JSON only: {"suggestions":[{"title":"...","why":"...","from":[numbers]}]}`;
   const user = `Their Moments (number. year | moment | details):\n${moments.join("\n")}\n\nTheir Milestones so far:\n${have}\n\nSuggestions they already said no to:\n${passed}`;

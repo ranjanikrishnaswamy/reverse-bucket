@@ -290,15 +290,34 @@ function suggestFromCalendar(events){
     if (/\b(workshop|webinar|course|class|meetup|talk|lecture|conference|playbook|training|office hours|q&a)\b/i.test(e.title) && !e.start.allDay) sc -= 1;
     if (sc >= 3) scored.push({ id:"c" + scored.length, title:tidyTitle(e.title), date:e.start.d, where:e.where || "", score:sc });
   }
+  // Something new you started and kept going with (lessons, a class, a club) counts too.
+  const { series } = groupSeries(past);
+  for (const e of series){
+    if (!isLearning(e.title) || WORK.test(e.title) && !/class|lesson|academy|tutor|preply/i.test(e.title) || /bootcamp|webinar|masterclass/i.test(e.title) || have.has(e.title.toLowerCase()) || e.sessions < 4) continue;
+    scored.push({ id:"c" + scored.length, title:"Started " + tidyTitle(e.title), date:e.start.d, where:e.where || "", score:7, series:true, sessions:e.sessions, until:e.until });
+  }
   return scored.sort((a,b) => b.score - a.score || b.date - a.date).slice(0, 25).sort((a,b) => b.date - a.date);
 }
+// Groups events that repeat (same title, or a calendar repeat rule) into one "series".
+function groupSeries(past){
+  const groups = new Map();
+  for (const e of past){ const k = seriesKey(e.title) || e.title.toLowerCase(); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); }
+  const singles = [], series = [];
+  for (const g of groups.values()){
+    g.sort((a,b) => a.start.d - b.start.d);
+    if (g.length >= 3 || g.some(e => e.recurring)) series.push(Object.assign({}, g[0], { series:true, sessions:g.some(e => e.recurring) && g.length < 3 ? 0 : g.length, until:g[g.length - 1].start.d }));
+    else singles.push(g[0]);
+  }
+  return { singles, series };
+}
+const isLearning = t => /\b(class|classes|lesson|lessons|course|tutor|tutoring|training|practice|choir|club|program|bootcamp|coaching|academy|school|preply|duolingo|studio)\b/i.test(t);
 function pastYear(events){
   const now = new Date(), from = new Date(now); from.setFullYear(now.getFullYear() - 1);
-  const past = events.filter(e => e.title && e.start && !e.cancelled && e.start.d >= from && e.start.d <= now);
-  const counts = {}; past.forEach(e => { const k = e.title.toLowerCase(); counts[k] = (counts[k] || 0) + 1; });
-  const have = new Set(moments().map(e => e.title.toLowerCase())), seen = new Set();
-  return past.filter(e => { const k = e.title.toLowerCase(), sk = seriesKey(e.title); if (e.recurring || counts[k] > 2 || have.has(k) || seen.has(sk) || looksLikeJunk(e.title) || /^(busy|private|blocked)$/i.test(e.title)) return false; seen.add(sk); return true; })
-    .sort((a,b) => b.start.d - a.start.d).slice(0, 400);
+  const past = events.filter(e => e.title && e.start && !e.cancelled && e.start.d >= from && e.start.d <= now && !looksLikeJunk(e.title) && !/^(busy|private|blocked)$/i.test(e.title));
+  const have = new Set(moments().map(e => e.title.toLowerCase()));
+  const { singles, series } = groupSeries(past);
+  const keepSeries = series.filter(e => isLearning(e.title) && !WORK.test(e.title) && !e.online || isLearning(e.title) && /lesson|class|tutor|preply|academy/i.test(e.title));
+  return [...singles, ...keepSeries].filter(e => !have.has(e.title.toLowerCase())).sort((a,b) => b.start.d - a.start.d).slice(0, 400);
 }
 async function aiCalendar(events){
   const list = pastYear(events);
@@ -306,8 +325,8 @@ async function aiCalendar(events){
   cal = { loading:true }; render(); document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth" });
   const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
   try {
-    const d = await aiPost("/calendar", { events:list.map(e => ({ title:e.title, date:iso(e.start.d), where:e.where || "", online:!!e.online, days:e.end ? (e.end.d - e.start.d) / 864e5 : 0 })) });
-    const items = (d.picks || []).map((p, k) => { const e = list[p.i]; return e && { id:"a" + k, title:p.title || e.title, orig:e.title, date:e.start.d, where:e.where || "" }; }).filter(Boolean).sort((a,b) => b.date - a.date);
+    const d = await aiPost("/calendar", { events:list.map(e => ({ title:e.title, date:iso(e.start.d), where:e.where || "", online:!!e.online, days:e.end ? (e.end.d - e.start.d) / 864e5 : 0, series:!!e.series, sessions:e.sessions || 0, until:e.until ? iso(e.until) : "" })) });
+    const items = (d.picks || []).map((p, k) => { const e = list[p.i]; return e && { id:"a" + k, title:p.title || e.title, orig:e.title, date:e.start.d, where:e.where || "", series:!!e.series, sessions:e.sessions || 0, until:e.until || null }; }).filter(Boolean).sort((a,b) => b.date - a.date);
     if (items.length) cal = { items, picked:new Set(items.map(x => x.id)), ai:true };
     else {
       const rules = suggestFromCalendar(events);
@@ -338,7 +357,7 @@ function calCard(){
   if (cal && cal.loading) return `<div class="card stack" id="calCard"><h3>Reading your past year...</h3><p class="hint">Claude is picking out the moments that mattered. This takes a few seconds.</p></div>`;
   if (cal && cal.items) return `<div class="card stack" id="calCard"><h3>From your calendar</h3><p class="hint">${cal.ai ? `Claude picked ${cal.items.length} moments worth keeping.` : `These ${cal.items.length} look like moments worth keeping.`} Scroll through, untick any that aren't, then add them at the bottom.</p>${cal.note ? `<p class="note">${esc(cal.note)}</p>` : ""}
     <p class="tiny">Tap any title to change the wording before you add it.</p>
-    <ul class="calpick">${cal.items.map(x => `<li><input type="checkbox" data-cal="${x.id}" ${cal.picked.has(x.id) ? "checked" : ""} aria-label="Keep ${esc(x.title)}"><div class="calrow"><input type="text" class="caltitle" data-calt="${x.id}" value="${esc(x.title)}" aria-label="Moment title"><span class="meta">${esc([fmt(x.date), x.where].filter(Boolean).join(" · "))}</span>${x.orig && x.orig !== x.title ? `<span class="tiny">In your calendar: ${esc(x.orig)}</span>` : ""}</div></li>`).join("")}</ul>
+    <ul class="calpick">${cal.items.map(x => `<li><input type="checkbox" data-cal="${x.id}" ${cal.picked.has(x.id) ? "checked" : ""} aria-label="Keep ${esc(x.title)}"><div class="calrow"><input type="text" class="caltitle" data-calt="${x.id}" value="${esc(x.title)}" aria-label="Moment title"><span class="meta">${esc([x.series ? "Started " + fmt(x.date) + (x.sessions ? `, ${x.sessions} sessions` : ", repeating") : fmt(x.date), x.where].filter(Boolean).join(" · "))}</span>${x.orig && x.orig !== x.title ? `<span class="tiny">In your calendar: ${esc(x.orig)}</span>` : ""}</div></li>`).join("")}</ul>
     <div class="row"><button class="btn small" data-a="calAdd">Add ${cal.picked.size} to Moments</button><button class="btn link" data-a="calCancel">Cancel</button></div></div>`;
   return `<div class="card stack" id="calCard"><h3>Bring in your past year from your calendar</h3>
     <p class="hint">Choose a calendar file and you'll get suggestions for the moments worth keeping, like trips, shows and celebrations. You decide which ones to add.</p>
@@ -382,7 +401,7 @@ function storyCard(){
 }
 
 /* ---------- Milestone suggestions (AI) ---------- */
-let msRun = { loading:false, error:"" };
+let msRun = { loading:false, error:"" }, msAsk = "";
 async function findMilestones(){
   if (!AI_URL || msRun.loading) return;
   msRun = { loading:true, error:"" }; render();
@@ -406,7 +425,8 @@ function msCard(){
     ${sug.length ? `<p class="hint">Claude noticed these. Add the ones that feel true, and change the wording if you like.</p>
       <ul class="mssug">${sug.map(x => `<li><input type="text" class="caltitle" data-mst="${x.id}" value="${esc(x.title)}" aria-label="Milestone title">
         ${x.why ? `<p class="why">${esc(x.why)}</p>` : ""}
-        <div class="row"><button class="btn small" data-a="msAdd" data-id="${x.id}">Add to Milestones</button><button class="btn link" data-a="msNo" data-id="${x.id}">Not quite</button></div></li>`).join("")}</ul>`
+        ${msAsk === x.id ? `<div class="ask"><p>What's off about it? This helps the next suggestions.</p><div class="pills">${["Not a milestone to me","Too everyday","Not true","Wrong words"].map(r => `<button class="pill sm" data-a="msPass" data-id="${x.id}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div><button class="btn link" data-a="msPass" data-id="${x.id}" style="align-self:flex-start">Skip</button></div>`
+          : `<div class="row"><button class="btn small" data-a="msAdd" data-id="${x.id}">Add to Milestones</button><button class="btn link" data-a="msNo" data-id="${x.id}">Not quite</button></div>`}</li>`).join("")}</ul>`
       : `<p class="hint">Claude can look across your ${ms.length} moments for things worth keeping on your list: a first, something brave, or a pattern that adds up to something.</p>`}
     ${msRun.loading ? `<p class="hint">Looking through your moments...</p>` : ""}
     ${msRun.error ? `<p class="note">${esc(msRun.error)}</p>` : ""}
@@ -649,13 +669,14 @@ document.addEventListener("click", ev => {
   case "msAdd": { const x = (S.msSuggest || []).find(y => y.id === id); if (!x || !x.title.trim()) break;
     addMoment(x.title.trim(), { list:true, year:null, note:x.from && x.from.length ? "From: " + x.from.slice(0, 4).join("; ") : "" });
     S.msSuggest = S.msSuggest.filter(y => y !== x); save(); render(); toast("Added to your Milestones"); break; }
-  case "msNo": { const x = (S.msSuggest || []).find(y => y.id === id); if (!x) break;
-    S.msPassed = [...(S.msPassed || []), x.title].slice(-60); S.msSuggest = S.msSuggest.filter(y => y !== x); save(); render(); break; }
+  case "msNo": msAsk = id; render(); break;
+  case "msPass": { const x = (S.msSuggest || []).find(y => y.id === id); if (!x) break;
+    S.msPassed = [...(S.msPassed || []), { title:x.title, reason:b.dataset.r || "" }].slice(-60); S.msSuggest = S.msSuggest.filter(y => y !== x); msAsk = ""; save(); render(); break; }
   case "storyGo": S.aiOk = true; save(); writeStory(); break;
   case "storyRetry": storyRun = { loading:false, error:"" }; writeStory(); break;
   case "calCancel": cal = null; render(); break;
   case "calAdd": { if (!cal || !cal.items) break; let n = 0;
-    cal.items.filter(x => cal.picked.has(x.id) && x.title.trim()).forEach(x => { const e = addMoment(x.title, { year:x.date.getFullYear(), note:[x.date.toLocaleDateString(undefined, { month:"long", day:"numeric" }), x.where].filter(Boolean).join(", ") }); if (e) n++; });
+    cal.items.filter(x => cal.picked.has(x.id) && x.title.trim()).forEach(x => { const e = addMoment(x.title, { year:x.date.getFullYear(), note:[(x.series ? "Started " : "") + x.date.toLocaleDateString(undefined, { month:"long", day:"numeric" }) + (x.series && x.sessions ? `, ${x.sessions} sessions` + (x.until ? " through " + new Date(x.until).toLocaleDateString(undefined, { month:"long" }) : "") : ""), x.where].filter(Boolean).join(", ") }); if (e) n++; });
     cal = null; save(); render(); window.scrollTo(0,0); toast(`Added ${n} ${n === 1 ? "moment" : "moments"}. Star the ones that matter most to make them Milestones.`); if (AI_URL && S.aiOk) setTimeout(writeStory, 0); break; }
   case "pickCity": pickCity(b.dataset.box, +b.dataset.i); break;
   case "begin": S.name = val("name").trim(); if (!readCity("loc")) break; S.example = false; city = { slug:"", data:null, error:"" }; go("interests"); break;

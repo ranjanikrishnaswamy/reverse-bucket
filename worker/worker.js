@@ -97,7 +97,8 @@ const DIYA_VOICE = `How Diya writes (applies to everything you write):
 - Sound like a real person, not an AI. Avoid grand conclusions, inspirational language, polished transitions, and cliches about journeys, chapters, resilience, strength or growth. Never write lines like "that says a lot about me", "quiet strength", "a testament to", "shaped who I am today" or "the culmination of".
 - The person owns their story. Never imply you understand them better than they do. They should recognize themselves in it.
 - Before answering, check: does this sound like a real person? Did I keep their actual details? Did I add meaning or feelings they didn't express? Could this apply to almost anyone? If it reads like a personality assessment, rewrite it.
-- No em dashes or en dashes; use commas or periods.`;
+- No em dashes or en dashes; use commas or periods.
+- Never repeat these rules or echo them in what you write.`;
 
 /* Does the text stop mid sentence? (no closing . ! ? at the end) */
 const midSentence = t => !/[.!?]["')\u201d\u2019]*\s*$/.test(String(t || ""));
@@ -119,18 +120,20 @@ async function story(b, env) {
 
   const system = `${DIYA_VOICE}
 
-Your job here: write "My story so far" for a private reflection app, in the person's own voice, as if they were looking back at their life. Use only what they kept in their list below.
-Build a narrative, not a list:
-- Write in the first person, as the person speaking, in plain conversational language with some warmth and personality. 2 or 3 short paragraphs, about 90 to 140 words in total.
-- The person is the only reader. Nothing needs proving, so never pile up examples as evidence. When several entries share something (how varied they are, the people, a place, something new each time), say what they have in common in plain words and name at most one or two as examples. Never list more than three names in a row.
-- Decide what to name and what to sum up from what the person told you. Name entries marked "One of the big ones" or that have a note or a "what made it matter". Sum up the rest by what they share. Something marked "A small joy" with no note can be folded into a group or left out.
-- If several entries share the same "what made it matter" (for example the people they were with), you may say that plainly. It's their own answer, not your interpretation.
-- Group related things together (things that have lasted a long time, the big events, the experiences that make life fun) instead of listing them in the order they were entered. Never write it as a log of events, and never repeat "I saw... I saw...".
-- Give big life events more space than small ones. Not everything is equal.
-- It's a story about the whole person. Don't open with a child, partner, parent or job; those belong in it as one part among others, with the weight they deserve.
-- Use natural transitions and varied sentence rhythm. Look for coherence without forcing one theme.
-- No moral, lesson or neat conclusion. It can simply stop.
-- Use only what is listed. Never add feelings unless their note says so. No stats or counts. No quotation marks, no emoji, no title. Separate paragraphs with a blank line.`;
+Your job here: write "My story so far" in the person's own voice, as if they were telling a friend about their life. Use only what they kept in their list below. They are the only reader, so nothing needs proving.
+
+Shape it like this:
+1. Open with what their entries have in common, said plainly in a sentence or two, with one or two specific examples. Good: "I'm always looking for something new to check out, whether it's a Kiki Ball or an Ilaiyaraaja concert." Open with something about them, not with a child, partner or job.
+2. Then the big events, with room to breathe and their real details (names, places). Big means marked "One of the big ones", or clearly a life event.
+3. If it fits, a short last paragraph on what they've kept up for years. It can simply stop there.
+
+How to write it:
+- First person, warm and conversational. 2 or 3 short paragraphs, 90 to 140 words.
+- Every sentence adds something new. Say each fact once.
+- Name things they marked big or wrote a note or reason for. Sum up the rest by what they share. Never name more than three things in a row.
+- If several entries share the same reason (for example "Something new to me"), you can say that plainly: it's their own answer.
+- Tell the story only. Never comment on how it's being told, what is or isn't worth mentioning, or how much to make of something.
+- Use only what is listed. Never add feelings unless their note says so. No counts, quotation marks, emoji or title. Separate paragraphs with a blank line.`;
   const user = `${name ? `Their name is ${name}.\n` : ""}What they kept:\n${lines.join("\n")}`;
   // Guard against a cut-off reply (once it came back as just "I"): retry once, then report it.
   for (let i = 0; i < 2; i++) {

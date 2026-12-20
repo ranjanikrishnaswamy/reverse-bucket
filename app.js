@@ -264,12 +264,12 @@ async function aiCalendar(events){
     if (items.length) cal = { items, picked:new Set(items.map(x => x.id)), ai:true };
     else {
       const rules = suggestFromCalendar(events);
-      cal = rules.length ? { items:rules, picked:new Set(rules.filter(x => x.score >= 5).map(x => x.id)), note:`Claude didn't pick any of the ${list.length} events, so these were found with simple rules.` }
+      cal = rules.length ? { items:rules, picked:new Set(rules.filter(x => x.score >= 5).map(x => x.id)), note:`Claude didn't pick any of the ${list.length} events, so these were found with simple rules.${d.note ? " (" + String(d.note).slice(0, 160) + ")" : ""}` }
         : { error:`I looked at ${list.length} events from the past year and didn't find likely moments, like trips, shows or celebrations, so nothing was added. You can add moments by hand above.` };
     }
   } catch(e) {
     const items = suggestFromCalendar(events);
-    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 5).map(x => x.id)), note:"Claude couldn't read it just now, so these were picked with simple rules." } : { error:"Couldn't read that calendar just now, so nothing was added. Try again in a bit." };
+    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 5).map(x => x.id)), note:`Claude couldn't read it just now, so these were picked with simple rules. (${String(e && e.message || e).slice(0, 160)})` } : { error:"Couldn't read that calendar just now, so nothing was added. Try again in a bit." };
   }
   if (S.tab === "moments"){ render(); setTimeout(() => document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth", block:"start" }), 50); }
 }
@@ -317,7 +317,7 @@ async function writeStory(){
   storyRun = { loading:true, error:"" }; if (S.tab === "list") render();
   const sig = storySig();
   try { const d = await aiPost("/story", storyInput()); if (d.story){ S.story = { text:d.story, sig, date:todayKey() }; save(); } storyRun = { loading:false, error:"" }; }
-  catch(e) { storyRun = { loading:false, error:"Couldn't write your story just now. Try again in a bit." }; }
+  catch(e) { storyRun = { loading:false, error:`Couldn't write your story just now. Try again in a bit. (${String(e && e.message || e).slice(0, 160)})` }; }
   if (S.step === "app" && S.tab === "list") render();
 }
 function storyCard(){

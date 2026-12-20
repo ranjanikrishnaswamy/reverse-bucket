@@ -115,16 +115,17 @@ function parsePicks(out) {
 
 /* Calendar import: choose which past-year events were moments worth keeping. */
 async function calendar(b, env) {
-  const events = (b.events || []).slice(0, 400).map((e, i) => `${i}. ${clip(e.date, 12)} | ${clip(e.title, 100)}${e.where ? ` | ${clip(e.where, 60)}` : ""}${e.days > 1 ? ` | ${Math.round(e.days)} days` : ""}`);
+  const events = (b.events || []).slice(0, 400).map((e, i) => `${i}. ${clip(e.date, 12)} | ${clip(e.title, 100)}${e.where ? ` | ${clip(e.where, 60)}` : ""}${e.days > 1 ? ` | ${Math.round(e.days)} days` : ""}${e.online ? " | online" : ""}`);
   if (!events.length) return { picks: [] };
   const system = `You help someone find the meaningful moments of their past year in their calendar, for a private reflection app.
 Pick the events most likely to be personal moments worth remembering: trips and getaways, performances and shows they went to or gave, celebrations (birthdays, weddings, graduations, reunions), classes or workshops that were special, races and personal bests, volunteering, time with family and friends, firsts.
-Skip work meetings, routine or repeating activities, errands, admin, appointments, medical visits, reminders and placeholders. When unsure, leave it out.
+Skip work meetings, routine or repeating activities, errands, admin, appointments, medical visits, reminders and placeholders. Skip online webinars, video calls and professional workshops unless they were clearly special. When unsure, leave it out. Most calendars have between 5 and 25 real moments in a year.
 Reply with JSON only, no other text: {"picks":[{"i":<number from the list>,"title":"<short title>"}]}
 - At most 30 picks, most meaningful first.
 - "title": the event's title, tidied (no emoji, codes or ALL CAPS), under 60 characters. Keep its meaning; add nothing that isn't there.`;
   const user = `Calendar events from the past year (number. date | title | place | length):\n${events.join("\n")}`;
   const out = await claude(env, CALENDAR_MODEL, system, user, 2000);
+  console.log("calendar: events", events.length, "reply chars", out.length, "reply start", out.slice(0, 200));
   const seen = new Set();
   const picks = parsePicks(out)
     .map(p => ({ i: Number(p.i ?? p.index ?? p.number), title: noDashes(clip(p.title || "", 80)) }))

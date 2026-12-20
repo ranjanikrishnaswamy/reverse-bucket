@@ -200,7 +200,8 @@ function parseIcs(text){
     const i = line.indexOf(":"); if (i < 0) continue;
     const key = line.slice(0, i).split(";")[0].toUpperCase(), v = line.slice(i + 1);
     if (key === "SUMMARY") ev.title = icsUnescape(v);
-    else if (key === "LOCATION") ev.where = icsUnescape(v).split(",")[0];
+    else if (key === "LOCATION"){ const w = icsUnescape(v); ev.online = /https?:|zoom\.us|meet\.google|teams\.microsoft|webex|maven\.com/i.test(w); ev.where = ev.online ? "" : w.split(",")[0].slice(0, 50); }
+    else if (key === "DESCRIPTION" && /zoom\.us|meet\.google|teams\.microsoft|webex|join (the )?(meeting|webinar)/i.test(v)) ev.online = true;
     else if (key === "DTSTART") ev.start = icsDate(v);
     else if (key === "DTEND") ev.end = icsDate(v);
     else if (key === "RRULE") ev.recurring = true;
@@ -208,6 +209,14 @@ function parseIcs(text){
     else if (key === "STATUS" && /CANCELLED/i.test(v)) ev.cancelled = true;
   }
   return out;
+}
+// "Workshop (2)", "Part 3", "Session 4" -> the same series
+const seriesKey = t => t.toLowerCase().replace(/\(\s*\d+\s*\)|\b(part|session|day|week|class|module)\s*\d+\b|#\s*\d+|\d+\s*of\s*\d+/g, "").replace(/[^a-z]+/g, " ").trim();
+const looksLikeJunk = t => /https?:|www\.|[A-Za-z0-9_-]{25,}/.test(t);
+function tidyTitle(t){
+  t = t.replace(/\s+/g, " ").trim();
+  if (t.length > 4 && t === t.toUpperCase() && /[A-Z]/.test(t)) t = t.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+  return t.length > 80 ? t.slice(0, 77) + "..." : t;
 }
 function suggestFromCalendar(events){
   const now = new Date(), from = new Date(now); from.setFullYear(now.getFullYear() - 1);
@@ -217,8 +226,9 @@ function suggestFromCalendar(events){
   const seen = new Set(), scored = [];
   for (const e of past){
     const k = e.title.toLowerCase();
-    if (seen.has(k) || have.has(k) || e.recurring || counts[k] > 2 || WORK.test(e.title) || e.title.length < 3) continue;
-    seen.add(k);
+    const sk = seriesKey(e.title);
+    if (seen.has(sk) || have.has(k) || e.recurring || counts[k] > 2 || WORK.test(e.title) || e.title.length < 3 || looksLikeJunk(e.title)) continue;
+    seen.add(sk);
     let sc = 0;
     if (GOOD.test(e.title)) sc += 3;
     const days = e.end ? (e.end.d - e.start.d) / 864e5 : 0;
@@ -228,16 +238,19 @@ function suggestFromCalendar(events){
     if (e.where) sc += 1;
     if (e.start.allDay && days < 2 && !GOOD.test(e.title)) sc -= 2;
     if (/^(busy|private|blocked)$/i.test(e.title)) sc -= 5;
-    if (sc >= 2) scored.push({ id:"c" + scored.length, title:e.title.length > 80 ? e.title.slice(0,77) + "..." : e.title, date:e.start.d, where:e.where || "", score:sc });
+    if (/\b(trip|vacation|holiday|getaway|wedding|graduation|anniversary|reunion|birthday party)\b/i.test(e.title)) sc += 2;
+    if (e.online) sc -= 3; // webinars and video calls are rarely life moments
+    if (/\b(workshop|webinar|course|class|meetup|talk|lecture|conference|playbook|training|office hours|q&a)\b/i.test(e.title) && !e.start.allDay) sc -= 1;
+    if (sc >= 3) scored.push({ id:"c" + scored.length, title:tidyTitle(e.title), date:e.start.d, where:e.where || "", score:sc });
   }
-  return scored.sort((a,b) => b.score - a.score || b.date - a.date).slice(0, 40).sort((a,b) => b.date - a.date);
+  return scored.sort((a,b) => b.score - a.score || b.date - a.date).slice(0, 25).sort((a,b) => b.date - a.date);
 }
 function pastYear(events){
   const now = new Date(), from = new Date(now); from.setFullYear(now.getFullYear() - 1);
   const past = events.filter(e => e.title && e.start && !e.cancelled && e.start.d >= from && e.start.d <= now);
   const counts = {}; past.forEach(e => { const k = e.title.toLowerCase(); counts[k] = (counts[k] || 0) + 1; });
   const have = new Set(moments().map(e => e.title.toLowerCase())), seen = new Set();
-  return past.filter(e => { const k = e.title.toLowerCase(); if (e.recurring || counts[k] > 2 || have.has(k) || seen.has(k) || /^(busy|private|blocked)$/i.test(e.title)) return false; seen.add(k); return true; })
+  return past.filter(e => { const k = e.title.toLowerCase(), sk = seriesKey(e.title); if (e.recurring || counts[k] > 2 || have.has(k) || seen.has(sk) || looksLikeJunk(e.title) || /^(busy|private|blocked)$/i.test(e.title)) return false; seen.add(sk); return true; })
     .sort((a,b) => b.start.d - a.start.d).slice(0, 400);
 }
 async function aiCalendar(events){
@@ -246,17 +259,17 @@ async function aiCalendar(events){
   cal = { loading:true }; render(); document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth" });
   const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
   try {
-    const d = await aiPost("/calendar", { events:list.map(e => ({ title:e.title, date:iso(e.start.d), where:e.where || "", days:e.end ? (e.end.d - e.start.d) / 864e5 : 0 })) });
+    const d = await aiPost("/calendar", { events:list.map(e => ({ title:e.title, date:iso(e.start.d), where:e.where || "", online:!!e.online, days:e.end ? (e.end.d - e.start.d) / 864e5 : 0 })) });
     const items = (d.picks || []).map((p, k) => { const e = list[p.i]; return e && { id:"a" + k, title:p.title || e.title, date:e.start.d, where:e.where || "" }; }).filter(Boolean).sort((a,b) => b.date - a.date);
     if (items.length) cal = { items, picked:new Set(items.map(x => x.id)), ai:true };
     else {
       const rules = suggestFromCalendar(events);
-      cal = rules.length ? { items:rules, picked:new Set(rules.filter(x => x.score >= 3).map(x => x.id)), note:`Claude didn't pick any of the ${list.length} events, so these were found with simple rules.` }
+      cal = rules.length ? { items:rules, picked:new Set(rules.filter(x => x.score >= 5).map(x => x.id)), note:`Claude didn't pick any of the ${list.length} events, so these were found with simple rules.` }
         : { error:`I looked at ${list.length} events from the past year and didn't find likely moments, like trips, shows or celebrations, so nothing was added. You can add moments by hand above.` };
     }
   } catch(e) {
     const items = suggestFromCalendar(events);
-    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 3).map(x => x.id)), note:"Claude couldn't read it just now, so these were picked with simple rules." } : { error:"Couldn't read that calendar just now, so nothing was added. Try again in a bit." };
+    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 5).map(x => x.id)), note:"Claude couldn't read it just now, so these were picked with simple rules." } : { error:"Couldn't read that calendar just now, so nothing was added. Try again in a bit." };
   }
   if (S.tab === "moments"){ render(); setTimeout(() => document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth", block:"start" }), 50); }
 }
@@ -268,7 +281,7 @@ function readCalendar(file){
     const events = parseIcs(text);
     if (AI_URL && S.calAi !== false){ aiCalendar(events); return; }
     const items = suggestFromCalendar(events);
-    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 3).map(x => x.id)) } : { error:"I didn't find any likely moments from the past year in that file, so nothing was added. You can add moments by hand above." };
+    cal = items.length ? { items, picked:new Set(items.filter(x => x.score >= 5).map(x => x.id)) } : { error:"I didn't find any likely moments from the past year in that file, so nothing was added. You can add moments by hand above." };
     render(); document.getElementById("calCard")?.scrollIntoView?.({ behavior:"smooth" });
   };
   r.readAsText(file);

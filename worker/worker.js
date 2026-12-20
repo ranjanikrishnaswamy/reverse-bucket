@@ -122,7 +122,7 @@ Pick the events most likely to be personal moments worth remembering: trips and 
 Skip work meetings, routine or repeating activities, errands, admin, appointments, medical visits, reminders and placeholders. Skip online webinars, video calls and professional workshops unless they were clearly special. When unsure, leave it out. Most calendars have between 5 and 25 real moments in a year.
 Reply with JSON only, no other text: {"picks":[{"i":<number from the list>,"title":"<short title>"}]}
 - At most 30 picks, most meaningful first.
-- "title": the event's title, tidied (no emoji, codes or ALL CAPS), under 60 characters. Keep its meaning; add nothing that isn't there.`;
+- "title": rewrite the event as a short moment, the way the person would say it looking back: past tense, starting with a verb, under 60 characters. Examples: "Ilaiyaraja concert" becomes "Saw Ilaiyaraja live"; "FREE THRILLER DANCE CLASS - Learn some MJ moves" becomes "Learned Michael Jackson's Thriller dance"; "Singapore trip" becomes "Traveled to Singapore"; "Milkiyas graduation party" becomes "Celebrated Milkiyas's graduation". No emoji, codes or ALL CAPS, and don't repeat the date or place (they're shown separately). Keep the meaning; add nothing that isn't in the event.`;
   const user = `Calendar events from the past year (number. date | title | place | length):\n${events.join("\n")}`;
   const out = await claude(env, CALENDAR_MODEL, system, user, 2000);
   console.log("calendar: events", events.length, "reply chars", out.length, "reply start", out.slice(0, 200));

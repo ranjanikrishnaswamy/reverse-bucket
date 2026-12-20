@@ -18,7 +18,7 @@ const ALLOWED_ORIGINS = [
   "http://localhost:8000",
 ];
 const STORY_MODEL = "claude-sonnet-5-5";
-const CALENDAR_MODEL = "claude-haiku-5-5";
+const CALENDAR_MODEL = "claude-sonnet-5-5";
 const MAX_BODY = 60000;          // bytes of input accepted per call
 const CALLS_PER_HOUR = 30;       // per visitor, per server instance
 

@@ -161,8 +161,30 @@ function interestHits(ev){
   const tags = lc(ev.tags).concat(String(ev.kind || "").toLowerCase());
   return lc(S.interests).filter(i => tags.some(t => t.includes(i) || i.includes(t))).length;
 }
+// Thoughts you've added lean the picks toward what's on your mind.
+const STOP = new Set("about after again also always another because before being could would should their there these those thing things think thinking want wanted maybe really something someone some more most just like with from into have that this what when where which while your yours will been were they them then than very much many make made learn learning trying".split(" "));
+function thoughtSignals(){
+  const ts = S.todos.filter(t => t.thought && !t.done).map(t => (t.title + " " + (t.said || "")).toLowerCase());
+  const cats = new Set(), words = new Set();
+  for (const t of ts){
+    for (const [name, re] of Object.entries(CLUES)) if (re.test(t)) cats.add(name.toLowerCase());
+    for (const w of t.match(/[a-z]{5,}/g) || []) if (!STOP.has(w)) words.add(w);
+  }
+  return { cats, words };
+}
+function thoughtBonus(ev, sig){
+  if (!sig.cats.size && !sig.words.size) return 0;
+  const tags = lc(ev.tags).concat(String(ev.kind || "").toLowerCase());
+  let b = 0;
+  for (const c of sig.cats) if (tags.some(t => t.includes(c) || c.includes(t))) b += 2;
+  const text = (ev.title + " " + tags.join(" ") + " " + (ev.blurb || ev.description || "")).toLowerCase();
+  let w = 0; for (const x of sig.words) if (text.includes(x)) w++;
+  return Math.min(4, b) + Math.min(2, w);
+}
+let thoughtSig = null;
 function score(ev){
   let s = interestHits(ev) * 3;
+  s += thoughtBonus(ev, thoughtSig || (thoughtSig = thoughtSignals()));
   // Interests you've shown through your Moments count a little less than ones you chose, more the more often they show up.
   s += Math.min(3, shownHits(ev).reduce((a, x) => a + (x.n >= 3 ? 2 : 1.5), 0));
   const tags = new Set(lc(ev.tags));
@@ -205,7 +227,8 @@ function pickVaried(pool, n, chosen = []){
 }
 function todaysPicks(){
   const byId = new Map(allItems().map(e => [e.id, e]));
-  if (S.picks.date === todayKey() && S.picks.v === 4) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
+  if (S.picks.date === todayKey() && S.picks.v === 5) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
+  thoughtSig = thoughtSignals();
   const events = ((city.data && city.data.events) || []).filter(eligible).sort((a,b) => score(b) - score(a));
   const ideaPool = (ideas || []).filter(ideaOk).sort((a,b) => score(b) - score(a));
   // A wild card about three days a week: something outside the person's interests, to discover new ones.
@@ -222,12 +245,14 @@ function todaysPicks(){
   const ideaCount = 5 - chosen.length - (wild ? 1 : 0);
   chosen = chosen.concat(pickVaried(ideaPool.filter(e => e !== wild), ideaCount, chosen));
   if (wild){ chosen.push(wild); S.wild = S.wild || { shown:0, liked:0, passed:0 }; S.wild.shown++; }
+  // Mix events and ideas together instead of listing events first.
+  chosen.sort((a,b) => hash(todayKey() + "mix" + a.id) - hash(todayKey() + "mix" + b.id));
   S.ideaLog = S.ideaLog || {};
   S.shown = S.shown || {};
   chosen.filter(e => !e.isIdea).forEach(e => { S.shown[e.title.toLowerCase()] = todayKey(); });
   for (const k of Object.keys(S.shown)) if (daysSince(S.shown[k]) > 30) delete S.shown[k];
   chosen.filter(e => e.isIdea).forEach(e => { S.ideaLog[e.id] = Object.assign({}, S.ideaLog[e.id], { last:todayKey() }); });
-  S.picks = { v:4, date:todayKey(), ids:chosen.map(e => e.id), wild:wild ? wild.id : "" };
+  S.picks = { v:5, date:todayKey(), ids:chosen.map(e => e.id), wild:wild ? wild.id : "" };
   save();
   return chosen;
 }
@@ -544,7 +569,7 @@ function editor(e, withYear, canRemove){ return `<label for="t-${e.id}" class="h
   ${e.listStatus === "confirmed" ? mattered(e) : ""}
   <div class="row"><button class="btn small ghost" data-a="editDone" data-id="${e.id}">Done</button>${canRemove ? `<button class="btn link" data-a="remove" data-id="${e.id}">Remove this moment</button>` : ""}</div>`; }
 function todoRow(t){ return `<li class="todo${t.done ? " done" : ""}"><button class="check" data-a="todo" data-id="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="${esc(t.title)}">${t.done ? "&#10003;" : ""}</button>
-  <div class="rb-body"><div class="t">${esc(t.title)}</div>${t.when || t.where ? `<p class="meta">${esc([t.when, t.where].filter(Boolean).join(" · "))}</p>` : ""}</div>
+  <div class="rb-body"><div class="t">${esc(t.title)}</div>${t.when || t.where ? `<p class="meta">${esc([t.when, t.where].filter(Boolean).join(" · "))}</p>` : ""}${t.said ? `<p class="meta">You said: ${esc(t.said)}</p>` : ""}</div>
   <button class="x" data-a="todoDel" data-id="${t.id}" aria-label="Remove ${esc(t.title)}" title="Remove">&times;</button></li>`; }
 
 /* ---------- My Life ---------- */
@@ -579,11 +604,34 @@ function vMoments(){ const all = moments().filter(e => e.year); const years = [.
   ${years.map(y => { const its = all.filter(e => e.year === y); return `<div class="stack"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${y === THIS_YEAR ? "This year, " + y : y}</h2><span class="hint">${its.length} ${its.length === 1 ? "moment" : "moments"}</span></div><div class="card"><ul class="mlist">${its.slice().reverse().map(momentRow).join("")}</ul></div></div>`; }).join("")}</div>`; }
 
 /* ---------- Now ---------- */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let listening = null, thinking = false;
 function weekBlock(){ const open = S.todos.filter(t => !t.done), done = S.todos.filter(t => t.done);
-  return `<div class="stack"><h2>Your maybes</h2><div class="card stack">
-  ${open.length ? `<ul class="todos">${open.map(todoRow).join("")}</ul>` : `<p class="hint">Nothing here yet. Add something you might like to do, or pick from today's ideas below. No deadlines.</p>`}
-  <div class="inline"><input type="text" id="newTodo" placeholder="Something you might like to do" aria-label="Add a maybe"><button class="btn small" data-a="addTodo">Add</button></div>
-  ${done.length ? `<hr><p class="eyebrow">Done, saved to My Days</p><ul class="todos">${done.map(todoRow).join("")}</ul>` : ""}</div></div>`; }
+  return `<div class="card stack">
+  <label for="newTodo" class="hint">An idea, a passing thought, or something you'd like to try. Type it${SpeechRec ? " or say it" : ""}.</label>
+  <div class="inline"><input type="text" id="newTodo" placeholder="What's on your mind?" aria-label="What's on your mind?">${SpeechRec ? `<button class="btn small ghost mic${listening ? " on" : ""}" data-a="mic" aria-pressed="${!!listening}" aria-label="${listening ? "Stop listening" : "Say it"}" title="${listening ? "Stop listening" : "Say it"}">${listening ? "Stop" : "&#127908;"}</button>` : ""}<button class="btn small" data-a="addTodo"${thinking ? " disabled" : ""}>${thinking ? "..." : "Add"}</button></div>
+  ${listening ? `<p class="hint">Listening. Tap Stop when you're done.</p>` : ""}
+  ${open.length ? `<ul class="todos">${open.map(todoRow).join("")}</ul>` : `<p class="hint">Nothing here yet. Add a thought, or save something from below. No deadlines.</p>`}
+  ${done.length ? `<hr><p class="eyebrow">Done, saved to My Days</p><ul class="todos">${done.map(todoRow).join("")}</ul>` : ""}</div>`; }
+function startListening(){
+  if (!SpeechRec) return;
+  const r = new SpeechRec(); r.lang = navigator.language || "en-US"; r.interimResults = true; r.continuous = true;
+  const box = document.getElementById("newTodo"); const before = box ? box.value.trim() : "";
+  r.onresult = ev => { let t = ""; for (const res of ev.results) t += res[0].transcript; const el = document.getElementById("newTodo"); if (el) el.value = (before ? before + " " : "") + t.trim(); };
+  r.onerror = ev => { listening = null; render(); toast(ev.error === "not-allowed" ? "The microphone isn't allowed. You can type instead." : "Couldn't hear that. Try again or type it."); };
+  r.onend = () => { const v = document.getElementById("newTodo")?.value || ""; listening = null; render(); const el = document.getElementById("newTodo"); if (el){ el.value = v; el.focus(); } };
+  listening = r; render(); r.start();
+}
+async function addThought(text){
+  let title = text, said = "";
+  if (text.split(/\s+/).length > 15 && AI_URL){
+    thinking = true; render();
+    try { const d = await aiPost("/spark", { text }); if (d.short){ title = d.short; said = text; } } catch(e) {}
+    thinking = false;
+  }
+  S.todos.push({ id:uid(), title, said, thought:true, when:"", where:"", done:false, added:todayKey() });
+  save(); render(); toast(said ? "Saved, in 15 words or fewer." : "Saved.");
+}
 function locLine(){ return `<div class="row" style="justify-content:space-between"><p class="hint">Near ${esc(S.loc || "(no location yet)")}</p><button class="btn link" data-a="locOpen">${S.loc ? "Change" : "Add location"}</button></div>
   ${editLoc ? `<div class="stack" style="gap:8px">${cityPicker("locEdit")}<button class="btn small" data-a="locSave" style="align-self:flex-start">Save</button></div>` : ""}`; }
 function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("https://") ? p.url : ""; const id = esc(p.id);
@@ -596,7 +644,7 @@ function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("h
   return `<div class="card pick${p.isIdea ? " idea" : ""}"><h3>${esc(p.title)}</h3>${p.isIdea ? "" : `<p class="meta">${esc([p.when, fmtEnd, p.where].filter(Boolean).join(" · "))}</p>`}
   <div class="chips">${chips.map(c => `<span class="chip${/^free/i.test(c) ? " free" : ""}">${esc(c)}</span>`).join("")}</div>
   ${S.picks.wild === p.id ? `<p class="hint">A wild card: something outside your usual. Curious?</p>` : ""}
-  <div class="row"><button class="btn small" data-a="like" data-id="${id}">Add to my maybes</button>${passing === p.id ? "" : `<button class="btn small ghost" data-a="passAsk" data-id="${id}">Not for me</button>`}${u ? `<a class="btn link" href="${esc(u)}" target="_blank" rel="noopener">Details</a>` : ""}</div>${why}</div>`; }
+  <div class="row"><button class="btn small" data-a="like" data-id="${id}">Save for later</button>${passing === p.id ? "" : `<button class="btn small ghost" data-a="passAsk" data-id="${id}">Not for me</button>`}${u ? `<a class="btn link" href="${esc(u)}" target="_blank" rel="noopener">Details</a>` : ""}</div>${why}</div>`; }
 function picksBlock(){
   const waiting = (S.loc && !city.data && !city.error) || ideas === null;
   if (waiting) return `<p class="hint">Loading today's picks...</p>`;
@@ -614,7 +662,8 @@ function dataBlock(){ return `<div class="stack foot"><h3>Your data</h3><p class
   ${importMsg ? `<p class="note">${esc(importMsg)}</p>` : ""}</div>`; }
 function vNow(){ return `<div class="stack-lg"><div class="stack"><h1>Spark</h1><p class="lede">Things you might like to do, whenever the time is right. Do one and it lands in My Days.</p></div>
   ${weekBlock()}
-  <div class="stack"><h2>Today's picks</h2>${locLine()}${picksBlock()}</div>
+  <div class="divider" role="separator"></div>
+  <div class="stack"><h2>More inspiration</h2>${locLine()}${picksBlock()}</div>
   <div class="stack"><div class="row" style="justify-content:space-between"><h3>Your interests</h3><button class="btn link" data-a="intToggle">${editInterests ? "Done" : "Edit"}</button></div>
   ${editInterests ? interestPills() : `<div class="tags">${S.interests.map(v => `<span class="tag">${esc(v)}</span>`).join("") || `<span class="hint">None yet. Tap Edit to add some.</span>`}</div>`}
   ${shownInterests().length ? `<p class="hint">From your moments, picks also lean toward: ${esc(shownInterests().slice(0, 6).map(x => x.name).join(", "))}.</p>` : ""}</div>
@@ -718,7 +767,8 @@ document.addEventListener("click", ev => {
   case "addProud": addMoment(val("ownProud"), { list:true, year:null }); save(); render(); break;
   case "finish": { const w = val("words").trim(); if (w){ splitWords(w).forEach(t => addMoment(t, { list:true, year:null })); S.words = ""; } S.step = "app"; S.tab = "list"; S.welcome = true; save(); render(); loadCity(); window.scrollTo(0,0); break; }
   case "tab": S.tab = b.dataset.k; if (S.tab !== "moments") cal = null; editLoc = false; editInterests = false; passing = null; editing.clear(); save(); render(); window.scrollTo(0,0); if (S.tab === "now") loadCity(); break;
-  case "addTodo": { const t = val("newTodo").trim(); if (!t) break; S.todos.push({ id:uid(), title:t, when:"", where:"", done:false }); save(); render(); break; }
+  case "addTodo": { const t = val("newTodo").trim(); if (!t || thinking) break; if (listening){ try { listening.stop(); } catch(e) {} listening = null; } addThought(t); break; }
+  case "mic": { if (listening){ try { listening.stop(); } catch(e) {} } else startListening(); break; }
   case "todo": { const t = S.todos.find(x => x.id === id); if (!t) break; t.done = !t.done;
     if (t.done){ const e = addMoment(t.title, { note:[t.when, t.where].filter(Boolean).join(", ") }); t.momentId = e && e.id; toast("Done. Saved to your moments."); }
     else if (t.momentId){ const e = findExp(t.momentId); if (e && e.listStatus !== "confirmed") S.exp = S.exp.filter(x => x !== e); t.momentId = null; }
@@ -739,7 +789,7 @@ document.addEventListener("click", ev => {
   case "locOpen": editLoc = !editLoc; render(); document.getElementById("locEdit")?.focus(); break;
   case "locSave": { if (readCity("locEdit")){ S.picks = { date:"", ids:[] }; editLoc = false; city = { slug:"", data:null, error:"" }; save(); render(); loadCity(); } break; }
   case "like": { const e = eventById(id); if (!e) break; markAnswer(e, "liked");
-    if (S.picks.wild === id){ S.wild = S.wild || { shown:0, liked:0, passed:0 }; S.wild.liked++; const t = INTERESTS.find(i => lc(e.tags).includes(i.toLowerCase())); if (t && !S.interests.includes(t)) discover = t; } signal(e, "liked"); S.todos.push({ id:uid(), title:e.title, when:e.when || "", where:e.where || "", done:false }); save(); render(); toast("Added to your maybes"); break; }
+    if (S.picks.wild === id){ S.wild = S.wild || { shown:0, liked:0, passed:0 }; S.wild.liked++; const t = INTERESTS.find(i => lc(e.tags).includes(i.toLowerCase())); if (t && !S.interests.includes(t)) discover = t; } signal(e, "liked"); S.todos.push({ id:uid(), title:e.title, when:e.when || "", where:e.where || "", done:false }); save(); render(); toast("Saved to your list at the top"); break; }
   case "passAsk": passing = id; render(); break;
   case "pass": { const e = eventById(id); if (!e) break; if (S.picks.wild === id && S.wild) S.wild.passed++; const reason = b.dataset.own ? val("why-" + id).trim() : (b.dataset.r || ""); markAnswer(e, "passed", reason); signal(e, "passed", reason); passing = null; save(); render(); toast("Noted. You'll see less like this."); break; }
   case "export": exportData(); break;

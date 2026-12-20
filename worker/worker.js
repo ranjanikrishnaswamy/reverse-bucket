@@ -118,14 +118,18 @@ async function story(b, env) {
   }
   if (!lines.length) return { story: "" };
 
-  const system = `${DIYA_VOICE}
-
-Your job here: write "My story so far" in the person's own voice, as if they were telling a friend about their life. Use only what they kept in their list below. They are the only reader, so nothing needs proving.
-
-Shape it like this:
+  const shape = b.style === "plain" ? `Shape it like this:
 1. Open with what their entries have in common, said plainly in a sentence or two, with one or two specific examples. Good: "I'm always looking for something new to check out, whether it's a Kiki Ball or an Ilaiyaraaja concert." Open with something about them, not with a child, partner or job.
 2. Then the big events, with room to breathe and their real details (names, places). Big means marked "One of the big ones", or clearly a life event.
-3. If it fits, a short last paragraph on what they've kept up for years. It can simply stop there.
+3. If it fits, a short last paragraph on what they've kept up for years. It can simply stop there.` : `Shape it like this (strengths first, then the milestones that show them):
+In this style, and only here, you may name strengths, as an exception to the rule about traits, because each one is shown by their own milestones.
+1. Open with two or three strengths that their milestones clearly show, in plain everyday words (curious, loyal, adventurous, determined), summed up in one or two sentences. A strength must be shown by at least one milestone, ideally more. Prefer the person's own reasons ("what made it matter") and notes when choosing them. Don't open with a role such as parent or job.
+2. Then elaborate: for each strength, tell the milestones that show it, with their real details (names, places). Big events get more room.
+3. It can simply stop after the last milestone. No closing summary.
+Every strength you name must be backed by milestones you name in the same story. Never name a strength nothing in the list supports. Plain words only: never grand or poetic ones like quiet strength, resilience or a testament to.`;
+  const system = `${DIYA_VOICE}\n\nYour job here: write "My story so far" in the person's own voice, as if they were telling a friend about their life. Use only what they kept in their list below. They are the only reader, so nothing needs proving.
+
+${shape}
 
 How to write it:
 - First person, warm and conversational. 2 or 3 short paragraphs, 90 to 140 words.

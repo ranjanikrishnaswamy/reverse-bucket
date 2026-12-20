@@ -116,7 +116,7 @@ async function story(b, env) {
     const tags = [m.size ? `size: ${clip(m.size, 30)}` : "", (m.why || []).length ? `what made it matter: ${(m.why || []).slice(0, 6).map(x => clip(x, 40)).join(", ")}` : ""].filter(Boolean).join("; ");
     lines.push(`- ${clip(m.title, 120)}${m.note ? ` | their note: ${clip(m.note, 300)}` : ""}${tags ? ` | ${tags}` : ""}`);
   }
-  if (!lines.length) return { story: "" };
+  if (lines.length < 2) return { story: "" }; // not enough to write a story yet; the app says so
 
   const shape = b.style === "plain" ? `Shape it like this:
 1. Open with what their entries have in common, said plainly in a sentence or two, with one or two specific examples. Good: "I'm always looking for something new to check out, whether it's a Kiki Ball or an Ilaiyaraaja concert." Open with something about them, not with a child, partner or job.

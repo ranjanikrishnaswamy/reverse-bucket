@@ -382,7 +382,7 @@ function storyInput(){
   // Only what the person confirmed in My Life. My Days stays private to the story until they star it.
   return { name:S.name, milestones:onList().map(e => ({ title:e.title, note:e.note, why:e.why || [], size:e.size || "" })) };
 }
-const STORY_STYLE = 6; // bump when the story instructions change, so stories rewrite themselves
+const STORY_STYLE = 7; // bump when the story instructions change, so stories rewrite themselves
 const storySig = () => String(hash(JSON.stringify([STORY_STYLE, storyInput()])));
 async function writeStory(){
   if (!AI_URL || storyRun.loading || !onList().length) return;

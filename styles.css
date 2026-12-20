@@ -137,10 +137,10 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
 
 .welcome{border-color:var(--accent);background:var(--accent-soft)}
 .welcome p{margin:0}
-.calpick{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto;border-top:1px solid var(--line)}
+.calpick{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .calpick li{border-bottom:1px solid var(--line)}
 .calpick li{display:flex;gap:12px;align-items:flex-start;padding:10px 2px}
-.calpick input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.calpick input[type=checkbox]{margin-top:12px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .calpick .t{display:block}
 .calpick .meta{display:block;margin:2px 0 0}
 .howto summary{cursor:pointer;color:var(--muted);font-size:.9rem}
@@ -157,7 +157,7 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
 .pick.idea{background:var(--surface)}
 
 .calrow{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.calpick input.caltitle{padding:6px 8px;border-radius:8px;font-size:16px;border:1px solid transparent;background:transparent}
+.calpick input.caltitle{width:100%;padding:6px 8px;border-radius:8px;font-size:16px;font-weight:500;color:var(--ink);border:1px solid var(--line);background:var(--surface)}
 .calpick input.caltitle:hover,.calpick input.caltitle:focus{border-color:var(--line);background:var(--surface)}
 .calpick .meta{padding-left:9px}
 .calpick .tiny{padding-left:9px;margin:0}

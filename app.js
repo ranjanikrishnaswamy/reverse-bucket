@@ -106,12 +106,59 @@ async function loadCity(){
   if (S.step === "app" && S.tab === "now") render();
 }
 function lc(a){ return (a || []).map(x => String(x).toLowerCase()); }
+// Interests shown by what you've done: words in your Moments and Milestones that point to an interest.
+const CLUES = {
+  "Dance": /danc|ballet|salsa|zumba|bollywood|hip.?hop|kiki ball|thriller|tango|swing|bachata|shuffle/,
+  "Singing": /\bsing|choir|karaoke|vocal/,
+  "Live music": /concert|\blive\b|\bgig\b|band|orchestra|symphony|jazz|opera|recital|ilaiyaraja|musical/,
+  "Theater": /theat|\bplay\b|musical|broadway|ballet|opera|playhouse/,
+  "Museums and art": /museum|gallery|\bart\b|arts\b|exhibit|moma|banksy|open studios|artspan/,
+  "Comedy": /comedy|stand.?up|improv/,
+  "Film": /movie|film|cinema|screening/,
+  "Writing": /writ|poetry|journal/,
+  "Books and reading": /\bbook|reading|library|author/,
+  "Cooking": /\bcook|baking|\bbake|recipe/,
+  "Food and dining": /dinner|brunch|lunch|restaurant|tasting|food/,
+  "Fitness": /\bgym\b|workout|fitness|bootcamp|pilates|swim/,
+  "Yoga": /yoga/,
+  "Hiking and outdoors": /\bhike|hiking|trail|camping|beach|\bpark\b|outdoor/,
+  "Running": /\brun\b|\bran\b|marathon|\b5k\b|\b10k\b|\brace\b/,
+  "Volunteering": /volunteer|clean.?up|food bank/,
+  "Learning a language": /spanish|french|mandarin|japanese|language|portuguese/,
+  "Photography": /photo/,
+  "Crafts and making": /craft|printmak|pottery|ceramic|kintsugi|sketch|sewing|knit|paint/,
+  "Gardening": /garden/,
+  "Tech and startups": /hackathon|startup|\btech\b/,
+  "Career growth": /career|mentor|networking/,
+  "Meditation": /meditat|retreat|mindful/,
+  "Travel": /\btrip\b|travel|flight|vacation|getaway/,
+};
+let shownCache = { key:"", list:[] };
+function shownInterests(){
+  const items = moments();
+  const key = items.length + ":" + items.map(e => e.title).join("|").length;
+  if (shownCache.key === key) return shownCache.list;
+  const counts = {};
+  for (const e of items){
+    const text = (e.title + " " + (e.note || "")).toLowerCase();
+    for (const [name, re] of Object.entries(CLUES)) if (re.test(text)) counts[name] = (counts[name] || 0) + (e.listStatus === "confirmed" ? 2 : 1);
+  }
+  const list = Object.entries(counts).filter(([n]) => !S.interests.includes(n)).sort((a,b) => b[1] - a[1]).map(([name, n]) => ({ name, n }));
+  shownCache = { key, list };
+  return list;
+}
+function shownHits(ev){
+  const tags = lc(ev.tags).concat(String(ev.kind || "").toLowerCase());
+  return shownInterests().filter(x => { const i = x.name.toLowerCase(); return tags.some(t => t.includes(i) || i.includes(t)); });
+}
 function interestHits(ev){
   const tags = lc(ev.tags).concat(String(ev.kind || "").toLowerCase());
   return lc(S.interests).filter(i => tags.some(t => t.includes(i) || i.includes(t))).length;
 }
 function score(ev){
   let s = interestHits(ev) * 3;
+  // Interests you've shown through your Moments count a little less than ones you chose, more the more often they show up.
+  s += Math.min(3, shownHits(ev).reduce((a, x) => a + (x.n >= 3 ? 2 : 1.5), 0));
   const tags = new Set(lc(ev.tags));
   let likedBonus = 0;
   for (const l of S.signals.liked) for (const t of lc(l.tags)) if (tags.has(t)) likedBonus++;
@@ -152,14 +199,14 @@ function pickVaried(pool, n, chosen = []){
 }
 function todaysPicks(){
   const byId = new Map(allItems().map(e => [e.id, e]));
-  if (S.picks.date === todayKey() && S.picks.v === 3) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
+  if (S.picks.date === todayKey() && S.picks.v === 4) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
   const events = ((city.data && city.data.events) || []).filter(eligible).sort((a,b) => score(b) - score(a));
   const ideaPool = (ideas || []).filter(ideaOk).sort((a,b) => score(b) - score(a));
   // A wild card about three days a week: something outside the person's interests, to discover new ones.
   const wildDay = hash(todayKey() + "wild") % 7 < 3;
   const notMine = new Set(S.signals.passed.filter(x => x.reason === "Not my thing").map(x => x.kind));
   const likedTags = new Set(S.signals.liked.flatMap(x => lc(x.tags)));
-  const outside = e => interestHits(e) === 0 && !lc(e.tags).some(t => likedTags.has(t)) && !notMine.has(e.kind);
+  const outside = e => interestHits(e) === 0 && shownHits(e).length === 0 && !lc(e.tags).some(t => likedTags.has(t)) && !notMine.has(e.kind);
   let chosen = pickVaried(events, wildDay ? 2 : 3);
   let wild = null;
   if (wildDay){
@@ -174,7 +221,7 @@ function todaysPicks(){
   chosen.filter(e => !e.isIdea).forEach(e => { S.shown[e.title.toLowerCase()] = todayKey(); });
   for (const k of Object.keys(S.shown)) if (daysSince(S.shown[k]) > 30) delete S.shown[k];
   chosen.filter(e => e.isIdea).forEach(e => { S.ideaLog[e.id] = Object.assign({}, S.ideaLog[e.id], { last:todayKey() }); });
-  S.picks = { v:3, date:todayKey(), ids:chosen.map(e => e.id), wild:wild ? wild.id : "" };
+  S.picks = { v:4, date:todayKey(), ids:chosen.map(e => e.id), wild:wild ? wild.id : "" };
   save();
   return chosen;
 }
@@ -493,7 +540,8 @@ function vNow(){ return `<div class="stack-lg"><div class="stack"><h1>Maybes</h1
   ${weekBlock()}
   <div class="stack"><h2>Today's picks</h2>${locLine()}${picksBlock()}</div>
   <div class="stack"><div class="row" style="justify-content:space-between"><h3>Your interests</h3><button class="btn link" data-a="intToggle">${editInterests ? "Done" : "Edit"}</button></div>
-  ${editInterests ? interestPills() : `<div class="tags">${S.interests.map(v => `<span class="tag">${esc(v)}</span>`).join("") || `<span class="hint">None yet. Tap Edit to add some.</span>`}</div>`}</div>
+  ${editInterests ? interestPills() : `<div class="tags">${S.interests.map(v => `<span class="tag">${esc(v)}</span>`).join("") || `<span class="hint">None yet. Tap Edit to add some.</span>`}</div>`}
+  ${shownInterests().length ? `<p class="hint">From your moments, picks also lean toward: ${esc(shownInterests().slice(0, 6).map(x => x.name).join(", "))}.</p>` : ""}</div>
   ${dataBlock()}</div>`; }
 
 /* ---------- Render ---------- */

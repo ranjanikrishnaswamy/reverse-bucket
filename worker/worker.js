@@ -115,14 +115,24 @@ async function spark(b, env) {
   if (!text) return { short: "" };
   const system = `${DIYA_VOICE}
 
-Your job here is capturing. Someone spoke or typed a passing thought: an idea, something they'd like to try, or an interest to pursue. Rewrite it as one short note to self, 15 words or fewer, in their own words and voice. Keep the idea and any specific names; drop filler like um, so, I was thinking. Add nothing and don't interpret it. Reply with the note only.`;
-  let input = text;
+Your job here is capturing. Someone spoke or typed a passing thought: an idea, something they'd like to try, or an interest to pursue. Spoken thoughts ramble, so find the one idea in it and write it as a short note to self.
+- 15 words or fewer. Aim for 6 to 12.
+- Keep their idea and any specific names. Drop filler (um, like, you know, I was thinking).
+- Add nothing and don't interpret it.
+Example. They said: I saw a app or when I took my phone and try to take a picture I saw these words suddenly appear in the picture like you know you go to a venue and there's like some hidden text I thought that was kind of cool
+Note: Hidden words that appear when you photograph a venue. Kind of cool.
+Answer with the save_note tool.`;
+  const tool = { name: "save_note", description: "Save the short note.", input_schema: { type: "object", properties: { note: { type: "string", description: "The thought as a note to self, 15 words or fewer" } }, required: ["note"] } };
+  const words = t => t.split(/\s+/).filter(Boolean).length;
+  let input = `They said: ${text}`, last = "";
   for (let i = 0; i < 3; i++) {
-    const t = noDashes(await claude(env, STORY_MODEL, system, input, 120)).split(/\n/)[0].trim().replace(/^["']|["']$/g, "");
-    if (t && t.split(/\s+/).length <= 15) return { short: t };
-    if (t) input = `This is still too long. Cut it to 15 words or fewer, keeping the idea: ${t}`;
+    let out = await claude(env, STORY_MODEL, system, input, 200, tool), note = "";
+    try { note = String(JSON.parse(out).note || ""); } catch (e) { note = String(out || ""); }
+    note = noDashes(note).replace(/\s+/g, " ").trim().replace(/^["']|["']$/g, "");
+    if (note && words(note) <= 15) return { short: note };
+    if (note) { last = note; input = `They said: ${text}\n\nYour note was ${words(note)} words: ${note}\nCut it to 15 words or fewer.`; }
   }
-  return { short: "" };
+  return { short: "", tried: last };
 }
 
 /* "Your story so far": a short, warm portrait from what the person kept. */

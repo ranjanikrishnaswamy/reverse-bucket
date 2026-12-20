@@ -260,7 +260,7 @@ async function aiCalendar(events){
   const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
   try {
     const d = await aiPost("/calendar", { events:list.map(e => ({ title:e.title, date:iso(e.start.d), where:e.where || "", online:!!e.online, days:e.end ? (e.end.d - e.start.d) / 864e5 : 0 })) });
-    const items = (d.picks || []).map((p, k) => { const e = list[p.i]; return e && { id:"a" + k, title:p.title || e.title, date:e.start.d, where:e.where || "" }; }).filter(Boolean).sort((a,b) => b.date - a.date);
+    const items = (d.picks || []).map((p, k) => { const e = list[p.i]; return e && { id:"a" + k, title:p.title || e.title, orig:e.title, date:e.start.d, where:e.where || "" }; }).filter(Boolean).sort((a,b) => b.date - a.date);
     if (items.length) cal = { items, picked:new Set(items.map(x => x.id)), ai:true };
     else {
       const rules = suggestFromCalendar(events);
@@ -290,7 +290,8 @@ function calCard(){
   const fmt = d => d.toLocaleDateString(undefined, { month:"short", day:"numeric", year:"numeric" });
   if (cal && cal.loading) return `<div class="card stack" id="calCard"><h3>Reading your past year...</h3><p class="hint">Claude is picking out the moments that mattered. This takes a few seconds.</p></div>`;
   if (cal && cal.items) return `<div class="card stack" id="calCard"><h3>From your calendar</h3><p class="hint">${cal.ai ? "Claude picked these as moments worth keeping." : "These look like moments worth keeping."} Untick any that aren't, then add them.</p>${cal.note ? `<p class="note">${esc(cal.note)}</p>` : ""}
-    <ul class="calpick">${cal.items.map(x => `<li><label><input type="checkbox" data-cal="${x.id}" ${cal.picked.has(x.id) ? "checked" : ""}><span><span class="t">${esc(x.title)}</span><span class="meta">${esc([fmt(x.date), x.where].filter(Boolean).join(" · "))}</span></span></label></li>`).join("")}</ul>
+    <p class="tiny">Tap any title to change the wording before you add it.</p>
+    <ul class="calpick">${cal.items.map(x => `<li><input type="checkbox" data-cal="${x.id}" ${cal.picked.has(x.id) ? "checked" : ""} aria-label="Keep ${esc(x.title)}"><div class="calrow"><input type="text" class="caltitle" data-calt="${x.id}" value="${esc(x.title)}" aria-label="Moment title"><span class="meta">${esc([fmt(x.date), x.where].filter(Boolean).join(" · "))}</span>${x.orig && x.orig !== x.title ? `<span class="tiny">In your calendar: ${esc(x.orig)}</span>` : ""}</div></li>`).join("")}</ul>
     <div class="row"><button class="btn small" data-a="calAdd">Add ${cal.picked.size} to Moments</button><button class="btn link" data-a="calCancel">Cancel</button></div></div>`;
   return `<div class="card stack" id="calCard"><h3>Bring in your past year from your calendar</h3>
     <p class="hint">Choose a calendar file and you'll get suggestions for the moments worth keeping, like trips, shows and celebrations. You decide which ones to add.</p>
@@ -540,6 +541,7 @@ document.addEventListener("input", ev => {
   if (k === "t-" && e){ const v = t.value.trim(); if (v){ e.title = v; save(); } }
   if (k === "y-" && e){ const y = parseInt(t.value, 10); if (y > 1900 && y <= THIS_YEAR + 1){ e.year = y; save(); } }
   if (t.id === "words"){ S.words = t.value; save(); }
+  if (t.dataset && t.dataset.calt && cal && cal.items){ const it = cal.items.find(x => x.id === t.dataset.calt); if (it) it.title = t.value; }
   if (t.dataset && t.dataset.geo) searchCity(t.id);
 });
 document.addEventListener("change", ev => {
@@ -564,7 +566,7 @@ document.addEventListener("click", ev => {
   case "storyRetry": storyRun = { loading:false, error:"" }; writeStory(); break;
   case "calCancel": cal = null; render(); break;
   case "calAdd": { if (!cal || !cal.items) break; let n = 0;
-    cal.items.filter(x => cal.picked.has(x.id)).forEach(x => { const e = addMoment(x.title, { year:x.date.getFullYear(), note:[x.date.toLocaleDateString(undefined, { month:"long", day:"numeric" }), x.where].filter(Boolean).join(", ") }); if (e) n++; });
+    cal.items.filter(x => cal.picked.has(x.id) && x.title.trim()).forEach(x => { const e = addMoment(x.title, { year:x.date.getFullYear(), note:[x.date.toLocaleDateString(undefined, { month:"long", day:"numeric" }), x.where].filter(Boolean).join(", ") }); if (e) n++; });
     cal = null; save(); render(); window.scrollTo(0,0); toast(`Added ${n} ${n === 1 ? "moment" : "moments"}. Star the ones that matter most to make them Milestones.`); if (AI_URL && S.aiOk) setTimeout(writeStory, 0); break; }
   case "pickCity": pickCity(b.dataset.box, +b.dataset.i); break;
   case "begin": S.name = val("name").trim(); if (!readCity("loc")) break; S.example = false; city = { slug:"", data:null, error:"" }; go("interests"); break;

@@ -97,7 +97,7 @@ async function story(b, env) {
 
   const system = `You write "My story so far" for a private reflection app, in the person's own voice, as if they were looking back at their life. Your job is to be a mirror, not a narrator: tell their story from what they chose to keep, and let them decide what it means.
 Rules:
-- First person ("I..."), plain everyday language, the way someone would talk about their life to a friend. 3 to 5 sentences, under 100 words. One or two short paragraphs.
+- Write in the first person, as the person speaking. Plain everyday language, the way someone would talk about their life to a friend. 3 to 5 sentences, under 100 words. One or two short paragraphs.
 - Observation over interpretation. Say what happened. Never decide what it says about them: no personality traits, no "I'm someone who", no "that says a lot about me", no "because I". No strengths or virtues assigned (patient, strong, steady, resilient, brave).
 - Specificity over sentiment. Keep the real people, places, shows and details they kept. Use their words where you can.
 - Understatement over conclusions. No life lessons, no neat emotional wrap ups, no "the result of all that", no "sits underneath everything". It is fine for the story to feel ordinary or unfinished.
@@ -107,7 +107,12 @@ Rules:
 - Don't count things or turn them into stats.
 - No grading, no advice, no praise. No em dashes or en dashes; use commas or periods. No quotation marks, no emoji, no title.`;
   const user = `${name ? `Their name is ${name}.\n` : ""}What they kept:\n${lines.join("\n")}`;
-  return { story: noDashes(await claude(env, STORY_MODEL, system, user, 400)) };
+  // Guard against a cut-off reply (once it came back as just "I"): retry once, then report it.
+  for (let i = 0; i < 2; i++) {
+    const text = noDashes(await claude(env, STORY_MODEL, system, user, 600));
+    if (text.split(/\s+/).length >= 20) return { story: text };
+  }
+  throw new Error("The story came back too short. Please try again.");
 }
 
 /* Find the JSON in Claude's reply, even with code fences or extra words around it. */

@@ -382,13 +382,13 @@ function storyInput(){
   // Only what the person confirmed in My Life. My Days stays private to the story until they star it.
   return { name:S.name, milestones:onList().map(e => ({ title:e.title, note:e.note })) };
 }
-const STORY_STYLE = 3; // bump when the story instructions change, so stories rewrite themselves
+const STORY_STYLE = 4; // bump when the story instructions change, so stories rewrite themselves
 const storySig = () => String(hash(JSON.stringify([STORY_STYLE, storyInput()])));
 async function writeStory(){
   if (!AI_URL || storyRun.loading || !onList().length) return;
   storyRun = { loading:true, error:"" }; if (S.tab === "list") render();
   const sig = storySig();
-  try { const d = await aiPost("/story", storyInput()); if (d.story){ S.story = { text:d.story, sig, date:todayKey() }; save(); } storyRun = { loading:false, error:"" }; }
+  try { const d = await aiPost("/story", storyInput()); if (d.story && d.story.trim().split(/\s+/).length >= 20){ S.story = { text:d.story, sig, date:todayKey() }; save(); storyRun = { loading:false, error:"" }; } else storyRun = { loading:false, error:"The story came back too short. Try again in a bit." }; }
   catch(e) { storyRun = { loading:false, error:`Couldn't write your story just now. Try again in a bit. (${String(e && e.message || e).slice(0, 160)})` }; }
   if (S.step === "app" && S.tab === "list") render();
 }

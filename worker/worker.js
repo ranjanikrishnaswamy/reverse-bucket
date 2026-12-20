@@ -111,7 +111,10 @@ const noDashes = s => s.replace(/\s*[\u2013\u2014]\s*/g, ", ").replace(/ ,/g, ",
 async function story(b, env) {
   const name = clip(b.name, 40);
   const lines = [];
-  for (const m of (b.milestones || []).slice(0, 40)) lines.push(`Milestone: ${clip(m.title, 120)}${m.note ? ` (${clip(m.note, 300)})` : ""}`);
+  for (const m of (b.milestones || []).slice(0, 40)) {
+    const tags = [m.size ? `size: ${clip(m.size, 30)}` : "", (m.why || []).length ? `what made it matter: ${(m.why || []).slice(0, 6).map(x => clip(x, 40)).join(", ")}` : ""].filter(Boolean).join("; ");
+    lines.push(`- ${clip(m.title, 120)}${m.note ? ` | their note: ${clip(m.note, 300)}` : ""}${tags ? ` | ${tags}` : ""}`);
+  }
   if (!lines.length) return { story: "" };
 
   const system = `${DIYA_VOICE}
@@ -119,6 +122,9 @@ async function story(b, env) {
 Your job here: write "My story so far" for a private reflection app, in the person's own voice, as if they were looking back at their life. Use only what they kept in their list below.
 Build a narrative, not a list:
 - Write in the first person, as the person speaking, in plain conversational language with some warmth and personality. 2 or 3 short paragraphs, about 90 to 140 words in total.
+- The person is the only reader. Nothing needs proving, so never pile up examples as evidence. When several entries share something (how varied they are, the people, a place, something new each time), say what they have in common in plain words and name at most one or two as examples. Never list more than three names in a row.
+- Decide what to name and what to sum up from what the person told you. Name entries marked "One of the big ones" or that have a note or a "what made it matter". Sum up the rest by what they share. Something marked "A small joy" with no note can be folded into a group or left out.
+- If several entries share the same "what made it matter" (for example the people they were with), you may say that plainly. It's their own answer, not your interpretation.
 - Group related things together (things that have lasted a long time, the big events, the experiences that make life fun) instead of listing them in the order they were entered. Never write it as a log of events, and never repeat "I saw... I saw...".
 - Give big life events more space than small ones. Not everything is equal.
 - It's a story about the whole person. Don't open with a child, partner, parent or job; those belong in it as one part among others, with the weight they deserve.

@@ -379,13 +379,12 @@ function calCard(){
 
 /* ---------- Your story so far (AI) ---------- */
 function storyInput(){
-  return { name:S.name, interests:S.interests,
-    milestones:onList().map(e => ({ title:e.title, note:e.note })),
-    moments:moments().filter(e => e.year && e.listStatus !== "confirmed").slice(-80).map(e => ({ title:e.title, year:e.year, note:e.note })) };
+  // Only what the person confirmed in My Life. My Days stays private to the story until they star it.
+  return { name:S.name, milestones:onList().map(e => ({ title:e.title, note:e.note })) };
 }
 const storySig = () => String(hash(JSON.stringify(storyInput())));
 async function writeStory(){
-  if (!AI_URL || storyRun.loading || !onList().length && !moments().length) return;
+  if (!AI_URL || storyRun.loading || !onList().length) return;
   storyRun = { loading:true, error:"" }; if (S.tab === "list") render();
   const sig = storySig();
   try { const d = await aiPost("/story", storyInput()); if (d.story){ S.story = { text:d.story, sig, date:todayKey() }; save(); } storyRun = { loading:false, error:"" }; }
@@ -395,8 +394,8 @@ async function writeStory(){
 function storyCard(){
   if (!AI_URL || S.example) return "";
   const has = S.story && S.story.text, stale = has && S.story.sig !== storySig();
-  if (S.aiOk && (!has || stale) && !storyRun.loading && !storyRun.error && (onList().length || moments().length)) setTimeout(writeStory, 0);
-  const note = `<p class="tiny">Written by Claude from My Life and My Days. They're sent only to write this and aren't kept.</p>`;
+  if (S.aiOk && (!has || stale) && !storyRun.loading && !storyRun.error && onList().length) setTimeout(writeStory, 0);
+  const note = `<p class="tiny">Written by Claude from My Life only. Sent just to write this, and not kept.</p>`;
   if (!has && !S.aiOk) return `<div class="card story-card stack"><h3>Your story so far</h3><p class="hint">A short portrait of you, written from what you've kept here. It changes as your story grows.</p>
     <button class="btn small" data-a="storyGo" style="align-self:flex-start">Write my story so far</button>${note}</div>`;
   return `<div class="card story-card stack"><h3>Your story so far</h3>

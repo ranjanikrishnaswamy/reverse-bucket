@@ -93,13 +93,14 @@ async function story(b, env) {
   const name = clip(b.name, 40);
   const lines = [];
   for (const m of (b.milestones || []).slice(0, 40)) lines.push(`Milestone: ${clip(m.title, 120)}${m.note ? ` (${clip(m.note, 300)})` : ""}`);
-  for (const m of (b.moments || []).slice(0, 80)) lines.push(`Moment${m.year ? ` in ${m.year}` : ""}: ${clip(m.title, 120)}${m.note ? ` (${clip(m.note, 200)})` : ""}`);
-  if (b.interests && b.interests.length) lines.push(`Interests: ${(b.interests || []).slice(0, 20).map(x => clip(x, 40)).join(", ")}`);
   if (!lines.length) return { story: "" };
 
   const system = `You write "Your story so far" for a private reflection app. The reader is the person themselves. Write a warm, specific portrait of who they are, based only on what they chose to keep.
 Rules:
 - Second person ("You..."), present tense, 3 to 5 sentences, under 110 words, one paragraph.
+- This is a portrait of the person, not of their roles. Open with who they are: their character, what they care about, what lights them up. Never open with a child, partner, parent or job. Family and work can appear, but only as one thread among several, never the frame for the whole story.
+- Use only what is listed below. Everything listed was chosen by the person as part of their life so far; nothing else may appear.
+- Don't string together lists of names, people or places. Pick what carries meaning and connect it.
 - Draw out what their choices say about them: what they value, how they grow, what lights them up. Connect things; don't list them.
 - Use only the facts given. Never invent people, places, feelings or events.
 - Don't count things or turn them into stats (not "you saw 15 shows"). Meaning over numbers.

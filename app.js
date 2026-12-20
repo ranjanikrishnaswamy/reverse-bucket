@@ -385,17 +385,17 @@ function storyInput(){
 const STORY_STYLE = 8; // bump when the story instructions change, so stories rewrite themselves
 const storySig = () => String(hash(JSON.stringify([STORY_STYLE, storyInput()])));
 async function writeStory(){
-  if (!AI_URL || storyRun.loading || onList().length < STORY_MIN) return;
+  if (!AI_URL || storyRun.loading || onList().length < storyMin()) return;
   storyRun = { loading:true, error:"" }; if (S.tab === "list") render();
   const sig = storySig();
   try { const d = await aiPost("/story", storyInput()); if (d.story && d.story.trim().split(/\s+/).length >= (S.storyStyle === "plain" ? 20 : 3)){ S.story = { text:d.story, sig, date:todayKey() }; save(); storyRun = { loading:false, error:"" }; } else storyRun = { loading:false, error:"The story came back too short. Try again in a bit." }; }
   catch(e) { storyRun = { loading:false, error:`Couldn't write your story just now. Try again in a bit. (${String(e && e.message || e).slice(0, 160)})` }; }
   if (S.step === "app" && S.tab === "list") render();
 }
-const STORY_MIN = 2; // fewer than this, and there isn't enough to write a story yet
+const storyMin = () => S.storyStyle === "plain" ? 2 : 3; // strengths need at least 3 milestones; the longer story needs 2
 function storyCard(){
   if (!AI_URL || S.example) return "";
-  if (onList().length < STORY_MIN) return `<div class="card story-card stack"><h3>My story so far</h3>
+  if (onList().length < storyMin()) return `<div class="card story-card stack"><h3>My story so far</h3>
     <p class="hint">That's OK. Let's learn more about your life so far before writing anything. Add a few things that mattered to you, big or small, and your story will start here.</p></div>`;
   const has = S.story && S.story.text, stale = has && S.story.sig !== storySig();
   if (S.aiOk && (!has || stale) && !storyRun.loading && !storyRun.error && onList().length) setTimeout(writeStory, 0);

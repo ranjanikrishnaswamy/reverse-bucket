@@ -431,7 +431,7 @@ function storyCard(){
       <div class="row"><button class="btn small" data-a="storySave">Save</button><button class="btn link small-link" data-a="storyCancel">Cancel</button></div>` : has ? `<p class="story-line">${esc(S.story.text)}</p>` : ""}
     ${storyRun.loading ? `<p class="hint">${has ? "Updating with your newest moments..." : "Writing..."}</p>` : ""}
     ${storyRun.error ? `<p class="note">${esc(storyRun.error)}</p><button class="btn link small-link" data-a="storyRetry" style="align-self:flex-start">Try again</button>` : ""}
-    ${has && !storyRun.loading && !storyRun.error && !storyEdit ? `<div class="row story-links"><button class="btn link small-link" data-a="storyEdit">Edit</button><button class="btn link small-link" data-a="storyRetry">Write it again</button></div>` : ""}
+    ${has && !storyRun.loading && !storyRun.error && !storyEdit ? `<div class="row story-links"><button class="btn link small-link" data-a="storyEdit">Edit</button></div>` : ""}
   </div>`;
 }
 
@@ -608,7 +608,7 @@ const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 let listening = null, thinking = false;
 function weekBlock(){ const open = S.todos.filter(t => !t.done), done = S.todos.filter(t => t.done);
   return `<div class="card stack">
-  <label for="newTodo" class="hint">An idea, a passing thought, or something you'd like to try. Type it${SpeechRec ? " or say it" : ""}.</label>
+  <label for="newTodo" class="hint">Anything that sparks an idea or brings you joy, or something you'd like to try. Type it${SpeechRec ? " or say it" : ""}.</label>
   <div class="inline"><input type="text" id="newTodo" placeholder="What's on your mind?" aria-label="What's on your mind?">${SpeechRec ? `<button class="btn small ghost mic${listening ? " on" : ""}" data-a="mic" aria-pressed="${!!listening}" aria-label="${listening ? "Stop listening" : "Say it"}" title="${listening ? "Stop listening" : "Say it"}">${listening ? "Stop" : "&#127908;"}</button>` : ""}<button class="btn small" data-a="addTodo"${thinking ? " disabled" : ""}>${thinking ? "..." : "Add"}</button></div>
   ${listening ? `<p class="hint">Listening. Tap Stop when you're done.</p>` : ""}
   ${open.length ? `<ul class="todos">${open.map(todoRow).join("")}</ul>` : `<p class="hint">Nothing here yet. Add a thought, or save something from below. No deadlines.</p>`}

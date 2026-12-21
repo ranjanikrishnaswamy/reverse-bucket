@@ -554,7 +554,7 @@ function vTop(){
 }
 
 /* ---------- Shared pieces ---------- */
-const WHY = ["The people I was with", "It inspired me", "Something new to me", "I learned or grew", "It was a first", "Pure fun"];
+const WHY = ["The people I was with", "It inspired me", "Something new to me", "I learned or grew", "It was a first", "Pure fun", "It was hard, and I did it", "I surprised myself"];
 const SIZES = ["A small joy", "Meaningful", "One of the big ones"];
 function mattered(e){ const why = e.why || [];
   return `<p class="hint">What made it matter? <span class="tiny">Optional. Helps your story know what to name and what to sum up.</span></p>

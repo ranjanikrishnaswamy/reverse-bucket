@@ -118,10 +118,10 @@ const CLUES = {
   "Singing": /\bsing|choir|karaoke|vocal/,
   "Live music": /concert|\blive\b|\bgig\b|band|orchestra|symphony|jazz|opera|recital|ilaiyaraja|musical/,
   "Theater": /theat|\bplay\b|musical|broadway|ballet|opera|playhouse/,
-  "Museums and art": /museum|gallery|\bart\b|arts\b|exhibit|moma|banksy|open studios|artspan/,
+  "Museums and art": /museum|gallery|\bart\b|arts\b|exhibit|moma|banksy|open studios|artspan|illustrat|\bdraw/,
   "Comedy": /comedy|stand.?up|improv/,
   "Film": /movie|film|cinema|screening/,
-  "Writing": /writ|poetry|journal/,
+  "Writing": /writ|poetry|journal|picture book|storytell|children's book/,
   "Books and reading": /\bbook|reading|library|author/,
   "Cooking": /\bcook|baking|\bbake|recipe/,
   "Food and dining": /dinner|brunch|lunch|restaurant|tasting|food/,
@@ -132,7 +132,7 @@ const CLUES = {
   "Volunteering": /volunteer|clean.?up|food bank/,
   "Learning a language": /spanish|french|mandarin|japanese|language|portuguese/,
   "Photography": /photo/,
-  "Crafts and making": /craft|printmak|pottery|ceramic|kintsugi|sketch|sewing|knit|paint/,
+  "Crafts and making": /craft|printmak|pottery|ceramic|kintsugi|sketch|sewing|knit|paint|\bdraw|illustrat/,
   "Gardening": /garden/,
   "Tech and startups": /hackathon|startup|\btech\b/,
   "Career growth": /career|mentor|networking/,
@@ -162,13 +162,15 @@ function interestHits(ev){
   return lc(S.interests).filter(i => tags.some(t => t.includes(i) || i.includes(t))).length;
 }
 // Thoughts you've added lean the picks toward what's on your mind.
-const STOP = new Set("about after again also always another because before being could would should their there these those thing things think thinking want wanted maybe really something someone some more most just like with from into have that this what when where which while your yours will been were they them then than very much many make made learn learning trying".split(" "));
+const STOP = new Set("about after again also always another because before being could would should their there these those thing things think thinking want wanted maybe really something someone some more most just like with from into have that this what when where which while your yours will been were they them then than very much many make made learn learning trying place places words phone people appearing actually thought idea ideas cool".split(" "));
 function thoughtSignals(){
-  const ts = S.todos.filter(t => t.thought && !t.done).map(t => (t.title + " " + (t.said || "")).toLowerCase());
+  const open = S.todos.filter(t => t.thought && !t.done);
   const cats = new Set(), words = new Set();
-  for (const t of ts){
-    for (const [name, re] of Object.entries(CLUES)) if (re.test(t)) cats.add(name.toLowerCase());
-    for (const w of t.match(/[a-z]{5,}/g) || []) if (!STOP.has(w)) words.add(w);
+  // Keywords come only from the short note, not the rambling original, which is full of filler.
+  for (const t of open.map(x => x.title.toLowerCase())) for (const w of t.match(/[a-z]{5,}/g) || []) if (!STOP.has(w)) words.add(w);
+  for (const t of open.map(x => (x.title + " " + (x.said || "")).toLowerCase())){
+    const t2 = t.replace(/\blive\b(?! (music|show|band|performance|concert|theater|theatre))/g, " ");
+    for (const [name, re] of Object.entries(CLUES)) if (re.test(t2)) cats.add(name.toLowerCase());
   }
   return { cats, words };
 }
@@ -227,7 +229,7 @@ function pickVaried(pool, n, chosen = []){
 }
 function todaysPicks(){
   const byId = new Map(allItems().map(e => [e.id, e]));
-  if (S.picks.date === todayKey() && S.picks.v === 5) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
+  if (S.picks.date === todayKey() && S.picks.v === 6) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
   thoughtSig = thoughtSignals();
   const events = ((city.data && city.data.events) || []).filter(eligible).sort((a,b) => score(b) - score(a));
   const ideaPool = (ideas || []).filter(ideaOk).sort((a,b) => score(b) - score(a));
@@ -252,7 +254,7 @@ function todaysPicks(){
   chosen.filter(e => !e.isIdea).forEach(e => { S.shown[e.title.toLowerCase()] = todayKey(); });
   for (const k of Object.keys(S.shown)) if (daysSince(S.shown[k]) > 30) delete S.shown[k];
   chosen.filter(e => e.isIdea).forEach(e => { S.ideaLog[e.id] = Object.assign({}, S.ideaLog[e.id], { last:todayKey() }); });
-  S.picks = { v:5, date:todayKey(), ids:chosen.map(e => e.id), wild:wild ? wild.id : "" };
+  S.picks = { v:6, date:todayKey(), ids:chosen.map(e => e.id), wild:wild ? wild.id : "" };
   save();
   return chosen;
 }

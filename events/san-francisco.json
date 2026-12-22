@@ -1,6 +1,6 @@
 {
   "city": "San Francisco, California, USA",
-  "updated": "Mon, Dec 21",
+  "updated": "Tue, Dec 22",
   "events": [
     {
       "id": "2026-05-16-feel-the-beat-sfmoma",
@@ -26,9 +26,9 @@
     {
       "id": "2026-08-01-treasures-of-the-pharaohs",
       "title": "Treasures of the Pharaohs at the de Young",
-      "when": "Through Jan 31, 2027; timed entry, closed Mondays",
+      "when": "Through Jan 31, 2027; Tue to Sun 9:30 am to 5:15 pm, timed entry, closed Mondays",
       "where": "de Young Museum, Golden Gate Park, San Francisco",
-      "url": "https://www.timeout.com/usa/news/the-incredible-treasures-of-the-pharaohs-show-is-only-visiting-two-u-s-citiesand-you-can-see-it-in-san-francisco-right-now-081526",
+      "url": "https://www.famsf.org/exhibitions/treasures-pharaohs",
       "start": "2026-08-01T09:30:00-07:00",
       "end": "2027-01-31T17:15:00-08:00",
       "kind": "museum",
@@ -37,7 +37,7 @@
         "travel"
       ],
       "cost": "paid",
-      "price": "$25 to $40",
+      "price": "$27 to $42; untimed tickets $67",
       "time": "afternoon",
       "social": "solo",
       "area": "Golden Gate Park, San Francisco",
@@ -102,6 +102,26 @@
       "venue": "Blue Shield of California Theater, Yerba Buena Center for the Arts"
     },
     {
+      "id": "2026-11-28-panto-presidio-alice-in-wonderland",
+      "title": "Panto in the Presidio: Alice in Wonderland",
+      "when": "Through Sun, Dec 27; final shows Dec 22 to 24, 26 and 27, closing Sun Dec 27 at 1 pm",
+      "where": "Presidio Theatre, 99 Moraga Ave, Presidio",
+      "url": "https://presidio.gov/explore/events/alice-in-wonderland-at-presidio-theatre/2026-12-27/",
+      "start": "2026-11-28T13:00:00-08:00",
+      "end": "2026-12-27T14:30:00-08:00",
+      "kind": "theater",
+      "tags": [
+        "theater",
+        "singing"
+      ],
+      "cost": "paid",
+      "price": "$55",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Presidio, San Francisco",
+      "venue": "Presidio Theatre"
+    },
+    {
       "id": "2026-12-04-sf-ballet-nutcracker",
       "title": "San Francisco Ballet: Nutcracker",
       "when": "Through Dec 27; Tue Dec 22 and Wed Dec 23 at 2 and 7 pm; Thu Dec 24 at 11 am and 4 pm; Sat Dec 26 at 2 and 7 pm; Sun Dec 27 at 11 am (sensory friendly) and 4 pm",
@@ -122,12 +142,12 @@
       "venue": "War Memorial Opera House"
     },
     {
-      "id": "2026-12-08-union-square-winter-walk",
+      "id": "2026-12-09-union-square-winter-walk",
       "title": "Winter Walk European-Style Holiday Market in Union Square",
       "when": "Through Sun, Dec 27; Mon to Wed 11 am to 7 pm, Thu to Sun 11 am to 8 pm; Dec 24 closes 5 pm; closed Dec 25",
-      "where": "Maiden Lane, Union Square, San Francisco",
-      "url": "https://sf.funcheap.com/union-squares-winter-walk-2026-european-style-holiday-market-final-day/",
-      "start": "2026-12-08T11:00:00-08:00",
+      "where": "Maiden Lane and Grant Ave, Union Square, San Francisco",
+      "url": "https://visitunionsquaresf.com/winter-walk",
+      "start": "2026-12-09T11:00:00-08:00",
       "end": "2026-12-27T20:00:00-08:00",
       "kind": "food",
       "tags": [
@@ -184,8 +204,8 @@
     {
       "id": "2026-12-11-circus-bella-bravura",
       "title": "Circus Bella: Bravura, a holiday circus under the Big Top",
-      "when": "Through Jan 3, 2027; most shows 1 pm or 4 pm (Sun, Dec 27 at 1 and 4 pm)",
-      "where": "The Crossing at East Cut, 211 Beale St, SoMa",
+      "when": "Through Jan 3, 2027; this week Tue Dec 22 and Wed Dec 23 at 4 pm, Sat Dec 26 and Sun Dec 27 at 1 and 4 pm, Mon Dec 28 at 1 pm, Tue Dec 29 at 4 pm",
+      "where": "Big Top at The Crossing at East Cut, East Cut, San Francisco",
       "url": "https://secretsanfrancisco.com/circus-bella-holiday-perforances-december-sf/",
       "start": "2026-12-11T13:00:00-08:00",
       "end": "2027-01-03T18:00:00-08:00",
@@ -195,7 +215,7 @@
         "live music"
       ],
       "cost": "paid",
-      "price": "$55 to $80",
+      "price": "Ticketed, see site",
       "time": "afternoon",
       "social": "social",
       "area": "East Cut, San Francisco",
@@ -208,6 +228,7 @@
       "where": "San Francisco Playhouse, 450 Post St, Union Square",
       "url": "https://sfplayhouse.org/?p=33717",
       "start": "2026-12-11T20:00:00-08:00",
+      "end": "2027-02-06T22:30:00-08:00",
       "kind": "theater",
       "tags": [
         "theater",
@@ -219,63 +240,7 @@
       "time": "evening",
       "social": "social",
       "area": "Union Square, San Francisco",
-      "venue": "San Francisco Playhouse",
-      "end": "2027-02-06T22:30:00-08:00"
-    },
-    {
-      "id": "2026-12-21-salesforce-park-zumba",
-      "title": "Free Zumba on the rooftop at Salesforce Park",
-      "when": "Mon, Dec 21, 6 to 7 pm",
-      "where": "Salesforce Park, 425 Mission St, SoMa",
-      "url": "https://www.theeastcut.org/event/zumba-12-2-2-2-2-2-2-2-2-9-2-10-2-18-2-8/",
-      "start": "2026-12-21T18:00:00-08:00",
-      "kind": "fitness",
-      "tags": [
-        "fitness",
-        "dance"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "SoMa",
-      "venue": "Salesforce Park"
-    },
-    {
-      "id": "2026-12-21-salsacrazy-mondays",
-      "title": "SalsaCrazy Mondays: salsa lesson and social dancing",
-      "when": "Mon, Dec 21, doors 6:30 pm, beginner lesson 7 pm",
-      "where": "Neck of the Woods, 406 Clement St, Inner Richmond",
-      "url": "https://www.eventbrite.com/e/1981014383348",
-      "start": "2026-12-21T18:30:00-08:00",
-      "kind": "dance",
-      "tags": [
-        "dance"
-      ],
-      "cost": "paid",
-      "price": "$50 one class with dancing, $60 two classes",
-      "time": "evening",
-      "social": "social",
-      "area": "Inner Richmond, San Francisco",
-      "venue": "Neck of the Woods"
-    },
-    {
-      "id": "2026-12-21-brass-and-organ-christmas",
-      "title": "A Brass and Organ Christmas at Grace Cathedral",
-      "when": "Mon, Dec 21, 7:30 to 9 pm",
-      "where": "Grace Cathedral, Nob Hill, San Francisco",
-      "url": "https://gracecathedral.org/calendar-events/a-brass-and-organ-christmas",
-      "start": "2026-12-21T19:30:00-08:00",
-      "kind": "music",
-      "tags": [
-        "live music"
-      ],
-      "cost": "paid",
-      "price": "Ticketed, see site",
-      "time": "evening",
-      "social": "social",
-      "area": "Nob Hill, San Francisco",
-      "venue": "Grace Cathedral"
+      "venue": "San Francisco Playhouse"
     },
     {
       "id": "2026-12-22-muppet-christmas-carol-roxie",
@@ -317,9 +282,9 @@
     {
       "id": "2026-12-23-tilden-seasonal-wreaths",
       "title": "Seasonal wreath making at Tilden Nature Area",
-      "when": "Wed, Dec 23, 10 am",
-      "where": "Tilden Nature Area Environmental Education Center, Berkeley",
-      "url": "https://ebparks.org/parks/venues/little-farm",
+      "when": "Wed, Dec 23, 10 am to noon (drop-in)",
+      "where": "Tilden Nature Center, Environmental Education Center, Berkeley Hills",
+      "url": "https://www.510families.com/calendar/seasonal-wreaths",
       "start": "2026-12-23T10:00:00-08:00",
       "kind": "crafts",
       "tags": [
@@ -441,7 +406,7 @@
         "live music"
       ],
       "cost": "paid",
-      "price": "$22 advance, $25 door",
+      "price": "From about $24",
       "time": "evening",
       "social": "social",
       "area": "Tenderloin, San Francisco",
@@ -485,25 +450,6 @@
       "venue": "San Francisco City Impact"
     },
     {
-      "id": "2026-12-26-ferry-plaza-farmers-market",
-      "title": "Ferry Plaza Farmers Market, Saturday after Christmas",
-      "when": "Sat, Dec 26, 8 am to 2 pm",
-      "where": "Ferry Building, Embarcadero at Market St",
-      "url": "https://foodwise.org/articles/farmers-market-winter-holiday-guide/",
-      "start": "2026-12-26T08:00:00-08:00",
-      "kind": "food",
-      "tags": [
-        "food and dining",
-        "cooking"
-      ],
-      "cost": "free",
-      "price": "Free entry",
-      "time": "morning",
-      "social": "solo",
-      "area": "Embarcadero",
-      "venue": "Ferry Plaza Farmers Market"
-    },
-    {
       "id": "2026-12-26-nhca-garden-volunteer-oakland",
       "title": "Garden volunteer morning with the North Hills Community Association",
       "when": "Sat, Dec 26, 9 to 11 am",
@@ -541,24 +487,6 @@
       "social": "social",
       "area": "SoMa",
       "venue": "Salesforce Park"
-    },
-    {
-      "id": "2026-12-26-tilden-good-night-farm",
-      "title": "Good Night Farm: tuck in the animals at Tilden Little Farm",
-      "when": "Sat, Dec 26, 3:30 pm",
-      "where": "Tilden Nature Area, Little Farm, Berkeley",
-      "url": "https://ebparks.org/parks/venues/little-farm",
-      "start": "2026-12-26T15:30:00-08:00",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free, drop-in",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Berkeley Hills",
-      "venue": "Tilden Nature Area"
     },
     {
       "id": "2026-12-27-stern-grove-4-mile",
@@ -673,6 +601,24 @@
       "venue": "Skatin' Place"
     },
     {
+      "id": "2026-12-27-tilden-good-night-farm",
+      "title": "Good Night Farm: tuck in the animals at Tilden Little Farm",
+      "when": "Sun, Dec 27, 3:30 to 4 pm (meet at the pig pen)",
+      "where": "Tilden Little Farm, 600 Canon Dr, Berkeley Hills",
+      "url": "https://www.510families.com/calendar/goodnight-farm-6/",
+      "start": "2026-12-27T15:30:00-08:00",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "price": "Free, drop-in",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Berkeley Hills",
+      "venue": "Tilden Nature Area"
+    },
+    {
       "id": "2026-12-27-conservatory-sound-bath",
       "title": "Blue Muse and The Celestial Voice sound bath at the Conservatory of Flowers",
       "when": "Sun, Dec 27, 5 to 6 pm",
@@ -764,6 +710,62 @@
       "social": "social",
       "area": "NoPa, San Francisco",
       "venue": "Madrone Art Bar"
+    },
+    {
+      "id": "2026-12-29-ferry-plaza-tuesday-market",
+      "title": "Ferry Plaza Farmers Market, Tuesday holiday week market",
+      "when": "Tue, Dec 29, 10 am to 2 pm",
+      "where": "Ferry Building, Embarcadero",
+      "url": "https://foodwise.org/articles/farmers-market-winter-holiday-guide/",
+      "start": "2026-12-29T10:00:00-08:00",
+      "kind": "food",
+      "tags": [
+        "food and dining",
+        "cooking"
+      ],
+      "cost": "free",
+      "price": "Free entry",
+      "time": "morning",
+      "social": "solo",
+      "area": "Embarcadero",
+      "venue": "Ferry Plaza Farmers Market"
+    },
+    {
+      "id": "2026-12-29-presidio-ranger-campfire-talk",
+      "title": "Park Ranger Campfire Talk at Presidio Tunnel Tops",
+      "when": "Tue, Dec 29, 3 to 3:30 pm",
+      "where": "Campfire Circle, Presidio Tunnel Tops, Presidio",
+      "url": "https://presidio.gov/explore/events/park-ranger-campfire-talks-2/2026-12-29/",
+      "start": "2026-12-29T15:00:00-08:00",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors",
+        "travel"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Presidio, San Francisco",
+      "venue": "Presidio Tunnel Tops"
+    },
+    {
+      "id": "2026-12-29-noe-valley-night-market",
+      "title": "Noe Valley Night Market",
+      "when": "Tue, Dec 29, 5 to 8 pm",
+      "where": "Noe Valley Town Square, Noe Valley",
+      "url": "https://sf.funcheap.com/event-series/noe-valley-monthly-night-market/",
+      "start": "2026-12-29T17:00:00-08:00",
+      "kind": "food",
+      "tags": [
+        "food and dining"
+      ],
+      "cost": "free",
+      "price": "Free entry",
+      "time": "evening",
+      "social": "social",
+      "area": "Noe Valley, San Francisco",
+      "venue": "Noe Valley Town Square"
     }
   ]
 }

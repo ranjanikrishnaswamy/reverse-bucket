@@ -1,6 +1,6 @@
 {
   "city": "Singapore",
-  "updated": "Mon, Dec 21",
+  "updated": "Tue, Dec 22",
   "events": [
     {
       "id": "2026-06-19-crosscurrents-louvre-acm",
@@ -66,7 +66,7 @@
     {
       "id": "2026-12-08-boys-brigade-share-a-gift",
       "title": "Boys' Brigade Share-a-Gift: deliver Christmas hampers to families in need",
-      "when": "Through Dec 23, daily delivery sessions at 10 am, 12 pm and 2 pm (volunteers with cars)",
+      "when": "Through Dec 23, delivery sessions at 10 am, 12 pm and 2 pm (volunteers with cars)",
       "where": "Boys' Brigade Headquarters, 10 Kwong Avenue, Serangoon",
       "url": "https://thehoneycombers.com/singapore/event/the-boys-brigade-share-a-gift-bbsg-project-2026/",
       "start": "2026-12-08T10:00:00+08:00",
@@ -163,102 +163,11 @@
       "venue": "Gardens by the Bay West Lawn"
     },
     {
-      "id": "2026-12-21-world-meditation-day-free-session",
-      "title": "World Meditation Day: Free Guided Meditation Session",
-      "when": "Mon, Dec 21, 6 to 7 pm",
-      "where": "Ojas Yoga and Wellness, OUE Downtown, 6A Shenton Way, Tanjong Pagar",
-      "url": "https://oazis.app/evenements/world-meditation-day-free-guided-meditation-session",
-      "start": "2026-12-21T18:00:00+08:00",
-      "kind": "meditation",
-      "tags": [
-        "meditation"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "solo",
-      "area": "Tanjong Pagar",
-      "venue": "Ojas Yoga and Wellness, OUE Downtown"
-    },
-    {
-      "id": "2026-12-21-chij-olqp-chorale-esplanade",
-      "title": "CHIJ Our Lady Queen of Peace Chorale: Christmas medleys",
-      "when": "Mon, Dec 21, 6:45 pm and 7:45 pm (30 min sets)",
-      "where": "Esplanade Concourse, Marina Bay",
-      "url": "https://www.esplanade.com/en/whats-on/festivals-and-series/come-together/2026/chij-our-lady-queen-of-peace-chorale",
-      "start": "2026-12-21T18:45:00+08:00",
-      "kind": "singing",
-      "tags": [
-        "singing",
-        "live music"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade Concourse"
-    },
-    {
-      "id": "2026-12-22-variety-cooking-workshop-bedok",
-      "title": "Variety Cooking Workshop for Adults",
-      "when": "Tue, Dec 22, 2 pm to 6 pm",
-      "where": "Culinary Studio, Level 1, Heartbeat@Bedok",
-      "url": "https://www.onepa.gov.sg/courses/variety-cooking-workshop-for-adults-c027248044",
-      "start": "2026-12-22T14:00:00+08:00",
-      "kind": "cooking",
-      "tags": [
-        "cooking"
-      ],
-      "cost": "paid",
-      "price": "S$80 to S$90 plus S$20 to S$25 ingredients",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Bedok",
-      "venue": "Heartbeat@Bedok"
-    },
-    {
-      "id": "2026-12-22-fitfam-christmas-bootcamp",
-      "title": "Christmas Tuesday FitFam Bootcamp at the Sports Hub",
-      "when": "Tue, Dec 22, 7 pm",
-      "where": "Singapore Sports Hub, Kallang",
-      "url": "https://www.meetup.com/fitfamsingapore/events/317835707/",
-      "start": "2026-12-22T19:00:00+08:00",
-      "kind": "fitness",
-      "tags": [
-        "fitness"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Kallang",
-      "venue": "Singapore Sports Hub"
-    },
-    {
-      "id": "2026-12-22-open-mic-comedy-tuesdays",
-      "title": "Open Mic Comedy Tuesdays at The Lemon Stand",
-      "when": "Tue, Dec 22, 8 pm",
-      "where": "The Lemon Stand, 12 Queen Street, Bugis",
-      "url": "https://oazis.app/en/event/open-mic-comedy-tuesdays",
-      "start": "2026-12-22T20:00:00+08:00",
-      "kind": "comedy",
-      "tags": [
-        "comedy"
-      ],
-      "cost": "paid",
-      "price": "S$27.31",
-      "time": "evening",
-      "social": "social",
-      "area": "Bugis",
-      "venue": "The Lemon Stand"
-    },
-    {
       "id": "2026-12-23-hawkerwalk-old-school-snacks",
       "title": "Hawkerwalk: Old School Snacks food tour",
-      "when": "Wed, Dec 23, 9 am",
-      "where": "Chinatown Complex, Chinatown",
-      "url": "https://oazis.app/en/event/hawkerwalk-old-school-snacks",
+      "when": "Wed, Dec 23, 9 to 11 am",
+      "where": "Chinatown Complex (ground floor, facing Buddha Tooth Relic Temple), Chinatown",
+      "url": "https://feverup.com/m/133764",
       "start": "2026-12-23T09:00:00+08:00",
       "kind": "food",
       "tags": [
@@ -481,6 +390,24 @@
       "venue": "Singapore Botanic Gardens"
     },
     {
+      "id": "2026-12-26-we-belong-here-inclusive-workout",
+      "title": "We Belong Here: inclusive community workout",
+      "when": "Sat, Dec 26, 10 am to 12:30 pm",
+      "where": "Marina Square, Marina Centre",
+      "url": "https://oazis.app/es/evento/we-belong-here-inclusive-community-workout",
+      "start": "2026-12-26T10:00:00+08:00",
+      "kind": "fitness",
+      "tags": [
+        "fitness"
+      ],
+      "cost": "free",
+      "price": "Free, register on Eventbrite",
+      "time": "morning",
+      "social": "social",
+      "area": "Marina Centre",
+      "venue": "Marina Square"
+    },
+    {
       "id": "2026-12-26-make-games-together",
       "title": "Make Games Together, monthly game dev co-working session",
       "when": "Sat, Dec 26, 2 pm to 8 pm",
@@ -497,24 +424,6 @@
       "social": "social",
       "area": "Orchard",
       "venue": "MAGES Studio"
-    },
-    {
-      "id": "2026-12-26-meet-friends-over-spanish-suntec",
-      "title": "Meet Friends over Spanish at Food Arena Suntec",
-      "when": "Sat, Dec 26, 2 pm",
-      "where": "Food Arena, Suntec Tower 3, Level 3, Marina Centre",
-      "url": "https://www.meetup.com/thelanguagelovers/events/317729956/",
-      "start": "2026-12-26T14:00:00+08:00",
-      "kind": "language",
-      "tags": [
-        "learning a language"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Marina Centre",
-      "venue": "Food Arena, Suntec City"
     },
     {
       "id": "2026-12-26-craft-together-canvas-gift-bag",
@@ -556,8 +465,8 @@
     {
       "id": "2026-12-26-friendmas-boxing-day-bbq",
       "title": "No Decks, No Pitches: Friendmas Boxing Day BBQ",
-      "when": "Sat, Dec 26, 4 pm",
-      "where": "East Coast Park Area C",
+      "when": "Sat, Dec 26, 4 to 10 pm",
+      "where": "Parkland Green, East Coast Park Area C, East Coast",
       "url": "https://oazis.app/en/event/no-decks-no-pitches-friendmas-boxing-day-bbq-at-east-coast",
       "start": "2026-12-26T16:00:00+08:00",
       "kind": "food",
@@ -571,6 +480,24 @@
       "social": "social",
       "area": "East Coast",
       "venue": "East Coast Park Area C"
+    },
+    {
+      "id": "2026-12-26-lounge-asia-international-meetup",
+      "title": "Lounge Asia: international social meetup and easy English",
+      "when": "Sat, Dec 26, 7 to 10 pm",
+      "where": "Mogambo Bar and Restaurant, 3 Canton Street, Boat Quay",
+      "url": "https://oazis.app/en/event/lounge-asia-singapore-international-social-meetup-easy",
+      "start": "2026-12-26T19:00:00+08:00",
+      "kind": "language",
+      "tags": [
+        "learning a language"
+      ],
+      "cost": "paid",
+      "price": "From S$6.61",
+      "time": "evening",
+      "social": "social",
+      "area": "Boat Quay",
+      "venue": "Mogambo Bar and Restaurant"
     },
     {
       "id": "2026-12-26-bach-collegium-japan-messiah",
@@ -756,6 +683,62 @@
       "social": "social",
       "area": "Chinatown",
       "venue": "GlassDome"
+    },
+    {
+      "id": "2026-12-28-slay-bells-new-year-spells",
+      "title": "Slay Bells and New Year Spells: SideQuest and Oakë reimagine pop favourites",
+      "when": "Mon, Dec 28, 6:45 pm and 7:45 pm (30 min sets)",
+      "where": "Esplanade Concourse, Marina Bay",
+      "url": "https://www.esplanade.com/en/whats-on/festivals-and-series/come-together/2026/slay-bells-and-new-year-spells",
+      "start": "2026-12-28T18:45:00+08:00",
+      "kind": "music",
+      "tags": [
+        "live music",
+        "singing"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "Marina Bay",
+      "venue": "Esplanade Concourse"
+    },
+    {
+      "id": "2026-12-28-jazz-ukulele-christmas-show",
+      "title": "Jazz Ukulele Christmas Show with the Daniel Purnomo Trio and SURE Ensemble",
+      "when": "Mon, Dec 28, 7 to 8:30 pm",
+      "where": "Crane, OCBC Wisma Atria #04-01, Orchard",
+      "url": "https://oazis.app/evenements/jazz-ukulele-christmas-show-2026",
+      "start": "2026-12-28T19:00:00+08:00",
+      "kind": "music",
+      "tags": [
+        "live music"
+      ],
+      "cost": "paid",
+      "price": "From S$29.53",
+      "time": "evening",
+      "social": "social",
+      "area": "Orchard",
+      "venue": "Crane, Wisma Atria"
+    },
+    {
+      "id": "2026-12-29-ezekiels-christmas-collab",
+      "title": "Ezekiel's Christmas Collab: Ezekiel Tok and five local singer-songwriters",
+      "when": "Tue, Dec 29, 6:45 to 7:45 pm",
+      "where": "Esplanade, Marina Bay",
+      "url": "https://oazis.app/evenements/ezekiel-s-christmas-collab",
+      "start": "2026-12-29T18:45:00+08:00",
+      "kind": "singing",
+      "tags": [
+        "singing",
+        "live music"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "Marina Bay",
+      "venue": "Esplanade"
     }
   ]
 }

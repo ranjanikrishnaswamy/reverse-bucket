@@ -164,27 +164,33 @@ function interestHits(ev){
 // Thoughts you've added lean the picks toward what's on your mind.
 const STOP = new Set("about after again also always another because before being could would should their there these those thing things think thinking want wanted maybe really something someone some more most just like with from into have that this what when where which while your yours will been were they them then than very much many make made learn learning trying place places words phone people appearing actually thought idea ideas cool early later today need".split(" "));
 function thoughtSignals(){
+  // One signal set per open thought, so matches from different thoughts never add up.
   const open = S.todos.filter(t => t.thought && !t.done);
-  const cats = new Set(), words = new Set();
-  // Keywords come only from the short note, not the rambling original, which is full of filler.
-  for (const t of open.map(x => x.title.toLowerCase())) for (const w of t.match(/[a-z]{5,}/g) || []) if (!STOP.has(w)) words.add(w);
-  for (const t of open.map(x => (x.title + " " + (x.said || "")).toLowerCase())){
+  const per = open.map(x => {
+    const cats = new Set(), words = new Set();
+    // Keywords come only from the short note, not the rambling original, which is full of filler.
+    for (const w of x.title.toLowerCase().match(/[a-z]{5,}/g) || []) if (!STOP.has(w)) words.add(w);
+    const t = (x.title + " " + (x.said || "")).toLowerCase();
+    // In thoughts, "live" is usually a verb (people who live in a village), not live music.
     const t2 = t.replace(/\blive\b(?! (music|show|band|performance|concert|theater|theatre))/g, " ");
     for (const [name, re] of Object.entries(CLUES)) if (re.test(t2)) cats.add(name.toLowerCase());
-  }
-  return { cats, words };
+    return { cats, words };
+  });
+  return { per, cats:new Set(per.flatMap(p => [...p.cats])), words:new Set(per.flatMap(p => [...p.words])) };
 }
 function thoughtBonus(ev, sig){
-  // Only a specific connection counts; a single loose topic match is not enough.
-  // Better no suggestion than a forced one.
-  if (!sig.cats.size && !sig.words.size) return 0;
+  // Only a specific connection to one thought counts. Better no suggestion than a forced one.
+  if (!sig.per || !sig.per.length) return 0;
   const tags = lc(ev.tags).concat(String(ev.kind || "").toLowerCase());
-  const catHits = [...sig.cats].filter(c => tags.some(t => t.includes(c) || c.includes(t))).length;
   const title = String(ev.title || "").toLowerCase();
-  const titleHits = [...sig.words].filter(x => new RegExp("\\b" + x + "(s|es|ed|ing|graphs?|graphy)?\\b").test(title)).length;
-  if (titleHits >= 1) return 3 + Math.min(2, catHits);
-  if (catHits >= 2) return 3;
-  return 0;
+  let best = 0;
+  for (const p of sig.per){
+    const catHits = [...p.cats].filter(c => tags.some(t => t.includes(c) || c.includes(t))).length;
+    const titleHits = [...p.words].filter(x => new RegExp("\\b" + x + "(s|es|ed|ing|graphs?|graphy)?\\b").test(title)).length;
+    const b = titleHits >= 1 ? 3 + Math.min(2, catHits) : catHits >= 2 ? 3 : 0;
+    if (b > best) best = b;
+  }
+  return best;
 }
 let thoughtSig = null;
 function score(ev){

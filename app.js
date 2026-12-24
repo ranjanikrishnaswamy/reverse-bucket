@@ -162,7 +162,7 @@ function interestHits(ev){
   return lc(S.interests).filter(i => tags.some(t => t.includes(i) || i.includes(t))).length;
 }
 // Thoughts you've added lean the picks toward what's on your mind.
-const STOP = new Set("about after again also always another because before being could would should their there these those thing things think thinking want wanted maybe really something someone some more most just like with from into have that this what when where which while your yours will been were they them then than very much many make made learn learning trying place places words phone people appearing actually thought idea ideas cool".split(" "));
+const STOP = new Set("about after again also always another because before being could would should their there these those thing things think thinking want wanted maybe really something someone some more most just like with from into have that this what when where which while your yours will been were they them then than very much many make made learn learning trying place places words phone people appearing actually thought idea ideas cool early later today need".split(" "));
 function thoughtSignals(){
   const open = S.todos.filter(t => t.thought && !t.done);
   const cats = new Set(), words = new Set();
@@ -175,13 +175,16 @@ function thoughtSignals(){
   return { cats, words };
 }
 function thoughtBonus(ev, sig){
+  // Only a specific connection counts; a single loose topic match is not enough.
+  // Better no suggestion than a forced one.
   if (!sig.cats.size && !sig.words.size) return 0;
   const tags = lc(ev.tags).concat(String(ev.kind || "").toLowerCase());
-  let b = 0;
-  for (const c of sig.cats) if (tags.some(t => t.includes(c) || c.includes(t))) b += 2;
-  const text = (ev.title + " " + tags.join(" ") + " " + (ev.blurb || ev.description || "")).toLowerCase();
-  let w = 0; for (const x of sig.words) if (text.includes(x)) w++;
-  return Math.min(4, b) + Math.min(2, w);
+  const catHits = [...sig.cats].filter(c => tags.some(t => t.includes(c) || c.includes(t))).length;
+  const title = String(ev.title || "").toLowerCase();
+  const titleHits = [...sig.words].filter(x => new RegExp("\\b" + x + "(s|es|ed|ing|graphs?|graphy)?\\b").test(title)).length;
+  if (titleHits >= 1) return 3 + Math.min(2, catHits);
+  if (catHits >= 2) return 3;
+  return 0;
 }
 let thoughtSig = null;
 function score(ev){
@@ -229,7 +232,7 @@ function pickVaried(pool, n, chosen = []){
 }
 function todaysPicks(){
   const byId = new Map(allItems().map(e => [e.id, e]));
-  if (S.picks.date === todayKey() && S.picks.v === 6) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
+  if (S.picks.date === todayKey() && S.picks.v === 7) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
   thoughtSig = thoughtSignals();
   const events = ((city.data && city.data.events) || []).filter(eligible).sort((a,b) => score(b) - score(a));
   const ideaPool = (ideas || []).filter(ideaOk).sort((a,b) => score(b) - score(a));
@@ -254,7 +257,7 @@ function todaysPicks(){
   chosen.filter(e => !e.isIdea).forEach(e => { S.shown[e.title.toLowerCase()] = todayKey(); });
   for (const k of Object.keys(S.shown)) if (daysSince(S.shown[k]) > 30) delete S.shown[k];
   chosen.filter(e => e.isIdea).forEach(e => { S.ideaLog[e.id] = Object.assign({}, S.ideaLog[e.id], { last:todayKey() }); });
-  S.picks = { v:6, date:todayKey(), ids:chosen.map(e => e.id), wild:wild ? wild.id : "" };
+  S.picks = { v:7, date:todayKey(), ids:chosen.map(e => e.id), wild:wild ? wild.id : "" };
   save();
   return chosen;
 }

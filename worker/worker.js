@@ -56,6 +56,7 @@ export default {
       if (path.endsWith("/calendar")) return reply(await calendar(body, env));
       if (path.endsWith("/milestones")) return reply(await milestones(body, env));
       if (path.endsWith("/spark")) return reply(await spark(body, env));
+      if (path.endsWith("/thought")) return reply(await thoughtIdeas(body, env));
       return reply({ error: "Not found" }, 404);
     } catch (e) {
       console.log("AI error:", String(e && e.message || e));
@@ -133,6 +134,31 @@ Answer with the save_note tool.`;
     if (note) { last = note; input = `They said: ${text}\n\nYour note was ${words(note)} words: ${note}\nCut it to 15 words or fewer.`; }
   }
   return { short: "", tried: last };
+}
+
+/* Spark: ideas for one thought. Understand what it is really about; suggest up to 3 things, or nothing. */
+async function thoughtIdeas(b, env) {
+  const thought = clip(b.thought, 200), said = clip(b.said, 800);
+  if (!thought) return { ideas: [] };
+  const events = (b.events || []).slice(0, 80).map(e => `${e.i}. ${clip(e.title, 120)}${e.when ? ` | ${clip(e.when, 60)}` : ""}${e.price ? ` | ${clip(e.price, 30)}` : ""}`);
+  const system = `${DIYA_VOICE}
+
+Your job here is suggesting. Someone saved a passing thought: an idea, a wish, a goal or something they found interesting. Work out what it is really about (its subject and what they might want from it), then suggest up to 3 things that would help them explore it.
+- Think about the meaning, not the words. Example: "loved the old maps at a cafe" is about maps, history and places, so a map exhibit or making a map of your neighborhood fit; anything that only shares a word does not.
+- Use an event from the list only if it is clearly about the same subject. Otherwise suggest something simple they could do themselves: a small first step, an activity, a kind of place to go, or a kind of event or class to look for.
+- For a goal or a worry, suggest a practical first step, never a lecture.
+- Gentle, never pushy. One good idea is better than three loose ones. If nothing genuinely fits, return no ideas: that is a good answer.
+- "title": under 12 words, plain. "why": one short sentence linking it to their thought, in second person.
+Answer with the suggest tool.`;
+  const tool = { name: "suggest", description: "Suggest ideas for the thought.", input_schema: { type: "object", properties: { ideas: { type: "array", maxItems: 3, items: { type: "object", properties: {
+    event: { type: "integer", description: "Number of a listed event, or -1 for your own idea" },
+    title: { type: "string" }, why: { type: "string" } }, required: ["title", "why"] } } }, required: ["ideas"] } };
+  const user = `Their thought: ${thought}${said ? `\nIn their words: ${said}` : ""}${b.city ? `\nThey live in or near: ${clip(b.city, 60)}` : ""}\n\nEvents near them this week:\n${events.length ? events.join("\n") : "(none)"}`;
+  const out = await claude(env, STORY_MODEL, system, user, 600, tool);
+  let ideas = [];
+  try { ideas = (JSON.parse(out).ideas || []).slice(0, 3); } catch (e) { ideas = []; }
+  const n = (b.events || []).length;
+  return { ideas: ideas.map(x => ({ event: Number.isInteger(x.event) && x.event >= 0 && x.event < n ? x.event : null, title: noDashes(clip(x.title, 100)), why: noDashes(clip(x.why, 200)) })) };
 }
 
 /* "Your story so far": a short, warm portrait from what the person kept. */

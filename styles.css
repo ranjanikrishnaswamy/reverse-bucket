@@ -180,3 +180,7 @@ body{background:transparent}
 .btn.mic.on{background:var(--accent-soft);color:var(--accent);font-size:.85rem}
 .divider{height:1px;background:var(--line);margin:4px 0}
 .chip.thought{background:#F9E7D2;color:#9A5210}
+
+.thought-ideas{list-style:none;margin:6px 0 2px;padding:0 0 0 10px;border-left:2px solid #F9E7D2}
+.thought-ideas li{margin:6px 0}
+.thought-ideas .t{font-weight:500}

@@ -161,41 +161,8 @@ function interestHits(ev){
   const tags = lc(ev.tags).concat(String(ev.kind || "").toLowerCase());
   return lc(S.interests).filter(i => tags.some(t => t.includes(i) || i.includes(t))).length;
 }
-// Thoughts you've added lean the picks toward what's on your mind.
-const STOP = new Set("about after again also always another because before being could would should their there these those thing things think thinking want wanted maybe really something someone some more most just like with from into have that this what when where which while your yours will been were they them then than very much many make made learn learning trying place places words phone people appearing actually thought idea ideas cool early later today need".split(" "));
-function thoughtSignals(){
-  // One signal set per open thought, so matches from different thoughts never add up.
-  const open = S.todos.filter(t => t.thought && !t.done);
-  const per = open.map(x => {
-    const cats = new Set(), words = new Set();
-    // Keywords come only from the short note, not the rambling original, which is full of filler.
-    for (const w of x.title.toLowerCase().match(/[a-z]{5,}/g) || []) if (!STOP.has(w)) words.add(w);
-    const t = (x.title + " " + (x.said || "")).toLowerCase();
-    // In thoughts, "live" is usually a verb (people who live in a village), not live music.
-    const t2 = t.replace(/\blive\b(?! (music|show|band|performance|concert|theater|theatre))/g, " ");
-    for (const [name, re] of Object.entries(CLUES)) if (re.test(t2)) cats.add(name.toLowerCase());
-    return { cats, words };
-  });
-  return { per, cats:new Set(per.flatMap(p => [...p.cats])), words:new Set(per.flatMap(p => [...p.words])) };
-}
-function thoughtBonus(ev, sig){
-  // Only a specific connection to one thought counts. Better no suggestion than a forced one.
-  if (!sig.per || !sig.per.length) return 0;
-  const tags = lc(ev.tags).concat(String(ev.kind || "").toLowerCase());
-  const title = String(ev.title || "").toLowerCase();
-  let best = 0;
-  for (const p of sig.per){
-    const catHits = [...p.cats].filter(c => tags.some(t => t.includes(c) || c.includes(t))).length;
-    const titleHits = [...p.words].filter(x => new RegExp("\\b" + x + "(s|es|ed|ing|graphs?|graphy)?\\b").test(title)).length;
-    const b = titleHits >= 1 ? 3 + Math.min(2, catHits) : catHits >= 2 ? 3 : 0;
-    if (b > best) best = b;
-  }
-  return best;
-}
-let thoughtSig = null;
 function score(ev){
   let s = interestHits(ev) * 3;
-  s += thoughtBonus(ev, thoughtSig || (thoughtSig = thoughtSignals()));
   // Interests you've shown through your Moments count a little less than ones you chose, more the more often they show up.
   s += Math.min(3, shownHits(ev).reduce((a, x) => a + (x.n >= 3 ? 2 : 1.5), 0));
   const tags = new Set(lc(ev.tags));
@@ -238,8 +205,7 @@ function pickVaried(pool, n, chosen = []){
 }
 function todaysPicks(){
   const byId = new Map(allItems().map(e => [e.id, e]));
-  if (S.picks.date === todayKey() && S.picks.v === 7) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
-  thoughtSig = thoughtSignals();
+  if (S.picks.date === todayKey() && S.picks.v === 8) return S.picks.ids.map(id => byId.get(id)).filter(Boolean);
   const events = ((city.data && city.data.events) || []).filter(eligible).sort((a,b) => score(b) - score(a));
   const ideaPool = (ideas || []).filter(ideaOk).sort((a,b) => score(b) - score(a));
   // A wild card about three days a week: something outside the person's interests, to discover new ones.
@@ -263,7 +229,7 @@ function todaysPicks(){
   chosen.filter(e => !e.isIdea).forEach(e => { S.shown[e.title.toLowerCase()] = todayKey(); });
   for (const k of Object.keys(S.shown)) if (daysSince(S.shown[k]) > 30) delete S.shown[k];
   chosen.filter(e => e.isIdea).forEach(e => { S.ideaLog[e.id] = Object.assign({}, S.ideaLog[e.id], { last:todayKey() }); });
-  S.picks = { v:7, date:todayKey(), ids:chosen.map(e => e.id), wild:wild ? wild.id : "" };
+  S.picks = { v:8, date:todayKey(), ids:chosen.map(e => e.id), wild:wild ? wild.id : "" };
   save();
   return chosen;
 }
@@ -580,7 +546,7 @@ function editor(e, withYear, canRemove){ return `<label for="t-${e.id}" class="h
   ${e.listStatus === "confirmed" ? mattered(e) : ""}
   <div class="row"><button class="btn small ghost" data-a="editDone" data-id="${e.id}">Done</button>${canRemove ? `<button class="btn link" data-a="remove" data-id="${e.id}">Remove this moment</button>` : ""}</div>`; }
 function todoRow(t){ return `<li class="todo${t.done ? " done" : ""}"><button class="check" data-a="todo" data-id="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="${esc(t.title)}">${t.done ? "&#10003;" : ""}</button>
-  <div class="rb-body"><div class="t">${esc(t.title)}</div>${t.when || t.where ? `<p class="meta">${esc([t.when, t.where].filter(Boolean).join(" · "))}</p>` : ""}${t.said ? `<p class="meta">You said: ${esc(t.said)}</p>` : ""}${!t.said && !t.done && tooLong(t.title) ? `<button class="btn link small-link" data-a="shorten" data-id="${t.id}">Shorten</button>` : ""}</div>
+  <div class="rb-body"><div class="t">${esc(t.title)}</div>${t.when || t.where ? `<p class="meta">${esc([t.when, t.where].filter(Boolean).join(" · "))}</p>` : ""}${t.said ? `<p class="meta">You said: ${esc(t.said)}</p>` : ""}${thoughtIdeas(t)}${!t.said && !t.done && tooLong(t.title) ? `<button class="btn link small-link" data-a="shorten" data-id="${t.id}">Shorten</button>` : ""}</div>
   <button class="x" data-a="todoDel" data-id="${t.id}" aria-label="Remove ${esc(t.title)}" title="Remove">&times;</button></li>`; }
 
 /* ---------- My Life ---------- */
@@ -640,6 +606,29 @@ async function shorten(text){
   try { const d = await aiPost("/spark", { text }); return d.short ? { short:d.short } : { why:d.tried ? `it came back as ${d.tried.split(/\s+/).length} words: ${d.tried}` : "it came back empty" }; }
   catch(e) { return { why:String(e && e.message || e).slice(0, 120) }; }
 }
+// Claude reads what a thought is really about and suggests a few things for it, or nothing if nothing fits.
+let ideaRun = "";
+async function ideasFor(t){
+  if (!AI_URL || ideaRun) return;
+  ideaRun = t.id; render();
+  const events = ((city.data && city.data.events) || []).slice(0, 80).map((e, i) => ({ i, title:e.title, when:e.when || e.date || "", price:e.price || "" }));
+  try {
+    const d = await aiPost("/thought", { thought:t.title, said:t.said || "", city:typeof S.loc === "string" ? S.loc : "", events });
+    t.ideas = (d.ideas || []).slice(0, 3).map(x => { const ev = Number.isInteger(x.event) && x.event >= 0 ? ((city.data && city.data.events) || [])[x.event] : null;
+      return { title: ev ? ev.title : x.title, why:x.why || "", url: ev && typeof ev.url === "string" && ev.url.startsWith("https://") ? ev.url : "", when: ev ? (ev.when || "") : "" }; });
+    t.ideasDate = todayKey();
+  } catch(e) { toast(`Couldn't get ideas just now (${String(e && e.message || e).slice(0, 80)}).`); }
+  ideaRun = ""; save(); render();
+}
+function thoughtIdeas(t){
+  if (!t.thought || t.done || !AI_URL) return "";
+  if (ideaRun === t.id) return `<p class="hint">Thinking about this one...</p>`;
+  if (!t.ideas) return `<button class="btn link small-link" data-a="ideas" data-id="${t.id}">Ideas for this</button>`;
+  if (!t.ideas.length) return `<p class="meta">Nothing that really fits yet, and that's OK.</p><button class="btn link small-link" data-a="ideas" data-id="${t.id}">Look again</button>`;
+  return `<ul class="thought-ideas">${t.ideas.map((x, k) => `<li><div class="t">${esc(x.title)}</div>${x.when ? `<p class="meta">${esc(x.when)}</p>` : ""}${x.why ? `<p class="meta">${esc(x.why)}</p>` : ""}
+    <div class="row"><button class="btn link small-link" data-a="ideaSave" data-id="${t.id}" data-k="${k}">Save for later</button>${x.url ? `<a class="btn link small-link" href="${esc(x.url)}" target="_blank" rel="noopener">Details</a>` : ""}</div></li>`).join("")}</ul>
+    <button class="btn link small-link" data-a="ideas" data-id="${t.id}">Look again</button>`;
+}
 async function addThought(text){
   let title = text, said = "", why = "";
   if (tooLong(text)){ thinking = true; render(); const r = await shorten(text); thinking = false; if (r.short){ title = r.short; said = text; } else why = r.why; }
@@ -654,7 +643,7 @@ function pickCard(p){ const u = typeof p.url === "string" && p.url.startsWith("h
     <div class="inline"><input type="text" id="why-${id}" placeholder="Or say why in your own words" aria-label="Why it's not for you"><button class="btn small ghost" data-a="pass" data-id="${id}" data-own="1">Save</button></div>
     <button class="btn link" data-a="pass" data-id="${id}" style="align-self:flex-start">Skip</button></div>` : "";
   const fmtEnd = p.end && String(p.end).slice(0,10) !== String(p.start || "").slice(0,10) && !/through|until|thru|daily|–|to /i.test(p.when || "") ? "Runs through " + new Date(String(p.end).slice(0,10) + "T12:00:00").toLocaleDateString(undefined, { month:"short", day:"numeric" }) : "";
-  const chips = [thoughtBonus(p, thoughtSig || (thoughtSig = thoughtSignals())) > 0 ? "From your thoughts" : "", S.picks.wild === p.id ? "Wild card" : "", p.isIdea ? "Idea" : "", (!p.isIdea && p.price) ? String(p.price).slice(0,24) : p.cost === "free" ? "Free" : p.cost === "paid" ? (p.isIdea ? "Costs a little" : "Paid") : "", p.isIdea ? (p.social === "social" ? "With others" : "On your own") : ""].filter(Boolean);
+  const chips = [S.picks.wild === p.id ? "Wild card" : "", p.isIdea ? "Idea" : "", (!p.isIdea && p.price) ? String(p.price).slice(0,24) : p.cost === "free" ? "Free" : p.cost === "paid" ? (p.isIdea ? "Costs a little" : "Paid") : "", p.isIdea ? (p.social === "social" ? "With others" : "On your own") : ""].filter(Boolean);
   return `<div class="card pick${p.isIdea ? " idea" : ""}"><h3>${esc(p.title)}</h3>${p.isIdea ? "" : `<p class="meta">${esc([p.when, fmtEnd, p.where].filter(Boolean).join(" · "))}</p>`}
   <div class="chips">${chips.map(c => `<span class="chip${/^free/i.test(c) ? " free" : ""}${c === "From your thoughts" ? " thought" : ""}">${esc(c)}</span>`).join("")}</div>
   ${S.picks.wild === p.id ? `<p class="hint">A wild card: something outside your usual. Curious?</p>` : ""}
@@ -782,6 +771,9 @@ document.addEventListener("click", ev => {
   case "finish": { const w = val("words").trim(); if (w){ splitWords(w).forEach(t => addMoment(t, { list:true, year:null })); S.words = ""; } S.step = "app"; S.tab = "list"; S.welcome = true; save(); render(); loadCity(); window.scrollTo(0,0); break; }
   case "tab": S.tab = b.dataset.k; if (S.tab !== "moments") cal = null; editLoc = false; editInterests = false; passing = null; editing.clear(); save(); render(); window.scrollTo(0,0); if (S.tab === "now") loadCity(); break;
   case "addTodo": { const t = val("newTodo").trim(); if (!t || thinking) break; if (listening){ try { listening.stop(); } catch(e) {} listening = null; } addThought(t); break; }
+  case "ideas": { const t = S.todos.find(x => x.id === id); if (t) ideasFor(t); break; }
+  case "ideaSave": { const t = S.todos.find(x => x.id === id); const x = t && t.ideas && t.ideas[+b.dataset.k]; if (!x) break;
+    S.todos.push({ id:uid(), title:x.title, when:x.when || "", where:"", url:x.url || "", done:false, added:todayKey() }); t.ideas = t.ideas.filter(y => y !== x); save(); render(); toast("Saved to your list"); break; }
   case "shorten": { const t = S.todos.find(x => x.id === id); if (!t || thinking) break; thinking = true; render(); shorten(t.title).then(r => { thinking = false; if (r.short){ t.said = t.title; t.title = r.short; save(); toast("Shortened."); } else toast(`Couldn't shorten it just now (${r.why}).`); render(); }); break; }
   case "mic": { if (listening){ try { listening.stop(); } catch(e) {} } else startListening(); break; }
   case "todo": { const t = S.todos.find(x => x.id === id); if (!t) break; t.done = !t.done;

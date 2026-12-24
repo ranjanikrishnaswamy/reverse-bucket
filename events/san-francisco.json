@@ -1,6 +1,6 @@
 {
   "city": "San Francisco, California, USA",
-  "updated": "Tue, Dec 22",
+  "updated": "Thu, Dec 24",
   "events": [
     {
       "id": "2026-05-16-feel-the-beat-sfmoma",
@@ -85,7 +85,7 @@
     {
       "id": "2026-11-21-smuin-christmas-ballet",
       "title": "Smuin Contemporary Ballet: The Christmas Ballet",
-      "when": "Through Dec 24; this week Tue Dec 22, 7:30 pm (LGBTQ+ Night); Wed Dec 23, 2 pm (audio described); Thu Dec 24, 2 pm",
+      "when": "Through Dec 24; final show Thu, Dec 24, 2 pm",
       "where": "Blue Shield of California Theater at YBCA, SoMa, San Francisco",
       "url": "https://www.smuinballet.org/events/christmas-ballet-2026/",
       "start": "2026-11-21T19:30:00-08:00",
@@ -104,7 +104,7 @@
     {
       "id": "2026-11-28-panto-presidio-alice-in-wonderland",
       "title": "Panto in the Presidio: Alice in Wonderland",
-      "when": "Through Sun, Dec 27; final shows Dec 22 to 24, 26 and 27, closing Sun Dec 27 at 1 pm",
+      "when": "Through Sun, Dec 27; final shows Dec 24, 26 and 27, closing Sun Dec 27 at 1 pm",
       "where": "Presidio Theatre, 99 Moraga Ave, Presidio",
       "url": "https://presidio.gov/explore/events/alice-in-wonderland-at-presidio-theatre/2026-12-27/",
       "start": "2026-11-28T13:00:00-08:00",
@@ -124,7 +124,7 @@
     {
       "id": "2026-12-04-sf-ballet-nutcracker",
       "title": "San Francisco Ballet: Nutcracker",
-      "when": "Through Dec 27; Tue Dec 22 and Wed Dec 23 at 2 and 7 pm; Thu Dec 24 at 11 am and 4 pm; Sat Dec 26 at 2 and 7 pm; Sun Dec 27 at 11 am (sensory friendly) and 4 pm",
+      "when": "Through Dec 27; Thu Dec 24 at 11 am and 4 pm; Sat Dec 26 at 2 and 7 pm; Sun Dec 27 at 11 am (sensory friendly) and 4 pm",
       "where": "War Memorial Opera House, Civic Center, San Francisco",
       "url": "https://www.sfballet.org/nutcracker",
       "start": "2026-12-04T19:00:00-08:00",
@@ -204,7 +204,7 @@
     {
       "id": "2026-12-11-circus-bella-bravura",
       "title": "Circus Bella: Bravura, a holiday circus under the Big Top",
-      "when": "Through Jan 3, 2027; this week Tue Dec 22 and Wed Dec 23 at 4 pm, Sat Dec 26 and Sun Dec 27 at 1 and 4 pm, Mon Dec 28 at 1 pm, Tue Dec 29 at 4 pm",
+      "when": "Through Jan 3, 2027; Sat Dec 26 and Sun Dec 27 at 1 and 4 pm, Mon Dec 28 at 1 pm, Tue Dec 29 at 4 pm, see site for more",
       "where": "Big Top at The Crossing at East Cut, East Cut, San Francisco",
       "url": "https://secretsanfrancisco.com/circus-bella-holiday-perforances-december-sf/",
       "start": "2026-12-11T13:00:00-08:00",
@@ -241,137 +241,6 @@
       "social": "social",
       "area": "Union Square, San Francisco",
       "venue": "San Francisco Playhouse"
-    },
-    {
-      "id": "2026-12-22-muppet-christmas-carol-roxie",
-      "title": "The Muppet Christmas Carol (Roxie Kids)",
-      "when": "Tue, Dec 22, 6 pm",
-      "where": "Roxie Theater, Mission, San Francisco",
-      "url": "https://roxie.com/film/the-muppet-christmas-carol/",
-      "start": "2026-12-22T18:00:00-08:00",
-      "kind": "film",
-      "tags": [
-        "film"
-      ],
-      "cost": "paid",
-      "price": "$5 kids, SNAP/EBT and members; regular adult price",
-      "time": "evening",
-      "social": "social",
-      "area": "Mission, San Francisco",
-      "venue": "Roxie Theater"
-    },
-    {
-      "id": "2026-12-23-salesforce-park-garden-tour",
-      "title": "Free garden tour of Salesforce Park",
-      "when": "Wed, Dec 23, 10 to 11:30 am",
-      "where": "Salesforce Park, 425 Mission St, SoMa",
-      "url": "https://www.theeastcut.org/event/garden-tour-3-2-2-2-2-2/",
-      "start": "2026-12-23T10:00:00-08:00",
-      "kind": "gardening",
-      "tags": [
-        "gardening",
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "social",
-      "area": "SoMa",
-      "venue": "Salesforce Park"
-    },
-    {
-      "id": "2026-12-23-tilden-seasonal-wreaths",
-      "title": "Seasonal wreath making at Tilden Nature Area",
-      "when": "Wed, Dec 23, 10 am to noon (drop-in)",
-      "where": "Tilden Nature Center, Environmental Education Center, Berkeley Hills",
-      "url": "https://www.510families.com/calendar/seasonal-wreaths",
-      "start": "2026-12-23T10:00:00-08:00",
-      "kind": "crafts",
-      "tags": [
-        "crafts and making",
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free, drop-in",
-      "time": "morning",
-      "social": "social",
-      "area": "Berkeley Hills",
-      "venue": "Tilden Nature Area"
-    },
-    {
-      "id": "2026-12-23-salesforce-park-vinyasa-yoga",
-      "title": "Free vinyasa yoga at Salesforce Park",
-      "when": "Wed, Dec 23, 12:30 to 1:30 pm",
-      "where": "Salesforce Park, 425 Mission St, SoMa",
-      "url": "https://www.theeastcut.org/event/vinyasa-yoga-14-13-2-3-2-2-2-2-9-2-9-2-14-2-8/",
-      "start": "2026-12-23T12:30:00-08:00",
-      "kind": "yoga",
-      "tags": [
-        "yoga",
-        "fitness"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "solo",
-      "area": "SoMa",
-      "venue": "Salesforce Park"
-    },
-    {
-      "id": "2026-12-23-last-supermoon-2026",
-      "title": "Watch the last supermoon of 2026 rise over San Francisco",
-      "when": "Wed, Dec 23, from 4:45 pm (full moon about 5:28 pm)",
-      "where": "Anywhere with an east view, San Francisco",
-      "url": "https://sf.funcheap.com/last-supermoonof-2026-over-san-francisco/",
-      "start": "2026-12-23T16:45:00-08:00",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors",
-        "photography"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "solo",
-      "area": "San Francisco",
-      "venue": "Citywide"
-    },
-    {
-      "id": "2026-12-23-comedy-allstars-punch-line",
-      "title": "Comedy Allstars at the Punch Line",
-      "when": "Wed, Dec 23, 7:30 pm (also Sat, Dec 26, 7 pm)",
-      "where": "Punch Line, 444 Battery St, Financial District",
-      "url": "https://downtownsf.org/do/comedy-allstars",
-      "start": "2026-12-23T19:30:00-08:00",
-      "kind": "comedy",
-      "tags": [
-        "comedy"
-      ],
-      "cost": "paid",
-      "price": "Ticketed plus 2 drink minimum, 18+",
-      "time": "evening",
-      "social": "social",
-      "area": "Financial District, San Francisco",
-      "venue": "Punch Line Comedy Club"
-    },
-    {
-      "id": "2026-12-23-marcus-shelby-nutcracker-suite",
-      "title": "Marcus Shelby New Orchestra Plays Duke Ellington's Nutcracker Suite with Tiffany Austin",
-      "when": "Wed, Dec 23, 7:30 pm",
-      "where": "SFJAZZ Center, Hayes Valley, San Francisco",
-      "url": "https://www.sfjazz.org/tickets/productions/26-27/marcus-shelby-new-orchestra-nutcracker-suite/",
-      "start": "2026-12-23T19:30:00-08:00",
-      "kind": "music",
-      "tags": [
-        "live music",
-        "singing"
-      ],
-      "cost": "paid",
-      "price": "$55 to $125 (almost sold out)",
-      "time": "evening",
-      "social": "social",
-      "area": "Hayes Valley, San Francisco",
-      "venue": "SFJAZZ Center, Miner Auditorium"
     },
     {
       "id": "2026-12-24-kung-pao-kosher-comedy",
@@ -766,6 +635,136 @@
       "social": "social",
       "area": "Noe Valley, San Francisco",
       "venue": "Noe Valley Town Square"
+    },
+    {
+      "id": "2026-12-30-ybca-free-admission-day",
+      "title": "Free admission Wednesday at Yerba Buena Center for the Arts",
+      "when": "Wed, Dec 30, 11 am to 5 pm",
+      "where": "Yerba Buena Center for the Arts, 701 Mission St, SoMa, San Francisco",
+      "url": "https://sf.funcheap.com/free-admission-day-at-yerba-buena-center-for-the-arts-ybca-168/",
+      "start": "2026-12-30T11:00:00-08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "solo",
+      "area": "SoMa, San Francisco",
+      "venue": "Yerba Buena Center for the Arts"
+    },
+    {
+      "id": "2026-12-31-noon-years-eve-thrive-city",
+      "title": "Free Noon Year's Eve countdown at Thrive City",
+      "when": "Thu, Dec 31, 9:30 am to 12:30 pm",
+      "where": "Thrive City, Chase Center, Mission Bay, San Francisco",
+      "url": "https://sf.funcheap.com/free-kwanzaa-noon-years-eve-20252026-sfs-thrive-city-chase-center/",
+      "start": "2026-12-31T09:30:00-08:00",
+      "kind": "other",
+      "tags": [
+        "dance",
+        "live music"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "morning",
+      "social": "social",
+      "area": "Mission Bay, San Francisco",
+      "venue": "Thrive City"
+    },
+    {
+      "id": "2026-12-31-nye-meditative-celebration",
+      "title": "New Year's Eve meditative celebration at Brahma Kumaris",
+      "when": "Thu, Dec 31, 6:30 to 8:30 pm",
+      "where": "Brahma Kumaris Meditation Center, 401 Baker St, NoPa, San Francisco",
+      "url": "https://sf.funcheap.com/years-eve-meditative-celebration-sf/",
+      "start": "2026-12-31T18:30:00-08:00",
+      "kind": "meditation",
+      "tags": [
+        "meditation"
+      ],
+      "cost": "free",
+      "price": "Free, registration required, donations welcome",
+      "time": "evening",
+      "social": "solo",
+      "area": "NoPa, San Francisco",
+      "venue": "Brahma Kumaris Meditation Center"
+    },
+    {
+      "id": "2026-12-31-sf-chamber-orchestra-nye-berkeley",
+      "title": "SF Chamber Orchestra free New Year's Eve concert: Mendelssohn and Mozart's Jupiter",
+      "when": "Thu, Dec 31, 7:30 to 9:30 pm (doors 7:15 pm)",
+      "where": "First Congregational Church, 2345 Channing Way, Berkeley",
+      "url": "https://sf.funcheap.com/ring-2026-free-nye-orchestra-concert-sf-chamber-berkeley/",
+      "start": "2026-12-31T19:30:00-08:00",
+      "kind": "music",
+      "tags": [
+        "live music"
+      ],
+      "cost": "free",
+      "price": "Free, RSVP requested",
+      "time": "evening",
+      "social": "social",
+      "area": "Berkeley",
+      "venue": "First Congregational Church of Berkeley"
+    },
+    {
+      "id": "2026-12-31-sober-nye-party-dharma-collective",
+      "title": "Sober New Year's Eve party at the SF Dharma Collective",
+      "when": "Thu, Dec 31, 8 pm to 12:30 am",
+      "where": "San Francisco Dharma Collective, 2929 24th St, Mission, San Francisco",
+      "url": "https://sf.funcheap.com/sober-years-eve-party-2027-sf/",
+      "start": "2026-12-31T20:00:00-08:00",
+      "kind": "dance",
+      "tags": [
+        "dance",
+        "meditation"
+      ],
+      "cost": "free",
+      "price": "Free, donations welcome",
+      "time": "evening",
+      "social": "social",
+      "area": "Mission, San Francisco",
+      "venue": "San Francisco Dharma Collective"
+    },
+    {
+      "id": "2026-12-31-very-purple-nye-vogue",
+      "title": "A Very Purple NYE: Purple Rain and Sign O' The Times double feature",
+      "when": "Thu, Dec 31, doors 9 pm, Purple Rain 10 pm, midnight toast",
+      "where": "Vogue Theatre, 3290 Sacramento St, Presidio Heights, San Francisco",
+      "url": "https://sf.funcheap.com/3rd-annual-purple-nye-purple-rain-sign-times-vogue-theatre/",
+      "start": "2026-12-31T21:00:00-08:00",
+      "kind": "film",
+      "tags": [
+        "film",
+        "live music"
+      ],
+      "cost": "paid",
+      "price": "$25",
+      "time": "evening",
+      "social": "social",
+      "area": "Presidio Heights, San Francisco",
+      "venue": "Vogue Theatre"
+    },
+    {
+      "id": "2026-12-31-nye-fireworks-embarcadero",
+      "title": "Free New Year's Eve fireworks over the Bay from the Embarcadero",
+      "when": "Thu, Dec 31, fireworks at midnight (about 15 minutes); arrive early",
+      "where": "Ferry Building, Embarcadero Promenade and Rincon Park, San Francisco",
+      "url": "https://sfport.com/blog/nye",
+      "start": "2026-12-31T23:59:00-08:00",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors",
+        "photography"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "Embarcadero, San Francisco",
+      "venue": "Embarcadero waterfront"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "city": "Singapore",
-  "updated": "Tue, Dec 22",
+  "updated": "Thu, Dec 24",
   "events": [
     {
       "id": "2026-06-19-crosscurrents-louvre-acm",
@@ -62,25 +62,6 @@
       "social": "social",
       "area": "Tanglin",
       "venue": "Singapore Botanic Gardens"
-    },
-    {
-      "id": "2026-12-08-boys-brigade-share-a-gift",
-      "title": "Boys' Brigade Share-a-Gift: deliver Christmas hampers to families in need",
-      "when": "Through Dec 23, delivery sessions at 10 am, 12 pm and 2 pm (volunteers with cars)",
-      "where": "Boys' Brigade Headquarters, 10 Kwong Avenue, Serangoon",
-      "url": "https://thehoneycombers.com/singapore/event/the-boys-brigade-share-a-gift-bbsg-project-2026/",
-      "start": "2026-12-08T10:00:00+08:00",
-      "end": "2026-12-23T16:00:00+08:00",
-      "kind": "volunteering",
-      "tags": [
-        "volunteering"
-      ],
-      "cost": "free",
-      "price": "Free, register at bbshare.sg",
-      "time": "morning",
-      "social": "social",
-      "area": "Serangoon",
-      "venue": "Boys' Brigade Headquarters"
     },
     {
       "id": "2026-12-08-four-classics-national-library",
@@ -163,24 +144,6 @@
       "venue": "Gardens by the Bay West Lawn"
     },
     {
-      "id": "2026-12-23-hawkerwalk-old-school-snacks",
-      "title": "Hawkerwalk: Old School Snacks food tour",
-      "when": "Wed, Dec 23, 9 to 11 am",
-      "where": "Chinatown Complex (ground floor, facing Buddha Tooth Relic Temple), Chinatown",
-      "url": "https://feverup.com/m/133764",
-      "start": "2026-12-23T09:00:00+08:00",
-      "kind": "food",
-      "tags": [
-        "food and dining"
-      ],
-      "cost": "paid",
-      "price": "S$48 to S$66",
-      "time": "morning",
-      "social": "social",
-      "area": "Chinatown",
-      "venue": "Chinatown Complex"
-    },
-    {
       "id": "2026-12-23-pacx-nights-singapore",
       "title": "PACX Nights: free Asian pop culture festival with music, dance nights and street food",
       "when": "Dec 23 to 31, evenings from about 6 pm (Dec 23 retro dance night, Dec 26 K-pop dance session)",
@@ -200,42 +163,6 @@
       "social": "social",
       "area": "Marina Bay",
       "venue": "Bayfront Event Space"
-    },
-    {
-      "id": "2026-12-23-novel-ark-christmas-networking-night",
-      "title": "Novel Ark Christmas Networking Night 2026",
-      "when": "Wed, Dec 23, 6:30 to 10 pm",
-      "where": "PUB Recreation Club, 48 Woodleigh Park, Woodleigh",
-      "url": "https://oazis.app/en/event/novel-ark-christmas-networking-night-2026",
-      "start": "2026-12-23T18:30:00+08:00",
-      "kind": "career",
-      "tags": [
-        "career growth"
-      ],
-      "cost": "paid",
-      "price": "S$10",
-      "time": "evening",
-      "social": "social",
-      "area": "Woodleigh",
-      "venue": "PUB Recreation Club"
-    },
-    {
-      "id": "2026-12-23-caliente-salsa-bachata-social",
-      "title": "Caliente Salsa and Bachata Social Night",
-      "when": "Wed, Dec 23, 9:30 pm to midnight",
-      "where": "Caliente Latin Club, Midland House Level 7, 112 Middle Road, Bugis",
-      "url": "https://www.salsavida.com/event/singapore/caliente-salsa-bachata-social-night/",
-      "start": "2026-12-23T21:30:00+08:00",
-      "kind": "dance",
-      "tags": [
-        "dance"
-      ],
-      "cost": "paid",
-      "price": "S$10",
-      "time": "evening",
-      "social": "social",
-      "area": "Bugis",
-      "venue": "Caliente Latin Club"
     },
     {
       "id": "2026-12-24-movies-by-the-beach-sentosa",
@@ -538,6 +465,25 @@
       "venue": "The Lemon Stand"
     },
     {
+      "id": "2026-12-26-brightening-lives-fullerton-projections",
+      "title": "Brightening Lives: projection show of art by artists with disabilities on The Fullerton Hotel",
+      "when": "Sat, Dec 26 through Thu, Dec 31, nightly 8 to 10:30 pm",
+      "where": "Fullerton Hotel facade, Marina Bay waterfront",
+      "url": "https://www.misslobang.com/article/marina-bay-singapore-countdown-2027-guide",
+      "start": "2026-12-26T20:00:00+08:00",
+      "end": "2026-12-31T22:30:00+08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "solo",
+      "area": "Marina Bay",
+      "venue": "The Fullerton Hotel Singapore"
+    },
+    {
       "id": "2026-12-27-social-trail-run-rifle-range",
       "title": "Social Trail Run at Rifle Range Nature Park and breakfast",
       "when": "Sun, Dec 27, 7 am",
@@ -739,6 +685,79 @@
       "social": "social",
       "area": "Marina Bay",
       "venue": "Esplanade"
+    },
+    {
+      "id": "2026-12-31-mediacorp-lets-celebrate-2027-sentosa",
+      "title": "Mediacorp Let's Celebrate 2027: free beach countdown with Taemin and fireworks",
+      "when": "Thu, Dec 31, gates 4 pm, fireworks at midnight",
+      "where": "Siloso Beach, Sentosa",
+      "url": "https://bandwagon.asia/articles/taemin-headlines-free-sentosa-nye-countdown-with-benjamin-kheng-shazza-micappella-whylucas-more",
+      "start": "2026-12-31T16:00:00+08:00",
+      "kind": "music",
+      "tags": [
+        "live music"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Sentosa",
+      "venue": "Siloso Beach"
+    },
+    {
+      "id": "2026-12-31-esplanade-come-together-nye",
+      "title": "Come Together New Year's Eve: free gigs by Shak and Bennett, Ilina Hats and Daniel Sid",
+      "when": "Thu, Dec 31, evening, set times vary",
+      "where": "DBS Foundation Outdoor Theatre, Esplanade, Marina Bay",
+      "url": "https://littlebigreddot.com/marina-bay-singapore-countdown-2027/",
+      "start": "2026-12-31T19:00:00+08:00",
+      "kind": "music",
+      "tags": [
+        "live music",
+        "singing"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "Marina Bay",
+      "venue": "Esplanade Outdoor Theatre"
+    },
+    {
+      "id": "2026-12-31-kallang-countdown-2027",
+      "title": "The Kallang Countdown 2027: 35 minutes of fireworks plus free family zone",
+      "when": "Thu, Dec 31, from 7 pm, fireworks at 9 pm, 11 pm, 11:17 pm and midnight",
+      "where": "The Kallang, Kallang Basin",
+      "url": "https://mothership.sg/2026/12/the-kallang-countdown-2027-to-feature-spores-longest-fireworks-showcase-free-ticketed-events/",
+      "start": "2026-12-31T19:00:00+08:00",
+      "kind": "other",
+      "tags": [
+        "live music"
+      ],
+      "cost": "free",
+      "price": "Free viewing; concert from $28",
+      "time": "evening",
+      "social": "social",
+      "area": "Kallang",
+      "venue": "The Kallang"
+    },
+    {
+      "id": "2026-12-31-marina-bay-countdown-fireworks",
+      "title": "Marina Bay Singapore Countdown 2027: Resonance fireworks",
+      "when": "Thu, Dec 31, fireworks from 10:30 pm into midnight",
+      "where": "Marina Bay waterfront, Downtown",
+      "url": "https://www.ura.gov.sg/news/media/pr26-82/",
+      "start": "2026-12-31T22:30:00+08:00",
+      "kind": "other",
+      "tags": [
+        "travel"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "Marina Bay",
+      "venue": "Marina Bay waterfront"
     }
   ]
 }

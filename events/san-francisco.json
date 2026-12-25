@@ -1,6 +1,6 @@
 {
   "city": "San Francisco, California, USA",
-  "updated": "Thu, Dec 24",
+  "updated": "Fri, Dec 25",
   "events": [
     {
       "id": "2026-05-16-feel-the-beat-sfmoma",
@@ -81,25 +81,6 @@
       "social": "solo",
       "area": "Golden Gate Park, San Francisco",
       "venue": "Conservatory of Flowers"
-    },
-    {
-      "id": "2026-11-21-smuin-christmas-ballet",
-      "title": "Smuin Contemporary Ballet: The Christmas Ballet",
-      "when": "Through Dec 24; final show Thu, Dec 24, 2 pm",
-      "where": "Blue Shield of California Theater at YBCA, SoMa, San Francisco",
-      "url": "https://www.smuinballet.org/events/christmas-ballet-2026/",
-      "start": "2026-11-21T19:30:00-08:00",
-      "end": "2026-12-24T16:00:00-08:00",
-      "kind": "dance",
-      "tags": [
-        "dance"
-      ],
-      "cost": "paid",
-      "price": "Varies, see site",
-      "time": "afternoon",
-      "social": "social",
-      "area": "SoMa, San Francisco",
-      "venue": "Blue Shield of California Theater, Yerba Buena Center for the Arts"
     },
     {
       "id": "2026-11-28-panto-presidio-alice-in-wonderland",
@@ -261,25 +242,6 @@
       "social": "social",
       "area": "Chinatown, San Francisco",
       "venue": "Imperial Palace Restaurant"
-    },
-    {
-      "id": "2026-12-24-oigc-christmas-eve-concert",
-      "title": "Oakland Interfaith Gospel Choir: 37th Annual Christmas Eve Concert",
-      "when": "Thu, Dec 24, 7 pm and 9:30 pm",
-      "where": "Great American Music Hall, 859 O'Farrell St, Tenderloin",
-      "url": "https://oigc.squarespace.com/cal/37th-annual-christmas-eve-concert",
-      "start": "2026-12-24T19:00:00-08:00",
-      "kind": "singing",
-      "tags": [
-        "singing",
-        "live music"
-      ],
-      "cost": "paid",
-      "price": "From about $24",
-      "time": "evening",
-      "social": "social",
-      "area": "Tenderloin, San Francisco",
-      "venue": "Great American Music Hall"
     },
     {
       "id": "2026-12-25-sf-botanical-garden-free-christmas",
@@ -655,25 +617,6 @@
       "venue": "Yerba Buena Center for the Arts"
     },
     {
-      "id": "2026-12-31-noon-years-eve-thrive-city",
-      "title": "Free Noon Year's Eve countdown at Thrive City",
-      "when": "Thu, Dec 31, 9:30 am to 12:30 pm",
-      "where": "Thrive City, Chase Center, Mission Bay, San Francisco",
-      "url": "https://sf.funcheap.com/free-kwanzaa-noon-years-eve-20252026-sfs-thrive-city-chase-center/",
-      "start": "2026-12-31T09:30:00-08:00",
-      "kind": "other",
-      "tags": [
-        "dance",
-        "live music"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "social",
-      "area": "Mission Bay, San Francisco",
-      "venue": "Thrive City"
-    },
-    {
       "id": "2026-12-31-nye-meditative-celebration",
       "title": "New Year's Eve meditative celebration at Brahma Kumaris",
       "when": "Thu, Dec 31, 6:30 to 8:30 pm",
@@ -765,6 +708,60 @@
       "social": "social",
       "area": "Embarcadero, San Francisco",
       "venue": "Embarcadero waterfront"
+    },
+    {
+      "id": "2027-01-01-union-square-new-years-day-ice-skating",
+      "title": "New Year's Day ice skating at the Union Square rink",
+      "when": "Fri, Jan 1, 10 am to 11 pm",
+      "where": "Union Square Park, Union Square, San Francisco",
+      "url": "https://sf.funcheap.com/sfs-holiday-ice-skating-session-at-union-square-new-years-day-2/",
+      "start": "2027-01-01T10:00:00-08:00",
+      "kind": "fitness",
+      "tags": [
+        "fitness"
+      ],
+      "cost": "paid",
+      "price": "$22",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Union Square, San Francisco",
+      "venue": "Union Square Park"
+    },
+    {
+      "id": "2027-01-01-north-beach-first-fridays-art-crawl",
+      "title": "North Beach First Fridays art crawl",
+      "when": "Fri, Jan 1, 5 to 9 pm",
+      "where": "Galleries and bars across North Beach, San Francisco",
+      "url": "https://sf.funcheap.com/north-beach-first-fridays-art-crawl-sf-142/",
+      "start": "2027-01-01T17:00:00-08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "North Beach, San Francisco",
+      "venue": "North Beach galleries"
+    },
+    {
+      "id": "2027-01-01-crazy-funny-asians-comedy",
+      "title": "Crazy Funny Asians Friday night comedy showcase",
+      "when": "Fri, Jan 1, 7 pm and 9 pm shows",
+      "where": "Secret comedy club location, San Francisco",
+      "url": "https://sf.funcheap.com/sfs-hellasecret-crazy-funny-asians-friday-night-comedy-showcase-7p-9p-88/",
+      "start": "2027-01-01T19:00:00-08:00",
+      "kind": "comedy",
+      "tags": [
+        "comedy"
+      ],
+      "cost": "free",
+      "price": "Free with RSVP, $15 to $20 without",
+      "time": "evening",
+      "social": "social",
+      "area": "San Francisco",
+      "venue": "HellaSecret comedy club"
     }
   ]
 }

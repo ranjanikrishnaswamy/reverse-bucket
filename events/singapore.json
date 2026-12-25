@@ -1,6 +1,6 @@
 {
   "city": "Singapore",
-  "updated": "Thu, Dec 24",
+  "updated": "Fri, Dec 25",
   "events": [
     {
       "id": "2026-06-19-crosscurrents-louvre-acm",
@@ -21,6 +21,45 @@
       "social": "solo",
       "area": "Civic District",
       "venue": "Asian Civilisations Museum"
+    },
+    {
+      "id": "2026-11-13-christmas-at-jewel",
+      "title": "Christmas at Jewel: Let It Snow and the Rain Vortex light and music show",
+      "when": "Through Jan 3, nightly; light shows 8, 9 and 10 pm, snow at 8:05 and 9:05 pm (plus 10:05 pm Fri to Sun)",
+      "where": "Jewel Changi Airport, Changi",
+      "url": "https://www.jewelchangiairport.com/en/promotion/Christmas-at-Jewel-2026.html",
+      "start": "2026-11-13T10:00:00+08:00",
+      "end": "2027-01-03T22:30:00+08:00",
+      "kind": "other",
+      "tags": [
+        "museums and art",
+        "travel"
+      ],
+      "cost": "free",
+      "price": "Free to watch; Canopy Park extra",
+      "time": "evening",
+      "social": "social",
+      "area": "Changi",
+      "venue": "Jewel Changi Airport"
+    },
+    {
+      "id": "2026-11-20-river-of-luck-bumboat-theatre",
+      "title": "River of Luck: immersive theatre aboard a bumboat",
+      "when": "Nov 20 to Jan 31, evening sessions 6 to 9 pm",
+      "where": "Clarke Quay Jetty, Singapore River",
+      "url": "https://thehoneycombers.com/singapore/event/river-of-luck/",
+      "start": "2026-11-20T18:00:00+08:00",
+      "end": "2027-01-31T21:00:00+08:00",
+      "kind": "theater",
+      "tags": [
+        "theater"
+      ],
+      "cost": "paid",
+      "price": "S$68",
+      "time": "evening",
+      "social": "social",
+      "area": "Clarke Quay",
+      "venue": "Singapore River Cruise, Clarke Quay Jetty"
     },
     {
       "id": "2026-11-27-christmas-wonderland",
@@ -184,25 +223,6 @@
       "venue": "Palawan Beach"
     },
     {
-      "id": "2026-12-24-kartik-kuna-christmas-party",
-      "title": "Kartik Kuna and Band: A Christmas Party",
-      "when": "Thu, Dec 24, 7:15 pm and 8:30 pm (45 min sets)",
-      "where": "DBS Foundation Outdoor Theatre, Esplanade, Marina Bay",
-      "url": "https://www.esplanade.com/en/whats-on/festivals-and-series/come-together/2026/kartik-kuna-and-band-a-christmas-party",
-      "start": "2026-12-24T19:15:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music",
-        "singing"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade Outdoor Theatre"
-    },
-    {
       "id": "2026-12-24-twelfth-night-winter-players",
       "title": "Twelfth Night by The Winter Players",
       "when": "Dec 24 to Jan 3, evenings 7:30 pm plus some 2:30 pm matinees (post-show talk Dec 27)",
@@ -220,25 +240,6 @@
       "social": "solo",
       "area": "Marina Bay",
       "venue": "Esplanade Theatre Studio"
-    },
-    {
-      "id": "2026-12-24-great-christmas-eve-street-party",
-      "title": "The Great Christmas Eve Street Party on Orchard Road",
-      "when": "Thu, Dec 24, 8 pm to 12:15 am",
-      "where": "Orchard Road between ION Orchard and Ngee Ann City, Orchard",
-      "url": "https://christmas.orchardroad.org/event-highlights/",
-      "start": "2026-12-24T20:00:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music",
-        "singing"
-      ],
-      "cost": "free",
-      "price": "Free (open street event)",
-      "time": "evening",
-      "social": "social",
-      "area": "Orchard",
-      "venue": "Orchard Road"
     },
     {
       "id": "2026-12-25-cosford-christmas-weekend",

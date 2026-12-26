@@ -1,6 +1,6 @@
 {
   "city": "Singapore",
-  "updated": "Fri, Dec 25",
+  "updated": "Sat, Dec 26",
   "events": [
     {
       "id": "2026-06-19-crosscurrents-louvre-acm",
@@ -262,98 +262,6 @@
       "venue": "Cosford Container Park"
     },
     {
-      "id": "2026-12-25-thomson-swing-band",
-      "title": "Come Together with Thomson Swing Band",
-      "when": "Fri, Dec 25, 7:15 pm and 8:30 pm (45 min sets)",
-      "where": "DBS Foundation Outdoor Theatre, Esplanade, Marina Bay",
-      "url": "https://www.esplanade.com/en/whats-on/festivals-and-series/come-together/2026/come-together-with-thomson-swing-band",
-      "start": "2026-12-25T19:15:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music",
-        "dance"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade Outdoor Theatre"
-    },
-    {
-      "id": "2026-12-26-admiralty-park-guided-walk",
-      "title": "Guided walk at Admiralty Park (morning)",
-      "when": "Sat, Dec 26, 8:30 am",
-      "where": "Admiralty Park, 31 Riverside Road, Woodlands",
-      "url": "https://oazis.app/en/event/guided-walk-at-admiralty-park-morning-singapore",
-      "start": "2026-12-26T08:30:00+08:00",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "social",
-      "area": "Woodlands",
-      "venue": "Admiralty Park"
-    },
-    {
-      "id": "2026-12-26-race-against-time-tour-botanic-gardens",
-      "title": "Race Against Time free guided tour, Singapore Botanic Gardens",
-      "when": "Sat, Dec 26, 10 am",
-      "where": "Service Desk, Tanglin Entrance, Singapore Botanic Gardens",
-      "url": "https://sbg.nparks.gov.sg/events/guided-tours/",
-      "start": "2026-12-26T10:00:00+08:00",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors",
-        "gardening"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "solo",
-      "area": "Tanglin",
-      "venue": "Singapore Botanic Gardens"
-    },
-    {
-      "id": "2026-12-26-we-belong-here-inclusive-workout",
-      "title": "We Belong Here: inclusive community workout",
-      "when": "Sat, Dec 26, 10 am to 12:30 pm",
-      "where": "Marina Square, Marina Centre",
-      "url": "https://oazis.app/es/evento/we-belong-here-inclusive-community-workout",
-      "start": "2026-12-26T10:00:00+08:00",
-      "kind": "fitness",
-      "tags": [
-        "fitness"
-      ],
-      "cost": "free",
-      "price": "Free, register on Eventbrite",
-      "time": "morning",
-      "social": "social",
-      "area": "Marina Centre",
-      "venue": "Marina Square"
-    },
-    {
-      "id": "2026-12-26-make-games-together",
-      "title": "Make Games Together, monthly game dev co-working session",
-      "when": "Sat, Dec 26, 2 pm to 8 pm",
-      "where": "MAGES Studio, 2 Orchard Link #05-10, Orchard",
-      "url": "https://oazis.app/en/event/make-games-together-december-2026",
-      "start": "2026-12-26T14:00:00+08:00",
-      "kind": "tech",
-      "tags": [
-        "tech and startups"
-      ],
-      "cost": "free",
-      "price": "Free, registration required",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Orchard",
-      "venue": "MAGES Studio"
-    },
-    {
       "id": "2026-12-26-craft-together-canvas-gift-bag",
       "title": "Craft Together: design your own canvas gift bag",
       "when": "Sat, Dec 26 and Sun, Dec 27, 3, 4, 5 and 6 pm (45 min sessions)",
@@ -371,24 +279,6 @@
       "social": "social",
       "area": "Marina Bay",
       "venue": "Esplanade Concourse"
-    },
-    {
-      "id": "2026-12-26-creators-mixer-candlemaking",
-      "title": "Singapore Creators Mixer and Candlemaking",
-      "when": "Sat, Dec 26, 4 pm to 7 pm",
-      "where": "Candlescape Foundation, 1008 Toa Payoh North #01-02",
-      "url": "https://oazis.app/en/event/singapore-creators-mixer-and-candlemaking",
-      "start": "2026-12-26T16:00:00+08:00",
-      "kind": "crafts",
-      "tags": [
-        "crafts and making"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Toa Payoh",
-      "venue": "Candlescape Foundation"
     },
     {
       "id": "2026-12-26-friendmas-boxing-day-bbq",

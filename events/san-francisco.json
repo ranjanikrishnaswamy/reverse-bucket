@@ -1,6 +1,6 @@
 {
   "city": "San Francisco, California, USA",
-  "updated": "Fri, Dec 25",
+  "updated": "Sat, Dec 26",
   "events": [
     {
       "id": "2026-05-16-feel-the-beat-sfmoma",
@@ -244,43 +244,6 @@
       "venue": "Imperial Palace Restaurant"
     },
     {
-      "id": "2026-12-25-sf-botanical-garden-free-christmas",
-      "title": "Free admission Christmas Day at San Francisco Botanical Garden",
-      "when": "Fri, Dec 25, 7:30 am to 4 pm",
-      "where": "San Francisco Botanical Garden, 1199 9th Ave, Golden Gate Park",
-      "url": "https://www.510families.com/calendar/holiday-free-day-2",
-      "start": "2026-12-25T07:30:00-08:00",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors",
-        "gardening"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "solo",
-      "area": "Golden Gate Park",
-      "venue": "San Francisco Botanical Garden"
-    },
-    {
-      "id": "2026-12-25-city-impact-christmas-day-outreach",
-      "title": "Christmas Day community outreach volunteer shift with SF City Impact",
-      "when": "Fri, Dec 25, 8 am to 2 pm",
-      "where": "144 Taylor St, Tenderloin",
-      "url": "https://www.idealist.org/en/volunteer-opportunity/87914d37291c484d8c2237a7efb8dd25-large-community-christmas-day-outreach-1225-san-francisco-city-impact-san-francisco",
-      "start": "2026-12-25T08:00:00-08:00",
-      "kind": "volunteering",
-      "tags": [
-        "volunteering"
-      ],
-      "cost": "free",
-      "price": "Free, sign up ahead",
-      "time": "morning",
-      "social": "social",
-      "area": "Tenderloin",
-      "venue": "San Francisco City Impact"
-    },
-    {
       "id": "2026-12-26-nhca-garden-volunteer-oakland",
       "title": "Garden volunteer morning with the North Hills Community Association",
       "when": "Sat, Dec 26, 9 to 11 am",
@@ -468,25 +431,6 @@
       "venue": "Conservatory of Flowers"
     },
     {
-      "id": "2026-12-27-chinatown-little-italy-night-walk",
-      "title": "Free night walking tour from Chinatown to Little Italy",
-      "when": "Sun, Dec 27, 6 to 7:30 pm",
-      "where": "Dragon Gate, Bush St at Grant Ave, Chinatown",
-      "url": "https://sf.funcheap.com/free-night-walking-tour-asia-europe-chinatown-italy-sf/",
-      "start": "2026-12-27T18:00:00-08:00",
-      "kind": "outdoors",
-      "tags": [
-        "travel",
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free, pay what you wish; RSVP requested",
-      "time": "evening",
-      "social": "social",
-      "area": "Chinatown and North Beach",
-      "venue": "Dragon Gate"
-    },
-    {
       "id": "2026-12-28-japanese-tea-garden-free-hour",
       "title": "Free admission hour at the Japanese Tea Garden",
       "when": "Mon, Dec 28, 9 to 10 am",
@@ -523,24 +467,6 @@
       "social": "social",
       "area": "Civic Center, San Francisco",
       "venue": "San Francisco Main Library"
-    },
-    {
-      "id": "2026-12-28-motown-on-mondays",
-      "title": "Motown on Mondays DJ dance night at Madrone Art Bar",
-      "when": "Mon, Dec 28, 7 pm to 2 am",
-      "where": "Madrone Art Bar, 500 Divisadero St, NoPa",
-      "url": "https://sf.funcheap.com/motown-on-mondays-dj-night-madrone-art-bar-294/",
-      "start": "2026-12-28T19:00:00-08:00",
-      "kind": "dance",
-      "tags": [
-        "dance"
-      ],
-      "cost": "free",
-      "price": "Free before 8 pm, $5 after, 21+",
-      "time": "evening",
-      "social": "social",
-      "area": "NoPa, San Francisco",
-      "venue": "Madrone Art Bar"
     },
     {
       "id": "2026-12-29-ferry-plaza-tuesday-market",
@@ -762,6 +688,78 @@
       "social": "social",
       "area": "San Francisco",
       "venue": "HellaSecret comedy club"
+    },
+    {
+      "id": "2027-01-02-free-legion-of-honor-day",
+      "title": "Free Saturday at the Legion of Honor for Bay Area residents",
+      "when": "Sat, Jan 2, 9:30 am to 5:15 pm (timed tickets, permanent galleries)",
+      "where": "Legion of Honor, Lincoln Park",
+      "url": "https://sf.funcheap.com/free-legion-of-honor-museum-day-for-bay-area-residents-every-saturday-349/",
+      "start": "2027-01-02T09:30:00-08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free for Bay Area residents with ID",
+      "time": "morning",
+      "social": "solo",
+      "area": "Lincoln Park",
+      "venue": "Legion of Honor"
+    },
+    {
+      "id": "2027-01-02-nike-missile-site-open-house",
+      "title": "Nike Missile Site open house and storytelling in the Marin Headlands",
+      "when": "Sat, Jan 2, 12:30 to 3:30 pm (rain cancels)",
+      "where": "Nike Missile Site, Marin Headlands",
+      "url": "https://sf.funcheap.com/nike-missile-site-open-house-storytelling-marin-headlands-160/",
+      "start": "2027-01-02T12:30:00-08:00",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Marin Headlands",
+      "venue": "Nike Missile Site SF-88"
+    },
+    {
+      "id": "2027-01-02-youth-guzheng-concert",
+      "title": "Strings of Tomorrow: free youth guzheng concert",
+      "when": "Sat, Jan 2, 2 to 4 pm",
+      "where": "Great Star Theater, Chinatown",
+      "url": "https://sf.funcheap.com/strings-tomorrow-free-youth-guzheng-concert-great-star-theater-sf/",
+      "start": "2027-01-02T14:00:00-08:00",
+      "kind": "music",
+      "tags": [
+        "live music"
+      ],
+      "cost": "free",
+      "price": "Free with RSVP",
+      "time": "afternoon",
+      "social": "solo",
+      "area": "Chinatown",
+      "venue": "Great Star Theater"
+    },
+    {
+      "id": "2027-01-02-nye-do-over-bootie-mashup",
+      "title": "NYE Do-Over: Bootie Mashup dance party",
+      "when": "Sat, Jan 2, 9 pm to 2 am",
+      "where": "The Cat Club, SoMa",
+      "url": "https://sf.funcheap.com/nye-doover-bootie-mashup/",
+      "start": "2027-01-02T21:00:00-08:00",
+      "kind": "dance",
+      "tags": [
+        "dance"
+      ],
+      "cost": "paid",
+      "price": "$10 advance",
+      "time": "evening",
+      "social": "social",
+      "area": "SoMa",
+      "venue": "The Cat Club"
     }
   ]
 }

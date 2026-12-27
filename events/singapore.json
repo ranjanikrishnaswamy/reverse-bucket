@@ -1,6 +1,6 @@
 {
   "city": "Singapore",
-  "updated": "Sat, Dec 26",
+  "updated": "Sun, Dec 27",
   "events": [
     {
       "id": "2026-06-19-crosscurrents-louvre-acm",
@@ -64,7 +64,7 @@
     {
       "id": "2026-11-27-christmas-wonderland",
       "title": "Christmas Wonderland at Gardens by the Bay",
-      "when": "Through Jan 3, nightly 6:30 to 11 pm; Garden Rhapsody light show 7:45 and 8:45 pm (Dec 23 to 27 also 7:10 and 9:35 pm)",
+      "when": "Through Jan 3, nightly 6:30 to 11 pm; Garden Rhapsody light show 7:45, 8:45 and 9:35 pm (Dec 27 also 7:10 pm)",
       "where": "Supertree Grove and The Meadow, Gardens by the Bay, Marina Bay",
       "url": "https://gardensbythebay.com.sg/en/things-to-do/calendar-of-events/christmas-wonderland-presented-by-tripcom.html",
       "start": "2026-11-27T18:30:00+08:00",
@@ -76,7 +76,7 @@
         "photography"
       ],
       "cost": "paid",
-      "price": "S$13 advance, S$16 same day (adult, Dec 18 to 27)",
+      "price": "From S$13 (adult)",
       "time": "evening",
       "social": "social",
       "area": "Marina Bay",
@@ -167,7 +167,7 @@
       "title": "The Story of Studio Ghibli immersive exhibition",
       "when": "Through Jul 4, 2027, daily 10 am to 7 pm",
       "where": "West Lawn, Gardens by the Bay, Marina Bay",
-      "url": "https://www.littledayout.com/the-story-of-studio-ghibli-exhibition/",
+      "url": "https://sethlui.com/the-story-of-studio-ghibli-gardens-by-the-bay-singapore-dec-2026/",
       "start": "2026-12-18T10:00:00+08:00",
       "end": "2027-07-04T19:00:00+08:00",
       "kind": "museum",
@@ -176,7 +176,7 @@
         "museums and art"
       ],
       "cost": "paid",
-      "price": "S$39 to S$55 (adult)",
+      "price": "From S$29 (citizens and PRs), from S$43 standard",
       "time": "afternoon",
       "social": "social",
       "area": "Marina Bay",
@@ -185,7 +185,7 @@
     {
       "id": "2026-12-23-pacx-nights-singapore",
       "title": "PACX Nights: free Asian pop culture festival with music, dance nights and street food",
-      "when": "Dec 23 to 31, evenings from about 6 pm (Dec 23 retro dance night, Dec 26 K-pop dance session)",
+      "when": "Through Dec 31, evenings from about 6 pm (Dec 27 Good Vibes live music, Dec 30 Open Format Night, Dec 31 History of EDM countdown to 1 am)",
       "where": "Bayfront Event Space, 12A Bayfront Avenue, Marina Bay",
       "url": "https://littlebigreddot.com/pacx-nights-singapore-bayfront-december-2026/",
       "start": "2026-12-23T18:00:00+08:00",
@@ -205,68 +205,29 @@
     },
     {
       "id": "2026-12-24-movies-by-the-beach-sentosa",
-      "title": "Movies by the Beach: free Christmas screenings at Palawan Beach",
-      "when": "Dec 24 to Dec 27, nightly 7 pm (Home Alone, then the Avatar films)",
+      "title": "Movies by the Beach: free festive screenings and a New Year's Eve movie marathon at Palawan Beach",
+      "when": "Dec 24 to Dec 31: Sun, Dec 27 at 7 pm (Avatar: Fire and Ash); Thu, Dec 31 from 5 pm (Frozen, Pitch Perfect, High School Musical 3, then fireworks)",
       "where": "Palawan Beach, Sentosa",
       "url": "https://www.misslobang.com/article/sentosa-movies-by-the-beach-free-christmas-screenings-dec-2026",
       "start": "2026-12-24T19:00:00+08:00",
-      "end": "2026-12-27T22:00:00+08:00",
+      "end": "2026-12-31T23:59:00+08:00",
       "kind": "film",
       "tags": [
         "film"
       ],
       "cost": "free",
-      "price": "Free (Sentosa transport and island admission extra)",
+      "price": "Free (Sentosa transport and island admission extra); cancelled if raining",
       "time": "evening",
       "social": "social",
       "area": "Sentosa",
       "venue": "Palawan Beach"
     },
     {
-      "id": "2026-12-24-twelfth-night-winter-players",
-      "title": "Twelfth Night by The Winter Players",
-      "when": "Dec 24 to Jan 3, evenings 7:30 pm plus some 2:30 pm matinees (post-show talk Dec 27)",
-      "where": "Esplanade Theatre Studio, Marina Bay",
-      "url": "https://cp.bookmyshow.sg/en/events/twelfth-night/TWP12N26",
-      "start": "2026-12-24T19:30:00+08:00",
-      "end": "2027-01-03T22:00:00+08:00",
-      "kind": "theater",
-      "tags": [
-        "theater"
-      ],
-      "cost": "paid",
-      "price": "From S$60",
-      "time": "evening",
-      "social": "solo",
-      "area": "Marina Bay",
-      "venue": "Esplanade Theatre Studio"
-    },
-    {
-      "id": "2026-12-25-cosford-christmas-weekend",
-      "title": "Cosford's Christmas Weekend market",
-      "when": "Fri, Dec 25 to Sun, Dec 27, 3 pm to 10 pm",
-      "where": "Cosford Container Park, 30 Cosford Road, Changi",
-      "url": "https://oazis.app/en/event/cosford-s-christmas-weekend",
-      "start": "2026-12-25T15:00:00+08:00",
-      "end": "2026-12-27T22:00:00+08:00",
-      "kind": "food",
-      "tags": [
-        "food and dining",
-        "crafts and making"
-      ],
-      "cost": "free",
-      "price": "Free entry",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Changi",
-      "venue": "Cosford Container Park"
-    },
-    {
       "id": "2026-12-26-craft-together-canvas-gift-bag",
       "title": "Craft Together: design your own canvas gift bag",
       "when": "Sat, Dec 26 and Sun, Dec 27, 3, 4, 5 and 6 pm (45 min sessions)",
       "where": "Esplanade Concourse, Marina Bay",
-      "url": "https://www.esplanade.com/en/whats-on/festivals-and-series/come-together/2026/craft-together-design-your-own-canvas-gift-bag",
+      "url": "https://littlebigreddot.com/boxing-day-weekend-singapore-2026-handels-messiah-free-esplanade-shows/",
       "start": "2026-12-26T15:00:00+08:00",
       "end": "2026-12-27T18:45:00+08:00",
       "kind": "crafts",
@@ -279,81 +240,6 @@
       "social": "social",
       "area": "Marina Bay",
       "venue": "Esplanade Concourse"
-    },
-    {
-      "id": "2026-12-26-friendmas-boxing-day-bbq",
-      "title": "No Decks, No Pitches: Friendmas Boxing Day BBQ",
-      "when": "Sat, Dec 26, 4 to 10 pm",
-      "where": "Parkland Green, East Coast Park Area C, East Coast",
-      "url": "https://oazis.app/en/event/no-decks-no-pitches-friendmas-boxing-day-bbq-at-east-coast",
-      "start": "2026-12-26T16:00:00+08:00",
-      "kind": "food",
-      "tags": [
-        "food and dining",
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "social",
-      "area": "East Coast",
-      "venue": "East Coast Park Area C"
-    },
-    {
-      "id": "2026-12-26-lounge-asia-international-meetup",
-      "title": "Lounge Asia: international social meetup and easy English",
-      "when": "Sat, Dec 26, 7 to 10 pm",
-      "where": "Mogambo Bar and Restaurant, 3 Canton Street, Boat Quay",
-      "url": "https://oazis.app/en/event/lounge-asia-singapore-international-social-meetup-easy",
-      "start": "2026-12-26T19:00:00+08:00",
-      "kind": "language",
-      "tags": [
-        "learning a language"
-      ],
-      "cost": "paid",
-      "price": "From S$6.61",
-      "time": "evening",
-      "social": "social",
-      "area": "Boat Quay",
-      "venue": "Mogambo Bar and Restaurant"
-    },
-    {
-      "id": "2026-12-26-bach-collegium-japan-messiah",
-      "title": "Bach Collegium Japan: Handel's Messiah",
-      "when": "Sat, Dec 26, 7:30 pm and Sun, Dec 27, 4 pm",
-      "where": "Esplanade Concert Hall, Marina Bay",
-      "url": "https://www.esplanade.com/whats-on/2026/bach-collegium-japan-handels-messiah",
-      "start": "2026-12-26T19:30:00+08:00",
-      "end": "2026-12-27T18:00:00+08:00",
-      "kind": "singing",
-      "tags": [
-        "singing",
-        "live music"
-      ],
-      "cost": "paid",
-      "price": "S$88 to S$328 (concessions from S$66)",
-      "time": "evening",
-      "social": "solo",
-      "area": "Marina Bay",
-      "venue": "Esplanade Concert Hall"
-    },
-    {
-      "id": "2026-12-26-shahqil-shah-comedy-special",
-      "title": "Comedy Special: Shahqil Shah at The Lemon Stand",
-      "when": "Sat, Dec 26, 8 pm",
-      "where": "The Lemon Stand, 12 Queen Street, Bugis",
-      "url": "https://www.eventbrite.sg/e/comedy-special-shahqil-shah-26-dec-2026-the-lemon-stand-comedy-club-tickets-2005182160821",
-      "start": "2026-12-26T20:00:00+08:00",
-      "kind": "comedy",
-      "tags": [
-        "comedy"
-      ],
-      "cost": "paid",
-      "price": "S$37.78",
-      "time": "evening",
-      "social": "social",
-      "area": "Bugis",
-      "venue": "The Lemon Stand"
     },
     {
       "id": "2026-12-26-brightening-lives-fullerton-projections",
@@ -375,98 +261,6 @@
       "venue": "The Fullerton Hotel Singapore"
     },
     {
-      "id": "2026-12-27-social-trail-run-rifle-range",
-      "title": "Social Trail Run at Rifle Range Nature Park and breakfast",
-      "when": "Sun, Dec 27, 7 am",
-      "where": "Meet at Hillview MRT Station, Hillview",
-      "url": "https://oazis.app/en/event/social-trail-run-rifle-range-park-n-brekkie-make-new-friends",
-      "start": "2026-12-27T07:00:00+08:00",
-      "kind": "running",
-      "tags": [
-        "running",
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "social",
-      "area": "Hillview",
-      "venue": "Hillview MRT Station"
-    },
-    {
-      "id": "2026-12-27-tengah-town-tour-sustainability",
-      "title": "Tengah Town Tour: Sustainability features walk",
-      "when": "Sun, Dec 27, 8 am",
-      "where": "Blk 309A Tengah Park Ave (Parc Point), Tengah",
-      "url": "https://www.eventbrite.sg/e/tengah-town-tour-series-sustainability-wtf-what-are-the-features-tickets-1993759192415",
-      "start": "2026-12-27T08:00:00+08:00",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "social",
-      "area": "Tengah",
-      "venue": "Parc Point, Tengah"
-    },
-    {
-      "id": "2026-12-27-lepak-and-lens-street-photography-walk",
-      "title": "Lepak and Lens: monthly street photography walk",
-      "when": "Sun, Dec 27, 9 am",
-      "where": "Chinatown Complex, Chinatown",
-      "url": "https://oazis.app/en/event/lepak-lens-monthly-street-photography-walk-singapore-2026-12-27",
-      "start": "2026-12-27T09:00:00+08:00",
-      "kind": "photography",
-      "tags": [
-        "photography"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "social",
-      "area": "Chinatown",
-      "venue": "Chinatown Complex"
-    },
-    {
-      "id": "2026-12-27-year-end-ikebana-workshop",
-      "title": "New Beginnings: A Year-End Ikebana Workshop",
-      "when": "Sun, Dec 27, 10 am to 12 pm",
-      "where": "Watertown, 67 Punggol Central, Punggol",
-      "url": "https://oazis.app/en/event/new-beginnings-a-year-end-ikebana-workshop",
-      "start": "2026-12-27T10:00:00+08:00",
-      "kind": "crafts",
-      "tags": [
-        "crafts and making",
-        "gardening"
-      ],
-      "cost": "paid",
-      "price": "S$93.31",
-      "time": "morning",
-      "social": "solo",
-      "area": "Punggol",
-      "venue": "Watertown"
-    },
-    {
-      "id": "2026-12-27-pay-what-you-wish-hatha-yoga",
-      "title": "Pay What You Wish Yoga: Hatha Yoga with Janice Tnay",
-      "when": "Sun, Dec 27, 10:30 to 11:30 am",
-      "where": "Mudita Yoga SG, 10a Pahang Street, Kampong Glam",
-      "url": "https://oazis.app/en/event/pay-what-you-wish-yoga-hatha-yoga-with-janice-tnay",
-      "start": "2026-12-27T10:30:00+08:00",
-      "kind": "yoga",
-      "tags": [
-        "yoga"
-      ],
-      "cost": "free",
-      "price": "Free, donation based",
-      "time": "morning",
-      "social": "solo",
-      "area": "Kampong Glam",
-      "venue": "Mudita Yoga SG"
-    },
-    {
       "id": "2026-12-27-sosd-shelter-tour",
       "title": "SOSD Shelter Tour: meet rescued dogs and learn how to help",
       "when": "Sun, Dec 27, 1 to 2:30 pm",
@@ -478,18 +272,36 @@
         "volunteering"
       ],
       "cost": "paid",
-      "price": "S$16.82 to S$63.96",
+      "price": "Ticketed via Eventbrite, limited spots",
       "time": "afternoon",
       "social": "social",
       "area": "Sungei Tengah",
       "venue": "The Animal Lodge"
     },
     {
+      "id": "2026-12-27-new-stream-brass-band-esplanade",
+      "title": "New Stream Brass Band: pop-up brass sets",
+      "when": "Sun, Dec 27, 6:55 pm, 8 pm and 9:15 pm (10 min sets)",
+      "where": "Esplanade Courtyard, Marina Bay",
+      "url": "https://littlebigreddot.com/boxing-day-weekend-singapore-2026-handels-messiah-free-esplanade-shows/",
+      "start": "2026-12-27T18:55:00+08:00",
+      "kind": "music",
+      "tags": [
+        "live music"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "Marina Bay",
+      "venue": "Esplanade Courtyard"
+    },
+    {
       "id": "2026-12-27-five-years-of-roseville",
       "title": "5 Years of Roseville: hits from the 1970s to the 2000s",
       "when": "Sun, Dec 27, 7:15 pm and 8:30 pm (45 min sets)",
       "where": "DBS Foundation Outdoor Theatre, Esplanade, Marina Bay",
-      "url": "https://www.esplanade.com/en/whats-on/festivals-and-series/come-together/2026/5-years-of-roseville",
+      "url": "https://littlebigreddot.com/boxing-day-weekend-singapore-2026-handels-messiah-free-esplanade-shows/",
       "start": "2026-12-27T19:15:00+08:00",
       "kind": "music",
       "tags": [
@@ -503,79 +315,77 @@
       "venue": "Esplanade Outdoor Theatre"
     },
     {
-      "id": "2026-12-27-homecoming-2026-youth-bands",
-      "title": "Homecoming 2026: youth bands play pop hits and musical theatre favourites",
-      "when": "Sun, Dec 27, 7:30 to 10 pm",
-      "where": "GlassDome, 28 China Street, Chinatown",
-      "url": "https://oazis.app/en/event/homecoming-2026-singapore",
-      "start": "2026-12-27T19:30:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music",
-        "singing"
-      ],
-      "cost": "paid",
-      "price": "From S$15",
-      "time": "evening",
-      "social": "social",
-      "area": "Chinatown",
-      "venue": "GlassDome"
-    },
-    {
-      "id": "2026-12-28-slay-bells-new-year-spells",
-      "title": "Slay Bells and New Year Spells: SideQuest and Oakë reimagine pop favourites",
-      "when": "Mon, Dec 28, 6:45 pm and 7:45 pm (30 min sets)",
-      "where": "Esplanade Concourse, Marina Bay",
-      "url": "https://www.esplanade.com/en/whats-on/festivals-and-series/come-together/2026/slay-bells-and-new-year-spells",
-      "start": "2026-12-28T18:45:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music",
-        "singing"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade Concourse"
-    },
-    {
-      "id": "2026-12-28-jazz-ukulele-christmas-show",
-      "title": "Jazz Ukulele Christmas Show with the Daniel Purnomo Trio and SURE Ensemble",
-      "when": "Mon, Dec 28, 7 to 8:30 pm",
-      "where": "Crane, OCBC Wisma Atria #04-01, Orchard",
-      "url": "https://oazis.app/evenements/jazz-ukulele-christmas-show-2026",
+      "id": "2026-12-28-dragged-and-drawn-becca-dbus",
+      "title": "Dragged and Drawn: life drawing with drag queen Becca D'Bus",
+      "when": "Mon, Dec 28, 7 to 10 pm (doors 6:30 pm)",
+      "where": "Hard Rock Cafe Singapore, 50 Cuscaden Road, Orchard",
+      "url": "https://allevents.in/singapore/dragged-and-drawn-featuring-becca-dbus/80001480655050",
       "start": "2026-12-28T19:00:00+08:00",
-      "kind": "music",
+      "kind": "crafts",
       "tags": [
-        "live music"
+        "crafts and making",
+        "museums and art"
       ],
       "cost": "paid",
-      "price": "From S$29.53",
+      "price": "Ticketed",
       "time": "evening",
       "social": "social",
       "area": "Orchard",
-      "venue": "Crane, Wisma Atria"
+      "venue": "Hard Rock Cafe Singapore"
     },
     {
-      "id": "2026-12-29-ezekiels-christmas-collab",
-      "title": "Ezekiel's Christmas Collab: Ezekiel Tok and five local singer-songwriters",
-      "when": "Tue, Dec 29, 6:45 to 7:45 pm",
-      "where": "Esplanade, Marina Bay",
-      "url": "https://oazis.app/evenements/ezekiel-s-christmas-collab",
-      "start": "2026-12-29T18:45:00+08:00",
-      "kind": "singing",
+      "id": "2026-12-28-rest-and-restore-sound-bath",
+      "title": "Rest and Restore: multi-instrument sound bath",
+      "when": "Mon, Dec 28, 8 to 9 pm",
+      "where": "SPACE2B, 2B Stanley Street, Tanjong Pagar",
+      "url": "https://allevents.in/singapore/rest-and-restore-multi-instruments-sound-bath/100001971538888889",
+      "start": "2026-12-28T20:00:00+08:00",
+      "kind": "meditation",
       "tags": [
-        "singing",
-        "live music"
+        "meditation"
       ],
-      "cost": "free",
-      "price": "Free",
+      "cost": "paid",
+      "price": "S$59",
+      "time": "evening",
+      "social": "solo",
+      "area": "Tanjong Pagar",
+      "venue": "SPACE2B"
+    },
+    {
+      "id": "2026-12-30-bar-magic-live",
+      "title": "Bar Magic Live: close-up magic show",
+      "when": "Wed, Dec 30, 8 to 9 pm",
+      "where": "The Magic Bar, 2 Havelock Road, Clarke Quay",
+      "url": "https://allevents.in/singapore/bar-magic-live-close-up-magic-show/80001626983346",
+      "start": "2026-12-30T20:00:00+08:00",
+      "kind": "other",
+      "tags": [
+        "theater"
+      ],
+      "cost": "paid",
+      "price": "Ticketed",
       "time": "evening",
       "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade"
+      "area": "Clarke Quay",
+      "venue": "The Magic Bar"
+    },
+    {
+      "id": "2026-12-30-the-kumar-show-lemon-stand",
+      "title": "The Kumar Show",
+      "when": "Wed, Dec 30, 8 to 10 pm",
+      "where": "The Lemon Stand, 12 Queen Street, Bugis",
+      "url": "https://allevents.in/singapore/the-kumar-show-wednesday-30th-december-2026-the-lemon-stand/100002005106027103",
+      "start": "2026-12-30T20:00:00+08:00",
+      "kind": "comedy",
+      "tags": [
+        "comedy"
+      ],
+      "cost": "paid",
+      "price": "From S$53.49",
+      "time": "evening",
+      "social": "social",
+      "area": "Bugis",
+      "venue": "The Lemon Stand"
     },
     {
       "id": "2026-12-31-mediacorp-lets-celebrate-2027-sentosa",
@@ -598,10 +408,10 @@
     {
       "id": "2026-12-31-esplanade-come-together-nye",
       "title": "Come Together New Year's Eve: free gigs by Shak and Bennett, Ilina Hats and Daniel Sid",
-      "when": "Thu, Dec 31, evening, set times vary",
+      "when": "Thu, Dec 31, from 5:30 pm into the early hours of 2027",
       "where": "DBS Foundation Outdoor Theatre, Esplanade, Marina Bay",
-      "url": "https://littlebigreddot.com/marina-bay-singapore-countdown-2027/",
-      "start": "2026-12-31T19:00:00+08:00",
+      "url": "https://littlebigreddot.com/come-together-2026-esplanade-free-concerts-december/",
+      "start": "2026-12-31T17:30:00+08:00",
       "kind": "music",
       "tags": [
         "live music",
@@ -626,11 +436,30 @@
         "live music"
       ],
       "cost": "free",
-      "price": "Free viewing; concert from $28",
+      "price": "Free viewing; concert S$28 to S$38",
       "time": "evening",
       "social": "social",
       "area": "Kallang",
       "venue": "The Kallang"
+    },
+    {
+      "id": "2026-12-31-latin-countdown-party-capitol-jazz-club",
+      "title": "2027 Latin Countdown Party with Havana Social Club",
+      "when": "Thu, Dec 31, 8 pm (buffet 8 to 9:30 pm, then salsa dancing to the midnight countdown)",
+      "where": "The Capitol Jazz Club, 17 Stamford Road, City Hall",
+      "url": "https://www.salsavida.com/event/singapore/2027-latin-countdown-party-with-havana-social-club-at-the-capitol-jazz-club/",
+      "start": "2026-12-31T20:00:00+08:00",
+      "kind": "dance",
+      "tags": [
+        "dance",
+        "live music"
+      ],
+      "cost": "paid",
+      "price": "S$88 (18 and up)",
+      "time": "evening",
+      "social": "social",
+      "area": "City Hall",
+      "venue": "The Capitol Jazz Club"
     },
     {
       "id": "2026-12-31-marina-bay-countdown-fireworks",
@@ -649,6 +478,117 @@
       "social": "social",
       "area": "Marina Bay",
       "venue": "Marina Bay waterfront"
+    },
+    {
+      "id": "2027-01-01-meeting-your-animal-guide-meditation",
+      "title": "Meeting Your Animal Guide: a guided meditation",
+      "when": "Fri, Jan 1, 12:30 to 1:30 pm",
+      "where": "SPACE2B, 2B Stanley Street, Tanjong Pagar",
+      "url": "https://allevents.in/singapore/meeting-your-animal-guide-a-guided-meditation-to-find-your-power-animal/100001971599981619",
+      "start": "2027-01-01T12:30:00+08:00",
+      "kind": "meditation",
+      "tags": [
+        "meditation"
+      ],
+      "cost": "paid",
+      "price": "S$59",
+      "time": "afternoon",
+      "social": "solo",
+      "area": "Tanjong Pagar",
+      "venue": "SPACE2B"
+    },
+    {
+      "id": "2027-01-02-botanic-gardens-free-saturday-tours",
+      "title": "Free Saturday guided tours at Singapore Botanic Gardens: nature sketching, rain forest and healing garden",
+      "when": "Sat, Jan 2, nature sketching 8:30 am; Rain Forest and Healing Garden tours 9 and 10 am; Gallop Extension 9 am; Rain Forest again 4 pm",
+      "where": "Tanglin and Nassim entrances, Singapore Botanic Gardens, Tanglin",
+      "url": "https://littlebigreddot.com/singapore-botanic-gardens-free-tours-december-january/",
+      "start": "2027-01-02T08:30:00+08:00",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors",
+        "gardening"
+      ],
+      "cost": "free",
+      "price": "Free, register on site 15 min before",
+      "time": "morning",
+      "social": "social",
+      "area": "Tanglin",
+      "venue": "Singapore Botanic Gardens"
+    },
+    {
+      "id": "2027-01-02-candle-making-workshop",
+      "title": "Candle making workshop",
+      "when": "Sat, Jan 2, 10 am to 12 pm",
+      "where": "Growerks, 52 Ubi Avenue 3, Ubi",
+      "url": "https://www.eventbrite.sg/e/candle-making-workshop-tickets-1988698100553",
+      "start": "2027-01-02T10:00:00+08:00",
+      "kind": "crafts",
+      "tags": [
+        "crafts and making"
+      ],
+      "cost": "paid",
+      "price": "Ticketed via Eventbrite",
+      "time": "morning",
+      "social": "social",
+      "area": "Ubi",
+      "venue": "Growerks"
+    },
+    {
+      "id": "2027-01-02-cao-yang-live-in-singapore",
+      "title": "Cao Yang Young: For Your Eyes Only live in Singapore",
+      "when": "Sat, Jan 2, 6 pm",
+      "where": "Resorts World Convention Centre, Sentosa",
+      "url": "https://littlebigreddot.com/cao-yang-concert-singapore-2-january-2027-tickets-resorts-world/",
+      "start": "2027-01-02T18:00:00+08:00",
+      "kind": "music",
+      "tags": [
+        "live music",
+        "singing"
+      ],
+      "cost": "paid",
+      "price": "S$68 to S$238",
+      "time": "evening",
+      "social": "social",
+      "area": "Sentosa",
+      "venue": "Resorts World Convention Centre"
+    },
+    {
+      "id": "2027-01-02-stand-up-saturday-lemon-stand",
+      "title": "Stand Up Saturday",
+      "when": "Sat, Jan 2, 8 to 10 pm",
+      "where": "The Lemon Stand, 12 Queen Street, Bugis",
+      "url": "https://allevents.in/singapore/stand-up-saturday-saturday-2nd-january-2027-the-lemon-stand/100002007887499562",
+      "start": "2027-01-02T20:00:00+08:00",
+      "kind": "comedy",
+      "tags": [
+        "comedy"
+      ],
+      "cost": "paid",
+      "price": "S$37.78",
+      "time": "evening",
+      "social": "social",
+      "area": "Bugis",
+      "venue": "The Lemon Stand"
+    },
+    {
+      "id": "2027-01-03-latin-sundowner-cuba-libre",
+      "title": "Latin Sundowner: Sunday salsa social",
+      "when": "Sun, Jan 3, 6 to 11 pm",
+      "where": "Cuba Libre Cafe and Bar, 3E River Valley Road, Clarke Quay",
+      "url": "https://www.salsavida.com/event/singapore/latin-sundowner-at-cuba-libre/",
+      "start": "2027-01-03T18:00:00+08:00",
+      "kind": "dance",
+      "tags": [
+        "dance",
+        "live music"
+      ],
+      "cost": "paid",
+      "price": "S$8",
+      "time": "evening",
+      "social": "social",
+      "area": "Clarke Quay",
+      "venue": "Cuba Libre Cafe and Bar"
     }
   ]
 }

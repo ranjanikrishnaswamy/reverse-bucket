@@ -1,6 +1,6 @@
 {
   "city": "San Francisco, California, USA",
-  "updated": "Sat, Dec 26",
+  "updated": "Sun, Dec 27",
   "events": [
     {
       "id": "2026-05-16-feel-the-beat-sfmoma",
@@ -26,9 +26,9 @@
     {
       "id": "2026-08-01-treasures-of-the-pharaohs",
       "title": "Treasures of the Pharaohs at the de Young",
-      "when": "Through Jan 31, 2027; Tue to Sun 9:30 am to 5:15 pm, timed entry, closed Mondays",
+      "when": "Through Jan 31, 2027, Tue to Sun 9:30 am to 5:15 pm, timed entry, closed Mondays",
       "where": "de Young Museum, Golden Gate Park, San Francisco",
-      "url": "https://www.famsf.org/exhibitions/treasures-pharaohs",
+      "url": "https://www.timeout.com/usa/news/the-incredible-treasures-of-the-pharaohs-show-is-only-visiting-two-u-s-citiesand-you-can-see-it-in-san-francisco-right-now-081526",
       "start": "2026-08-01T09:30:00-07:00",
       "end": "2027-01-31T17:15:00-08:00",
       "kind": "museum",
@@ -37,7 +37,7 @@
         "travel"
       ],
       "cost": "paid",
-      "price": "$27 to $42; untimed tickets $67",
+      "price": "$25 to $40, timed entry",
       "time": "afternoon",
       "social": "solo",
       "area": "Golden Gate Park, San Francisco",
@@ -65,9 +65,9 @@
     {
       "id": "2026-10-01-photosynthesis-light-show",
       "title": "Photosynthesis Light Show at the Conservatory of Flowers",
-      "when": "Through Jan 30, 2027; nightly from about 30 minutes after sunset",
+      "when": "Through Jan 30, 2027, nightly from about 30 minutes after sunset until midnight",
       "where": "Conservatory of Flowers, Golden Gate Park, San Francisco",
-      "url": "https://gggp.org/venue/conservatory-of-flowers/",
+      "url": "https://gggp.org/photosynthesis-light-show-at-the-conservatory-changes-with-the-seasons/",
       "start": "2026-10-01T19:30:00-07:00",
       "end": "2027-01-30T23:59:00-08:00",
       "kind": "museum",
@@ -81,6 +81,26 @@
       "social": "solo",
       "area": "Golden Gate Park, San Francisco",
       "venue": "Conservatory of Flowers"
+    },
+    {
+      "id": "2026-11-25-sugar-castle-westin-st-francis",
+      "title": "The 12 foot Sugar Castle at the Westin St. Francis",
+      "when": "Through Sat, Jan 2, daily 10 am to 8 pm",
+      "where": "The Westin St. Francis lobby, 335 Powell St, Union Square",
+      "url": "https://sf.funcheap.com/san-franciscos-iconic-12-ft-tall-sugar-castle-final-day/",
+      "start": "2026-11-25T10:00:00-08:00",
+      "end": "2027-01-02T20:00:00-08:00",
+      "kind": "other",
+      "tags": [
+        "crafts and making",
+        "food and dining"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "solo",
+      "area": "Union Square",
+      "venue": "The Westin St. Francis"
     },
     {
       "id": "2026-11-28-panto-presidio-alice-in-wonderland",
@@ -203,66 +223,6 @@
       "venue": "The Crossing at East Cut"
     },
     {
-      "id": "2026-12-11-rent-sf-playhouse",
-      "title": "Rent at San Francisco Playhouse",
-      "when": "Through Feb 6, 2027; Tue and Thu 7 pm, Wed 2 and 7 pm, Fri 8 pm, Sat 2 and 8 pm, Sun 2 pm",
-      "where": "San Francisco Playhouse, 450 Post St, Union Square",
-      "url": "https://sfplayhouse.org/?p=33717",
-      "start": "2026-12-11T20:00:00-08:00",
-      "end": "2027-02-06T22:30:00-08:00",
-      "kind": "theater",
-      "tags": [
-        "theater",
-        "singing",
-        "live music"
-      ],
-      "cost": "paid",
-      "price": "$60 to $145",
-      "time": "evening",
-      "social": "social",
-      "area": "Union Square, San Francisco",
-      "venue": "San Francisco Playhouse"
-    },
-    {
-      "id": "2026-12-24-kung-pao-kosher-comedy",
-      "title": "34th Annual Kung Pao Kosher Comedy",
-      "when": "Thu, Dec 24 to Sat, Dec 26; dinner show 5 pm, cocktail show 8:30 pm",
-      "where": "Imperial Palace Restaurant, 818 Washington St, Chinatown",
-      "url": "https://cityboxoffice.com/KungPao",
-      "start": "2026-12-24T17:00:00-08:00",
-      "end": "2026-12-26T22:00:00-08:00",
-      "kind": "comedy",
-      "tags": [
-        "comedy",
-        "food and dining"
-      ],
-      "cost": "paid",
-      "price": "$70 cocktail show, $95 dinner show; livestream from $30",
-      "time": "evening",
-      "social": "social",
-      "area": "Chinatown, San Francisco",
-      "venue": "Imperial Palace Restaurant"
-    },
-    {
-      "id": "2026-12-26-nhca-garden-volunteer-oakland",
-      "title": "Garden volunteer morning with the North Hills Community Association",
-      "when": "Sat, Dec 26, 9 to 11 am",
-      "where": "2299 Tunnel Rd, Oakland Hills",
-      "url": "https://www.oaklandca.gov/Event-Calendar/Public-Works/Garden-with-NHCA-on-Fourth-Saturdays",
-      "start": "2026-12-26T09:00:00-08:00",
-      "kind": "gardening",
-      "tags": [
-        "gardening",
-        "volunteering"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "social",
-      "area": "Oakland Hills",
-      "venue": "North Hills Community Association"
-    },
-    {
       "id": "2026-12-26-sf-history-puzzle-hunt-salesforce-park",
       "title": "SF History Puzzle Hunt at rooftop Salesforce Park",
       "when": "Sat, Dec 26 to Wed, Dec 30 (kickoff Dec 26, 11:30 am; wrap-up Dec 30, 4 pm)",
@@ -339,24 +299,6 @@
       "venue": "JFK Drive"
     },
     {
-      "id": "2026-12-27-union-square-diy-mini-trees",
-      "title": "Free DIY mini Christmas tree craft in Union Square",
-      "when": "Sun, Dec 27, 11 am to 2 pm",
-      "where": "Union Square Park, San Francisco",
-      "url": "https://visitunionsquaresf.com/park-programs",
-      "start": "2026-12-27T11:00:00-08:00",
-      "kind": "crafts",
-      "tags": [
-        "crafts and making"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "social",
-      "area": "Union Square",
-      "venue": "Union Square Park"
-    },
-    {
       "id": "2026-12-27-sundays-at-the-beach-yoga",
       "title": "Sundays at the Beach free yoga on the Great Highway",
       "when": "Sun, Dec 27, noon",
@@ -413,81 +355,6 @@
       "venue": "Tilden Nature Area"
     },
     {
-      "id": "2026-12-27-conservatory-sound-bath",
-      "title": "Blue Muse and The Celestial Voice sound bath at the Conservatory of Flowers",
-      "when": "Sun, Dec 27, 5 to 6 pm",
-      "where": "Orchid Pavilion, Conservatory of Flowers, Golden Gate Park",
-      "url": "https://gggp.org/venue/conservatory-of-flowers/",
-      "start": "2026-12-27T17:00:00-08:00",
-      "kind": "meditation",
-      "tags": [
-        "meditation"
-      ],
-      "cost": "paid",
-      "price": "$45",
-      "time": "evening",
-      "social": "solo",
-      "area": "Golden Gate Park",
-      "venue": "Conservatory of Flowers"
-    },
-    {
-      "id": "2026-12-28-japanese-tea-garden-free-hour",
-      "title": "Free admission hour at the Japanese Tea Garden",
-      "when": "Mon, Dec 28, 9 to 10 am",
-      "where": "Japanese Tea Garden, 75 Hagiwara Tea Garden Dr, Golden Gate Park",
-      "url": "https://sf.funcheap.com/japanese-tea-gardens-free-admission-hour-golden-gate-park-475/",
-      "start": "2026-12-28T09:00:00-08:00",
-      "kind": "gardening",
-      "tags": [
-        "gardening",
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free 9 to 10 am; $12 to $16 after",
-      "time": "morning",
-      "social": "solo",
-      "area": "Golden Gate Park",
-      "venue": "Japanese Tea Garden"
-    },
-    {
-      "id": "2026-12-28-kwanzaa-ujima-main-library",
-      "title": "Kwanzaa Ujima celebration with live sax and soul food",
-      "when": "Mon, Dec 28, 1 to 4 pm",
-      "where": "Koret Auditorium, San Francisco Main Library, 100 Larkin St, Civic Center",
-      "url": "https://sf.funcheap.com/2026-kwanzaa-ujima-celebration-live-sax-soul-food-sf-main-library/",
-      "start": "2026-12-28T13:00:00-08:00",
-      "kind": "other",
-      "tags": [
-        "live music",
-        "food and dining"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Civic Center, San Francisco",
-      "venue": "San Francisco Main Library"
-    },
-    {
-      "id": "2026-12-29-ferry-plaza-tuesday-market",
-      "title": "Ferry Plaza Farmers Market, Tuesday holiday week market",
-      "when": "Tue, Dec 29, 10 am to 2 pm",
-      "where": "Ferry Building, Embarcadero",
-      "url": "https://foodwise.org/articles/farmers-market-winter-holiday-guide/",
-      "start": "2026-12-29T10:00:00-08:00",
-      "kind": "food",
-      "tags": [
-        "food and dining",
-        "cooking"
-      ],
-      "cost": "free",
-      "price": "Free entry",
-      "time": "morning",
-      "social": "solo",
-      "area": "Embarcadero",
-      "venue": "Ferry Plaza Farmers Market"
-    },
-    {
       "id": "2026-12-29-presidio-ranger-campfire-talk",
       "title": "Park Ranger Campfire Talk at Presidio Tunnel Tops",
       "when": "Tue, Dec 29, 3 to 3:30 pm",
@@ -523,6 +390,25 @@
       "social": "social",
       "area": "Noe Valley, San Francisco",
       "venue": "Noe Valley Town Square"
+    },
+    {
+      "id": "2026-12-30-japanese-tea-garden-free-hour",
+      "title": "Free admission hour at the Japanese Tea Garden",
+      "when": "Wed, Dec 30, 9 to 10 am",
+      "where": "Japanese Tea Garden, 75 Hagiwara Tea Garden Dr, Golden Gate Park",
+      "url": "https://sf.funcheap.com/japanese-tea-gardens-free-admission-hour-golden-gate-park-480/",
+      "start": "2026-12-30T09:00:00-08:00",
+      "kind": "gardening",
+      "tags": [
+        "gardening",
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "price": "Free 9 to 10 am; $12 to $16 after",
+      "time": "morning",
+      "social": "solo",
+      "area": "Golden Gate Park",
+      "venue": "Japanese Tea Garden"
     },
     {
       "id": "2026-12-30-ybca-free-admission-day",
@@ -636,6 +522,25 @@
       "venue": "Embarcadero waterfront"
     },
     {
+      "id": "2027-01-01-sf-botanical-garden-free-new-years-day",
+      "title": "Free New Year's Day at the San Francisco Botanical Garden",
+      "when": "Fri, Jan 1, 7:30 am to 4 pm",
+      "where": "San Francisco Botanical Garden, 1199 9th Ave, Golden Gate Park",
+      "url": "https://sf.funcheap.com/free-admission-years-day-san-francisco-botanical-garden/",
+      "start": "2027-01-01T07:30:00-08:00",
+      "kind": "gardening",
+      "tags": [
+        "gardening",
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "morning",
+      "social": "solo",
+      "area": "Golden Gate Park",
+      "venue": "San Francisco Botanical Garden"
+    },
+    {
       "id": "2027-01-01-union-square-new-years-day-ice-skating",
       "title": "New Year's Day ice skating at the Union Square rink",
       "when": "Fri, Jan 1, 10 am to 11 pm",
@@ -690,6 +595,25 @@
       "venue": "HellaSecret comedy club"
     },
     {
+      "id": "2027-01-02-ferry-plaza-saturday-market",
+      "title": "Ferry Plaza Farmers Market, Saturday market",
+      "when": "Sat, Jan 2, 8 am to 2 pm",
+      "where": "Ferry Building, Embarcadero",
+      "url": "https://foodwise.org/articles/farmers-market-winter-holiday-guide/",
+      "start": "2027-01-02T08:00:00-08:00",
+      "kind": "food",
+      "tags": [
+        "food and dining",
+        "cooking"
+      ],
+      "cost": "free",
+      "price": "Free entry",
+      "time": "morning",
+      "social": "solo",
+      "area": "Embarcadero",
+      "venue": "Ferry Plaza Farmers Market"
+    },
+    {
       "id": "2027-01-02-free-legion-of-honor-day",
       "title": "Free Saturday at the Legion of Honor for Bay Area residents",
       "when": "Sat, Jan 2, 9:30 am to 5:15 pm (timed tickets, permanent galleries)",
@@ -710,10 +634,10 @@
     {
       "id": "2027-01-02-nike-missile-site-open-house",
       "title": "Nike Missile Site open house and storytelling in the Marin Headlands",
-      "when": "Sat, Jan 2, 12:30 to 3:30 pm (rain cancels)",
+      "when": "Sat, Jan 2, noon to 3 pm (closed in bad weather)",
       "where": "Nike Missile Site, Marin Headlands",
-      "url": "https://sf.funcheap.com/nike-missile-site-open-house-storytelling-marin-headlands-160/",
-      "start": "2027-01-02T12:30:00-08:00",
+      "url": "https://www.nps.gov/goga/nike-missile-site.htm",
+      "start": "2027-01-02T12:00:00-08:00",
       "kind": "outdoors",
       "tags": [
         "hiking and outdoors"
@@ -760,6 +684,81 @@
       "social": "social",
       "area": "SoMa",
       "venue": "The Cat Club"
+    },
+    {
+      "id": "2027-01-03-dse-new-year-5k",
+      "title": "DSE New Year 5K and kids half mile run",
+      "when": "Sun, Jan 3, 9 am (check-in 8:15 to 8:45 am; kids half mile about 9:45 am)",
+      "where": "Polo Field, Golden Gate Park",
+      "url": "https://sf.funcheap.com/2027-year-5k-race-kids-halfmile-run-golden-gate-park/",
+      "start": "2027-01-03T09:00:00-08:00",
+      "kind": "running",
+      "tags": [
+        "running",
+        "fitness"
+      ],
+      "cost": "paid",
+      "price": "$10 adults, $3 teens, under 13 free",
+      "time": "morning",
+      "social": "social",
+      "area": "Golden Gate Park",
+      "venue": "Polo Field"
+    },
+    {
+      "id": "2027-01-03-sunday-reset-bodhi-meditation",
+      "title": "Sunday Reset: a half day of meditation with free vegetarian lunch",
+      "when": "Sun, Jan 3, 10 am to 12:30 pm",
+      "where": "Bodhi Meditation San Francisco, 327 Divisadero St, Lower Haight",
+      "url": "https://sf.funcheap.com/sunday-reset-halfday-meditation-renewal/",
+      "start": "2027-01-03T10:00:00-08:00",
+      "kind": "meditation",
+      "tags": [
+        "meditation"
+      ],
+      "cost": "free",
+      "price": "Free, RSVP required",
+      "time": "morning",
+      "social": "solo",
+      "area": "Lower Haight",
+      "venue": "Bodhi Meditation San Francisco"
+    },
+    {
+      "id": "2027-01-03-asian-art-museum-free-first-sunday",
+      "title": "Free First Sunday at the Asian Art Museum",
+      "when": "Sun, Jan 3, 10 am to 5 pm",
+      "where": "Asian Art Museum, 200 Larkin St, Civic Center",
+      "url": "https://sf.funcheap.com/asian-art-museum-free-admission-day-every-first-sunday-68/",
+      "start": "2027-01-03T10:00:00-08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free general admission; reserve tickets; special exhibitions extra",
+      "time": "afternoon",
+      "social": "solo",
+      "area": "Civic Center",
+      "venue": "Asian Art Museum"
+    },
+    {
+      "id": "2027-01-03-cuban-rumba-jam-la-pena",
+      "title": "Cuban rumba jam: play, sing and dance",
+      "when": "Sun, Jan 3, 3 to 5 pm",
+      "where": "La Peña Cultural Center, 3105 Shattuck Ave, Berkeley",
+      "url": "https://sf.funcheap.com/cuban-rumba-jam-play-sing-dance-enjoy-berkeley-116/",
+      "start": "2027-01-03T15:00:00-08:00",
+      "kind": "dance",
+      "tags": [
+        "dance",
+        "singing",
+        "live music"
+      ],
+      "cost": "free",
+      "price": "Free, donations encouraged",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Berkeley",
+      "venue": "La Peña Cultural Center"
     }
   ]
 }

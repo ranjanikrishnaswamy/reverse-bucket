@@ -1,6 +1,6 @@
 {
   "city": "Singapore",
-  "updated": "Sun, Dec 27",
+  "updated": "Mon, Dec 28",
   "events": [
     {
       "id": "2026-06-19-crosscurrents-louvre-acm",
@@ -183,6 +183,25 @@
       "venue": "Gardens by the Bay West Lawn"
     },
     {
+      "id": "2026-12-20-floating-sound-bath-hammock",
+      "title": "Floating sound bath in a hammock",
+      "when": "Dec 20 to Feb 28, Fri 7 and 8:30 pm, Sun 4:30 and 6 pm",
+      "where": "Union Yoga Ayurveda, Tanjong Pagar",
+      "url": "https://allevents.in/singapore/floating-sound-bath-in-hammock-singapore-deep-relaxation-and-sound-healing/100002006053753779",
+      "start": "2026-12-20T16:30:00+08:00",
+      "end": "2027-02-28T19:00:00+08:00",
+      "kind": "meditation",
+      "tags": [
+        "meditation"
+      ],
+      "cost": "paid",
+      "price": "From S$69",
+      "time": "evening",
+      "social": "solo",
+      "area": "Tanjong Pagar",
+      "venue": "Ministry of Yoga Wellness at Union Yoga Ayurveda"
+    },
+    {
       "id": "2026-12-23-pacx-nights-singapore",
       "title": "PACX Nights: free Asian pop culture festival with music, dance nights and street food",
       "when": "Through Dec 31, evenings from about 6 pm (Dec 27 Good Vibes live music, Dec 30 Open Format Night, Dec 31 History of EDM countdown to 1 am)",
@@ -223,25 +242,6 @@
       "venue": "Palawan Beach"
     },
     {
-      "id": "2026-12-26-craft-together-canvas-gift-bag",
-      "title": "Craft Together: design your own canvas gift bag",
-      "when": "Sat, Dec 26 and Sun, Dec 27, 3, 4, 5 and 6 pm (45 min sessions)",
-      "where": "Esplanade Concourse, Marina Bay",
-      "url": "https://littlebigreddot.com/boxing-day-weekend-singapore-2026-handels-messiah-free-esplanade-shows/",
-      "start": "2026-12-26T15:00:00+08:00",
-      "end": "2026-12-27T18:45:00+08:00",
-      "kind": "crafts",
-      "tags": [
-        "crafts and making"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade Concourse"
-    },
-    {
       "id": "2026-12-26-brightening-lives-fullerton-projections",
       "title": "Brightening Lives: projection show of art by artists with disabilities on The Fullerton Hotel",
       "when": "Sat, Dec 26 through Thu, Dec 31, nightly 8 to 10:30 pm",
@@ -259,60 +259,6 @@
       "social": "solo",
       "area": "Marina Bay",
       "venue": "The Fullerton Hotel Singapore"
-    },
-    {
-      "id": "2026-12-27-sosd-shelter-tour",
-      "title": "SOSD Shelter Tour: meet rescued dogs and learn how to help",
-      "when": "Sun, Dec 27, 1 to 2:30 pm",
-      "where": "Block G Function Room, The Animal Lodge, Sungei Tengah",
-      "url": "https://www.sosd.org.sg/shelter-tours/",
-      "start": "2026-12-27T13:00:00+08:00",
-      "kind": "volunteering",
-      "tags": [
-        "volunteering"
-      ],
-      "cost": "paid",
-      "price": "Ticketed via Eventbrite, limited spots",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Sungei Tengah",
-      "venue": "The Animal Lodge"
-    },
-    {
-      "id": "2026-12-27-new-stream-brass-band-esplanade",
-      "title": "New Stream Brass Band: pop-up brass sets",
-      "when": "Sun, Dec 27, 6:55 pm, 8 pm and 9:15 pm (10 min sets)",
-      "where": "Esplanade Courtyard, Marina Bay",
-      "url": "https://littlebigreddot.com/boxing-day-weekend-singapore-2026-handels-messiah-free-esplanade-shows/",
-      "start": "2026-12-27T18:55:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade Courtyard"
-    },
-    {
-      "id": "2026-12-27-five-years-of-roseville",
-      "title": "5 Years of Roseville: hits from the 1970s to the 2000s",
-      "when": "Sun, Dec 27, 7:15 pm and 8:30 pm (45 min sets)",
-      "where": "DBS Foundation Outdoor Theatre, Esplanade, Marina Bay",
-      "url": "https://littlebigreddot.com/boxing-day-weekend-singapore-2026-handels-messiah-free-esplanade-shows/",
-      "start": "2026-12-27T19:15:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade Outdoor Theatre"
     },
     {
       "id": "2026-12-28-dragged-and-drawn-becca-dbus",
@@ -570,6 +516,24 @@
       "social": "social",
       "area": "Bugis",
       "venue": "The Lemon Stand"
+    },
+    {
+      "id": "2027-01-03-pay-what-you-wish-yoga",
+      "title": "Pay what you wish yoga: self-compassionate hatha",
+      "when": "Sun, Jan 3, 10:30 to 11:30 am",
+      "where": "Mudita Yoga, Kampong Glam",
+      "url": "https://allevents.in/singapore/pay-what-you-wish-yoga-self-compassionate-hatha-with-rachel-yang/100002007339397173",
+      "start": "2027-01-03T10:30:00+08:00",
+      "kind": "yoga",
+      "tags": [
+        "yoga"
+      ],
+      "cost": "free",
+      "price": "Pay what you wish",
+      "time": "morning",
+      "social": "social",
+      "area": "Kampong Glam",
+      "venue": "Mudita Yoga SG"
     },
     {
       "id": "2027-01-03-latin-sundowner-cuba-libre",

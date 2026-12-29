@@ -1,6 +1,6 @@
 {
   "city": "San Francisco, California, USA",
-  "updated": "Mon, Dec 28",
+  "updated": "Tue, Dec 29",
   "events": [
     {
       "id": "2026-05-16-feel-the-beat-sfmoma",
@@ -160,61 +160,6 @@
       "social": "social",
       "area": "SoMa",
       "venue": "Salesforce Park"
-    },
-    {
-      "id": "2026-12-28-kwanzaa-ujima-main-library",
-      "title": "Kwanzaa Ujima celebration with live sax and soul food",
-      "when": "Mon, Dec 28, 1 to 4 pm",
-      "where": "SF Main Library, Civic Center",
-      "url": "https://sf.funcheap.com/2026-kwanzaa-ujima-celebration-live-sax-soul-food-sf-main-library/",
-      "start": "2026-12-28T13:00:00-08:00",
-      "kind": "music",
-      "tags": [
-        "live music",
-        "food and dining"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Civic Center",
-      "venue": "San Francisco Main Library, Koret Auditorium"
-    },
-    {
-      "id": "2026-12-28-lakeview-omi-kwanzaa",
-      "title": "Lakeview and OMI Kwanzaa celebration",
-      "when": "Mon, Dec 28, 6 to 9 pm",
-      "where": "Minnie and Lovie Ward Rec Center, OMI",
-      "url": "https://sf.funcheap.com/2026-lakeviewomi-kwanzaa-celebration-sf/",
-      "start": "2026-12-28T18:00:00-08:00",
-      "kind": "other",
-      "tags": [
-        "food and dining"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Oceanview",
-      "venue": "Minnie and Lovie Ward Recreation Center"
-    },
-    {
-      "id": "2026-12-28-hayes-valley-comedy-night",
-      "title": "Hayes Valley Comedy Night at The Function",
-      "when": "Mon, Dec 28, 7 and 8:30 pm",
-      "where": "The Function, Hayes Valley",
-      "url": "https://sf.funcheap.com/free-sf-comedy-show-hayes-valley-comedy-night-at-the-function-every-monday-28/",
-      "start": "2026-12-28T19:00:00-08:00",
-      "kind": "comedy",
-      "tags": [
-        "comedy"
-      ],
-      "cost": "free",
-      "price": "Free with RSVP, $20 to $25 at the door",
-      "time": "evening",
-      "social": "social",
-      "area": "Hayes Valley",
-      "venue": "The Function"
     },
     {
       "id": "2026-12-29-presidio-ranger-campfire-talk",
@@ -696,6 +641,80 @@
       "social": "social",
       "area": "NoPa",
       "venue": "Madrone Art Bar"
+    },
+    {
+      "id": "2027-01-05-de-young-free-first-tuesday",
+      "title": "Free First Tuesday at the de Young Museum",
+      "when": "Tue, Jan 5, 9:30 am to 5:15 pm",
+      "where": "de Young Museum, Golden Gate Park",
+      "url": "https://sf.funcheap.com/de-young-museum-free-day-first-tuesdays-71/",
+      "start": "2027-01-05T09:30:00-08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free, timed tickets; special exhibitions extra",
+      "time": "morning",
+      "social": "solo",
+      "area": "Golden Gate Park",
+      "venue": "de Young Museum"
+    },
+    {
+      "id": "2027-01-05-conservatory-free-first-tuesday",
+      "title": "Free First Tuesday at the Conservatory of Flowers",
+      "when": "Tue, Jan 5, 10 am to 4:30 pm",
+      "where": "Conservatory of Flowers, Golden Gate Park",
+      "url": "https://sf.funcheap.com/sfs-conservatory-of-flowers-free-first-tuesdays-golden-gate-park-74/",
+      "start": "2027-01-05T10:00:00-08:00",
+      "kind": "gardening",
+      "tags": [
+        "gardening",
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "morning",
+      "social": "solo",
+      "area": "Golden Gate Park",
+      "venue": "Conservatory of Flowers"
+    },
+    {
+      "id": "2027-01-05-cartoon-art-museum-pay-what-you-wish",
+      "title": "Pay what you wish day at the Cartoon Art Museum",
+      "when": "Tue, Jan 5, 11 am to 5 pm",
+      "where": "Cartoon Art Museum, Fisherman's Wharf",
+      "url": "https://sf.funcheap.com/sfs-cartoon-art-museums-pay-what-you-wish-day-first-tuesdays-34/",
+      "start": "2027-01-05T11:00:00-08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art",
+        "books and reading"
+      ],
+      "cost": "free",
+      "price": "Pay what you wish",
+      "time": "morning",
+      "social": "solo",
+      "area": "Fisherman's Wharf",
+      "venue": "Cartoon Art Museum"
+    },
+    {
+      "id": "2027-01-05-cigarette-surfboard-screening",
+      "title": "The Cigarette Surfboard: free screening and director Q and A",
+      "when": "Tue, Jan 5, 6:30 to 8:30 pm",
+      "where": "KALW, San Francisco",
+      "url": "https://sf.funcheap.com/cigarette-surfboard-screening-director-qa/",
+      "start": "2027-01-05T18:30:00-08:00",
+      "kind": "film",
+      "tags": [
+        "film"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "San Francisco",
+      "venue": "KALW"
     }
   ]
 }

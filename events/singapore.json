@@ -1,6 +1,6 @@
 {
   "city": "Singapore",
-  "updated": "Mon, Dec 28",
+  "updated": "Tue, Dec 29",
   "events": [
     {
       "id": "2026-06-19-crosscurrents-louvre-acm",
@@ -261,43 +261,6 @@
       "venue": "The Fullerton Hotel Singapore"
     },
     {
-      "id": "2026-12-28-dragged-and-drawn-becca-dbus",
-      "title": "Dragged and Drawn: life drawing with drag queen Becca D'Bus",
-      "when": "Mon, Dec 28, 7 to 10 pm (doors 6:30 pm)",
-      "where": "Hard Rock Cafe Singapore, 50 Cuscaden Road, Orchard",
-      "url": "https://allevents.in/singapore/dragged-and-drawn-featuring-becca-dbus/80001480655050",
-      "start": "2026-12-28T19:00:00+08:00",
-      "kind": "crafts",
-      "tags": [
-        "crafts and making",
-        "museums and art"
-      ],
-      "cost": "paid",
-      "price": "Ticketed",
-      "time": "evening",
-      "social": "social",
-      "area": "Orchard",
-      "venue": "Hard Rock Cafe Singapore"
-    },
-    {
-      "id": "2026-12-28-rest-and-restore-sound-bath",
-      "title": "Rest and Restore: multi-instrument sound bath",
-      "when": "Mon, Dec 28, 8 to 9 pm",
-      "where": "SPACE2B, 2B Stanley Street, Tanjong Pagar",
-      "url": "https://allevents.in/singapore/rest-and-restore-multi-instruments-sound-bath/100001971538888889",
-      "start": "2026-12-28T20:00:00+08:00",
-      "kind": "meditation",
-      "tags": [
-        "meditation"
-      ],
-      "cost": "paid",
-      "price": "S$59",
-      "time": "evening",
-      "social": "solo",
-      "area": "Tanjong Pagar",
-      "venue": "SPACE2B"
-    },
-    {
       "id": "2026-12-30-bar-magic-live",
       "title": "Bar Magic Live: close-up magic show",
       "when": "Wed, Dec 30, 8 to 9 pm",
@@ -371,6 +334,25 @@
       "venue": "Esplanade Outdoor Theatre"
     },
     {
+      "id": "2026-12-31-cosmic-bloom-countdown",
+      "title": "Cosmic Bloom Countdown with projection shows at Clarke Quay",
+      "when": "Thu, Dec 31, 6:30 pm till late, shows at 9 and 11 pm",
+      "where": "Fountain Square, CQ @ Clarke Quay",
+      "url": "https://insingapore.com/events/cosmic-bloom-countdown-2026-12-31/",
+      "start": "2026-12-31T18:30:00+08:00",
+      "kind": "other",
+      "tags": [
+        "museums and art",
+        "live music"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "Clarke Quay",
+      "venue": "CQ @ Clarke Quay"
+    },
+    {
       "id": "2026-12-31-kallang-countdown-2027",
       "title": "The Kallang Countdown 2027: 35 minutes of fireworks plus free family zone",
       "when": "Thu, Dec 31, from 7 pm, fireworks at 9 pm, 11 pm, 11:17 pm and midnight",
@@ -387,6 +369,24 @@
       "social": "social",
       "area": "Kallang",
       "venue": "The Kallang"
+    },
+    {
+      "id": "2026-12-31-botanic-gardens-night-walk",
+      "title": "Botanic Gardens night walk",
+      "when": "Thu, Dec 31, 7 to 10 pm",
+      "where": "Meet at Napier MRT station, Singapore Botanic Gardens",
+      "url": "https://insingapore.com/events/botanic-gardens-night-walk-2026-12-31/",
+      "start": "2026-12-31T19:00:00+08:00",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "Tanglin",
+      "venue": "Singapore Botanic Gardens"
     },
     {
       "id": "2026-12-31-latin-countdown-party-capitol-jazz-club",
@@ -479,6 +479,43 @@
       "social": "social",
       "area": "Ubi",
       "venue": "Growerks"
+    },
+    {
+      "id": "2027-01-02-learning-day-central-library",
+      "title": "Learning Day at the Central Public Library",
+      "when": "Sat, Jan 2, 2 to 5 pm",
+      "where": "Central Public Library, Bugis",
+      "url": "https://insingapore.com/events/learning-day-2027-01-02/",
+      "start": "2027-01-02T14:00:00+08:00",
+      "kind": "books",
+      "tags": [
+        "books and reading"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Bugis",
+      "venue": "Central Public Library"
+    },
+    {
+      "id": "2027-01-02-liuzi-opera-chui-huay-lim",
+      "title": "Shandong Melodies, Teochew Tides: Liuzi opera in the Lion City",
+      "when": "Sat, Jan 2, 2:30 to 5:30 pm",
+      "where": "Chui Huay Lim Club, Newton",
+      "url": "https://insingapore.com/events/shandong-melodies-teochew-tides-liuzi-opera-in-lion-city-2027-01-02/",
+      "start": "2027-01-02T14:30:00+08:00",
+      "kind": "theater",
+      "tags": [
+        "theater",
+        "singing"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "solo",
+      "area": "Newton",
+      "venue": "Chui Huay Lim Club"
     },
     {
       "id": "2027-01-02-cao-yang-live-in-singapore",

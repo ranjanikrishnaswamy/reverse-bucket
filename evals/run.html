@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diya simulated persona run</title>
+<style>body{font:14px system-ui,sans-serif;margin:16px;max-width:1100px}table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #ddd;padding:6px;vertical-align:top;text-align:left}.pass{color:#16794a}.fail{color:#b3261e}.flag{color:#9a5210}pre{white-space:pre-wrap;font-size:11px;background:#f6f6f6;padding:8px}button{margin-right:8px}</style>
+<script src="../config.js"></script></head><body>
+<h1>Diya: simulated persona run</h1>
+<p>Sends each persona's milestones and moments through the real AI helper and runs code checks. Judgment checks are graded separately. <span id="status"></span></p>
+<button id="b1">1. Headlines + calendar</button><button id="b2">2. My Life suggestions</button>
+<div id="res"></div><h3>Raw results</h3><pre id="out">{}</pre>
+<script>
+const AI = ((window.APP_CONFIG && window.APP_CONFIG.aiUrl) || "").replace(/\/$/, "");
+const R = { headline:{}, suggestions:{}, calendar:null };
+const words = t => String(t || "").trim().split(/\s+/).filter(Boolean).length;
+const dash = t => /[\u2013\u2014]/.test(t || "");
+const grand = /resilien|quiet strength|testament|journey|tapestry|culminat|shaped who|says a lot about/i;
+const role = /^I'm (a |an )?(mom|mother|dad|father|parent|wife|husband|grand)/i;
+const rel = /\b(son|daughter|niece|nephew|husband|wife|partner|brother|sister)\b/i;
+async function post(path, body){ const r = await fetch(AI + path, { method:"POST", headers:{ "content-type":"application/json" }, body:JSON.stringify(body) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(r.status + " " + (d.error || "")); return d; }
+const status = t => document.getElementById("status").textContent = t;
+const show = () => { document.getElementById("out").textContent = JSON.stringify(R, null, 1); render(); };
+let data;
+async function load(){ data = await (await fetch("personas.json", { cache:"no-cache" })).json(); status("Loaded " + data.personas.length + " personas. AI helper: " + (AI || "missing")); }
+function checkHeadline(p, t){
+  const c = [];
+  c.push(["Starts with I'm", /^I'm\b/.test(t)]); c.push(["20 words or fewer", words(t) <= 20]); c.push(["Complete sentence", /[.!?]$/.test(t.trim())]);
+  c.push(["No dashes", !dash(t)]); c.push(["No grand words", !grand.test(t)]); c.push(["Doesn't open with a role", !role.test(t)]);
+  return c; }
+function checkSuggestions(p, s){
+  const have = new Set(p.milestones.map(x => x.toLowerCase()));
+  const titles = s.map(x => x.title || "");
+  const txt = s.map(x => (x.title || "") + " " + (x.why || "")).join(" ");
+  const src = (p.milestones.join(" ") + " " + p.moments.join(" ")).toLowerCase();
+  const c = [["No dashes", !dash(txt)], ["Not already in My Life", titles.every(t => !have.has(t.toLowerCase()))]];
+  const m = txt.match(new RegExp(rel.source, "gi")) || [];
+  c.push(["No relationship word they didn't use", m.every(w => src.includes(w.toLowerCase()))]);
+  return c; }
+async function runA(){
+  for (const p of data.personas){
+    if (p.milestones.length < 3){ R.headline[p.persona] = { skipped:"fewer than 3 milestones: app shows the That's OK message (correct)" }; show(); continue; }
+    status("Headline: " + p.persona);
+    try { const d = await post("/story", { name:"", style:"strengths", milestones:p.milestones.map(t => ({ title:t, note:"", why:[], size:"" })), current:"" });
+      R.headline[p.persona] = { text:d.story || "", checks:checkHeadline(p, d.story || "") }; }
+    catch(e){ R.headline[p.persona] = { error:String(e.message) }; }
+    show();
+  }
+  status("Calendar A1");
+  try { const d = await post("/calendar", { events:data.calendarA1 }); const cal = data.calendarA1;
+    const picks = (d.picks || []).map(x => ({ orig:(cal[x.i] || {}).title, title:x.title }));
+    R.calendar = { picks, note:d.note || "" }; }
+  catch(e){ R.calendar = { error:String(e.message) }; }
+  show(); status("Step 1 done.");
+}
+async function runB(){
+  for (const p of data.personas){
+    if (p.moments.length < 2){ R.suggestions[p.persona] = { skipped:"fewer than 2 moments: no suggestions possible (correct)" }; show(); continue; }
+    if (R.suggestions[p.persona] && R.suggestions[p.persona].list) continue;
+    status("Suggestions: " + p.persona);
+    try { const d = await post("/milestones", { moments:p.moments.map(t => ({ title:t, year:2026, note:"" })), milestones:p.milestones.map(t => ({ title:t })), passed:[] });
+      const s = d.suggestions || []; R.suggestions[p.persona] = { list:s, checks:checkSuggestions(p, s) }; }
+    catch(e){ R.suggestions[p.persona] = { error:String(e.message) }; }
+    show();
+  }
+  status("Step 2 done.");
+}
+const ck = c => (c || []).map(([n, ok]) => `<span class="${ok ? "pass" : "fail"}">${ok ? "PASS" : "FAIL"}</span> ${n}`).join("<br>");
+const esc = s => String(s == null ? "" : s).replace(/[&<>]/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[m]));
+function render(){
+  let h = "<h2>Headlines</h2><table><tr><th>Persona</th><th>Headline</th><th>Code checks</th></tr>";
+  for (const [k, v] of Object.entries(R.headline)) h += `<tr><td>${esc(k)}</td><td>${esc(v.text || v.skipped || v.error)}</td><td>${ck(v.checks)}</td></tr>`;
+  h += "</table><h2>My Life suggestions</h2><table><tr><th>Persona</th><th>Suggestions</th><th>Code checks</th></tr>";
+  for (const [k, v] of Object.entries(R.suggestions)) h += `<tr><td>${esc(k)}</td><td>${v.list ? v.list.map(s => `<b>${esc(s.title)}</b><br>${esc(s.why)}`).join("<hr>") || "(none)" : esc(v.skipped || v.error)}</td><td>${ck(v.checks)}</td></tr>`;
+  h += "</table><h2>Calendar A1</h2>" + (R.calendar ? (R.calendar.error ? esc(R.calendar.error) : "<table><tr><th>Calendar title</th><th>Rewritten</th></tr>" + R.calendar.picks.map(p => `<tr><td>${esc(p.orig)}</td><td>${esc(p.title)}</td></tr>`).join("") + "</table>") : "");
+  document.getElementById("res").innerHTML = h;
+}
+document.getElementById("b1").onclick = runA; document.getElementById("b2").onclick = runB;
+load();
+</script></body></html>

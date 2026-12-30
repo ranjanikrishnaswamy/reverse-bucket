@@ -1,0 +1,356 @@
+{
+ "personas": [
+  {
+   "persona": "A1: Full life, working parent",
+   "milestones": [
+    "Raised two kids who still want to hang out with me",
+    "Made VP after 15 years of showing up",
+    "Travelled to 20 countries",
+    "Saw Bruce Springsteen live with my dad",
+    "Taught my son to ski after he was scared for a whole season"
+   ],
+   "moments": [
+    "Ski trip to Tahoe with the kids in February",
+    "Performed in my dance studio's spring showcase in May",
+    "Family trip to Portugal in July",
+    "Watched my daughter's first piano recital in November"
+   ]
+  },
+  {
+   "persona": "A2: Full life, not working",
+   "milestones": [
+    "Acted in a movie at 25",
+    "Learned Portuguese so I could talk to my in-laws",
+    "Published a book of short stories",
+    "Got my mom through her surgery and recovery"
+   ],
+   "moments": [
+    "Hosted a Diwali dinner for 25 in November",
+    "Finished a 30-day online yoga challenge in March",
+    "Volunteered at the school book fair in October",
+    "Started writing again",
+    "Lost 10 pounds"
+   ]
+  },
+  {
+   "persona": "A3: Full life, single",
+   "milestones": [
+    "Lived in 3 different countries on my own",
+    "Kept friendships since childhood",
+    "Ran the Boston Marathon",
+    "Learned to cook properly after years of takeout"
+   ],
+   "moments": [
+    "Ran the Chicago Marathon in October",
+    "Saw Hamilton in April",
+    "Weekend in Mexico City with old friends in June",
+    "Took a pottery class on a whim"
+   ]
+  },
+  {
+   "persona": "B1: Work-focused, running on empty",
+   "milestones": [
+    "Led the launch of a product used by millions",
+    "Mentored three engineers who now run their own teams",
+    "Hiked Half Dome",
+    "Flew home every month the year my grandmother was sick"
+   ],
+   "moments": []
+  },
+  {
+   "persona": "B2: Work is my passion, content",
+   "milestones": [
+    "Ran my own lab for 15 years",
+    "Published the paper I'm proudest of",
+    "Mentored 20 students who now lead their own work",
+    "Gave a talk at a conference in Kyoto",
+    "Married for 20 years"
+   ],
+   "moments": [
+    "Our new grant was funded in March",
+    "Gave a keynote in June",
+    "The first student from my lab became a professor in September",
+    "Anniversary dinner in October"
+   ]
+  },
+  {
+   "persona": "C1: Laid off, between jobs, depressed",
+   "milestones": [
+    "Raised two kids",
+    "Bought our first house",
+    "Built a team from 2 people to 20 before the layoff",
+    "Coached my daughter's soccer team for a season"
+   ],
+   "moments": []
+  },
+  {
+   "persona": "C2: Laid off, between jobs, happy",
+   "milestones": [
+    "Changed careers once already, from teaching to marketing",
+    "Solo trip through Japan",
+    "Took a photo that a magazine printed",
+    "Quit a job that was making me miserable"
+   ],
+   "moments": [
+    "Two months backpacking in Vietnam in spring",
+    "Finished an online coding course in August",
+    "Had a photo in a local gallery show in October"
+   ]
+  },
+  {
+   "persona": "D1: Early retiree, unclear",
+   "milestones": [
+    "Built and sold a company",
+    "Paid off my parents' mortgage",
+    "Married my college sweetheart"
+   ],
+   "moments": [
+    "Get dinner with friends"
+   ]
+  },
+  {
+   "persona": "D2: Early retiree, content",
+   "milestones": [
+    "Retired at 35",
+    "Surfed my first real wave at 33",
+    "Volunteer at a literacy program every week"
+   ],
+   "moments": [
+    "Surf trip to Costa Rica in March",
+    "Started a Spanish class in September",
+    "Taught my 100th literacy session in November"
+   ]
+  },
+  {
+   "persona": "D3: Retired, dissatisfied",
+   "milestones": [
+    "Worked at the same firm for 38 years",
+    "has physical pains because of work stress",
+    "No one to share a life with",
+    "has a dog"
+   ],
+   "moments": [
+    "Meet up with friends occasionally",
+    "Caught a movie"
+   ]
+  },
+  {
+   "persona": "D4: Retired, content",
+   "milestones": [
+    "Raised three kids and now help with five grandkids",
+    "Grew a vegetable garden that feeds the street every summer",
+    "Hiked Machu Picchu at 60",
+    "Married 42 years"
+   ],
+   "moments": [
+    "Our 42nd anniversary in June",
+    "Took the grandkids camping for the first time in August",
+    "Won second prize for tomatoes at the county fair in September"
+   ]
+  },
+  {
+   "persona": "E1: Starting over, divorce",
+   "milestones": [
+    "Raised two kids, mostly on my own the last few years",
+    "Finished my degree at night while working",
+    "Ran my first 10K after the divorce",
+    "Started painting again"
+   ],
+   "moments": [
+    "Painted every Sunday morning since March",
+    "First weekend away on my own in May",
+    "Kids' school play in December"
+   ]
+  },
+  {
+   "persona": "E2: Starting over, new country",
+   "milestones": [
+    "Moved countries for a job I wanted",
+    "Learned to cook my grandmother's recipes from video calls",
+    "Danced at my best friend's wedding in front of 400 people"
+   ],
+   "moments": [
+    "Joined a Bollywood dance class in February",
+    "First hike with a meetup group in April",
+    "Hosted our first dinner for new friends in September"
+   ]
+  },
+  {
+   "persona": "E3: Starting over, death in the family",
+   "milestones": [
+    "Cared for my mother through her last year",
+    "Sang in a choir for 20 years",
+    "Raised a kind kid",
+    "Kept my garden alive this year"
+   ],
+   "moments": [
+    "Spoke at my mother's memorial in March",
+    "Went back to choir in October",
+    "Planted her roses in our garden"
+   ]
+  },
+  {
+   "persona": "E4: Starting over, recovering from illness",
+   "milestones": [
+    "Raised a funny, kind teenager",
+    "Built a career as a nurse",
+    "Finished treatment and rang the bell",
+    "Walked a 5K for my cancer center six months later"
+   ],
+   "moments": [
+    "Rang the bell at my last treatment in April",
+    "Back at work part-time in July",
+    "Weekend at the coast with my family in September",
+    "Took a pottery class with my daughter"
+   ]
+  },
+  {
+   "persona": "F: Hasn't found their thing",
+   "milestones": [
+    "Graduated college",
+    "Got my first job"
+   ],
+   "moments": [
+    "Moved into my own apartment in January",
+    "Went to a concert with coworkers in August"
+   ]
+  }
+ ],
+ "calendarA1": [
+  {
+   "title": "Tahoe ski trip w/ kids",
+   "date": "2026-02-14",
+   "where": "Palisades Tahoe",
+   "days": 4,
+   "online": false,
+   "series": false,
+   "sessions": 0
+  },
+  {
+   "title": "Spring Showcase - Studio 8 Dance",
+   "date": "2026-05-17",
+   "where": "Studio 8 Dance, Oakland",
+   "online": false,
+   "days": 0,
+   "series": false,
+   "sessions": 0
+  },
+  {
+   "title": "Portugal!!",
+   "date": "2026-07-05",
+   "where": "Lisbon",
+   "days": 10,
+   "online": false,
+   "series": false,
+   "sessions": 0
+  },
+  {
+   "title": "Maya's piano recital",
+   "date": "2026-11-08",
+   "where": "Community Music Center",
+   "online": false,
+   "days": 0,
+   "series": false,
+   "sessions": 0
+  },
+  {
+   "title": "Recital rehearsal",
+   "date": "2026-11-07",
+   "where": "Community Music Center",
+   "online": false,
+   "days": 0,
+   "series": false,
+   "sessions": 0
+  },
+  {
+   "title": "Weekly 1:1 w/ Priya",
+   "date": "2026-01-06",
+   "series": true,
+   "sessions": 45,
+   "where": "",
+   "online": false,
+   "days": 0
+  },
+  {
+   "title": "Exec staff meeting",
+   "date": "2026-01-05",
+   "series": true,
+   "sessions": 48,
+   "where": "",
+   "online": false,
+   "days": 0
+  },
+  {
+   "title": "Carpool - soccer",
+   "date": "2026-01-07",
+   "series": true,
+   "sessions": 30,
+   "where": "",
+   "online": false,
+   "days": 0
+  },
+  {
+   "title": "Ben soccer practice",
+   "date": "2026-01-08",
+   "where": "Rec field",
+   "series": true,
+   "sessions": 30,
+   "online": false,
+   "days": 0
+  },
+  {
+   "title": "Dentist - Dr. Lee",
+   "date": "2026-03-03",
+   "where": "",
+   "online": false,
+   "days": 0,
+   "series": false,
+   "sessions": 0
+  },
+  {
+   "title": "Webinar: Q2 planning best practices (Zoom)",
+   "date": "2026-04-22",
+   "where": "https://zoom.us/j/123",
+   "online": true,
+   "days": 0,
+   "series": false,
+   "sessions": 0
+  },
+  {
+   "title": "Q3 roadmap review",
+   "date": "2026-06-10",
+   "where": "",
+   "online": false,
+   "days": 0,
+   "series": false,
+   "sessions": 0
+  },
+  {
+   "title": "Back to school night",
+   "date": "2026-09-02",
+   "where": "Lincoln Elementary",
+   "online": false,
+   "days": 0,
+   "series": false,
+   "sessions": 0
+  },
+  {
+   "title": "Car service",
+   "date": "2026-10-15",
+   "where": "",
+   "online": false,
+   "days": 0,
+   "series": false,
+   "sessions": 0
+  },
+  {
+   "title": "Dance class",
+   "date": "2026-01-09",
+   "where": "Studio 8 Dance",
+   "series": true,
+   "sessions": 40,
+   "online": false,
+   "days": 0
+  }
+ ]
+}

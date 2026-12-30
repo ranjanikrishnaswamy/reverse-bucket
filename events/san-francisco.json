@@ -1,6 +1,6 @@
 {
   "city": "San Francisco, California, USA",
-  "updated": "Tue, Dec 29",
+  "updated": "Wed, Dec 30",
   "events": [
     {
       "id": "2026-05-16-feel-the-beat-sfmoma",
@@ -26,9 +26,9 @@
     {
       "id": "2026-08-01-treasures-of-the-pharaohs",
       "title": "Treasures of the Pharaohs at the de Young",
-      "when": "Through Jan 31, 2027, Tue to Sun 9:30 am to 5:15 pm, timed entry, closed Mondays",
+      "when": "Through Jan 31, 2027, Tue to Sun 9:30 am to 5:15 pm (closes 4 pm Dec 31), closed Mondays",
       "where": "de Young Museum, Golden Gate Park, San Francisco",
-      "url": "https://www.timeout.com/usa/news/the-incredible-treasures-of-the-pharaohs-show-is-only-visiting-two-u-s-citiesand-you-can-see-it-in-san-francisco-right-now-081526",
+      "url": "https://www.famsf.org/exhibitions/treasures-pharaohs",
       "start": "2026-08-01T09:30:00-07:00",
       "end": "2027-01-31T17:15:00-08:00",
       "kind": "museum",
@@ -37,7 +37,7 @@
         "travel"
       ],
       "cost": "paid",
-      "price": "$25 to $40, timed entry",
+      "price": "Adults $42, seniors $39, students $33, youth $27",
       "time": "afternoon",
       "social": "solo",
       "area": "Golden Gate Park, San Francisco",
@@ -85,7 +85,7 @@
     {
       "id": "2026-11-25-sugar-castle-westin-st-francis",
       "title": "The 12 foot Sugar Castle at the Westin St. Francis",
-      "when": "Through Sat, Jan 2, daily 10 am to 8 pm",
+      "when": "Through Sat, Jan 2, on display daily in the hotel lobby",
       "where": "The Westin St. Francis lobby, 335 Powell St, Union Square",
       "url": "https://sf.funcheap.com/san-franciscos-iconic-12-ft-tall-sugar-castle-final-day/",
       "start": "2026-11-25T10:00:00-08:00",
@@ -124,7 +124,7 @@
     {
       "id": "2026-12-11-circus-bella-bravura",
       "title": "Circus Bella: Bravura, a holiday circus under the Big Top",
-      "when": "Through Jan 3, 2027; Sat Dec 26 and Sun Dec 27 at 1 and 4 pm, Mon Dec 28 at 1 pm, Tue Dec 29 at 4 pm, see site for more",
+      "when": "Through Jan 3, 2027; remaining shows Wed Dec 30 at 4 pm, Thu Dec 31 at 1 pm, Sat Jan 2 and Sun Jan 3 at 1 and 4 pm",
       "where": "Big Top at The Crossing at East Cut, East Cut, San Francisco",
       "url": "https://secretsanfrancisco.com/circus-bella-holiday-perforances-december-sf/",
       "start": "2026-12-11T13:00:00-08:00",
@@ -160,100 +160,6 @@
       "social": "social",
       "area": "SoMa",
       "venue": "Salesforce Park"
-    },
-    {
-      "id": "2026-12-29-presidio-ranger-campfire-talk",
-      "title": "Park Ranger Campfire Talk at Presidio Tunnel Tops",
-      "when": "Tue, Dec 29, 3 to 3:30 pm",
-      "where": "Campfire Circle, Presidio Tunnel Tops, Presidio",
-      "url": "https://presidio.gov/explore/events/park-ranger-campfire-talks-2/2026-12-29/",
-      "start": "2026-12-29T15:00:00-08:00",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors",
-        "travel"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Presidio, San Francisco",
-      "venue": "Presidio Tunnel Tops"
-    },
-    {
-      "id": "2026-12-29-noe-valley-night-market",
-      "title": "Noe Valley Night Market",
-      "when": "Tue, Dec 29, 5 to 8 pm",
-      "where": "Noe Valley Town Square, Noe Valley",
-      "url": "https://sf.funcheap.com/event-series/noe-valley-monthly-night-market/",
-      "start": "2026-12-29T17:00:00-08:00",
-      "kind": "food",
-      "tags": [
-        "food and dining"
-      ],
-      "cost": "free",
-      "price": "Free entry",
-      "time": "evening",
-      "social": "social",
-      "area": "Noe Valley, San Francisco",
-      "venue": "Noe Valley Town Square"
-    },
-    {
-      "id": "2026-12-30-japanese-tea-garden-free-hour",
-      "title": "Free admission hour at the Japanese Tea Garden",
-      "when": "Wed, Dec 30, 9 to 10 am",
-      "where": "Japanese Tea Garden, 75 Hagiwara Tea Garden Dr, Golden Gate Park",
-      "url": "https://sf.funcheap.com/japanese-tea-gardens-free-admission-hour-golden-gate-park-480/",
-      "start": "2026-12-30T09:00:00-08:00",
-      "kind": "gardening",
-      "tags": [
-        "gardening",
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free 9 to 10 am; $12 to $16 after",
-      "time": "morning",
-      "social": "solo",
-      "area": "Golden Gate Park",
-      "venue": "Japanese Tea Garden"
-    },
-    {
-      "id": "2026-12-30-ybca-free-admission-day",
-      "title": "Free admission Wednesday at Yerba Buena Center for the Arts",
-      "when": "Wed, Dec 30, 11 am to 5 pm",
-      "where": "Yerba Buena Center for the Arts, 701 Mission St, SoMa, San Francisco",
-      "url": "https://sf.funcheap.com/free-admission-day-at-yerba-buena-center-for-the-arts-ybca-168/",
-      "start": "2026-12-30T11:00:00-08:00",
-      "kind": "museum",
-      "tags": [
-        "museums and art"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "solo",
-      "area": "SoMa, San Francisco",
-      "venue": "Yerba Buena Center for the Arts"
-    },
-    {
-      "id": "2026-12-31-city-guides-walking-tours",
-      "title": "Free guided walking tours over New Year's weekend (49 tours)",
-      "when": "Dec 31 to Jan 3, tours from 9:30 am",
-      "where": "Meeting points all over San Francisco",
-      "url": "https://sf.funcheap.com/new-years-2027-sfs-free-guided-walking-tour-weekend-49-tours/",
-      "start": "2026-12-31T09:30:00-08:00",
-      "end": "2027-01-03T15:00:00-08:00",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors",
-        "travel"
-      ],
-      "cost": "free",
-      "price": "Free, donations welcome",
-      "time": "morning",
-      "social": "social",
-      "area": "Citywide",
-      "venue": "SF City Guides"
     },
     {
       "id": "2026-12-31-nye-meditative-celebration",
@@ -386,42 +292,6 @@
       "venue": "Union Square Park"
     },
     {
-      "id": "2027-01-01-north-beach-first-fridays-art-crawl",
-      "title": "North Beach First Fridays art crawl",
-      "when": "Fri, Jan 1, 5 to 9 pm",
-      "where": "Galleries and bars across North Beach, San Francisco",
-      "url": "https://sf.funcheap.com/north-beach-first-fridays-art-crawl-sf-142/",
-      "start": "2027-01-01T17:00:00-08:00",
-      "kind": "museum",
-      "tags": [
-        "museums and art"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "North Beach, San Francisco",
-      "venue": "North Beach galleries"
-    },
-    {
-      "id": "2027-01-01-crazy-funny-asians-comedy",
-      "title": "Crazy Funny Asians Friday night comedy showcase",
-      "when": "Fri, Jan 1, 7 pm and 9 pm shows",
-      "where": "Secret comedy club location, San Francisco",
-      "url": "https://sf.funcheap.com/sfs-hellasecret-crazy-funny-asians-friday-night-comedy-showcase-7p-9p-88/",
-      "start": "2027-01-01T19:00:00-08:00",
-      "kind": "comedy",
-      "tags": [
-        "comedy"
-      ],
-      "cost": "free",
-      "price": "Free with RSVP, $15 to $20 without",
-      "time": "evening",
-      "social": "social",
-      "area": "San Francisco",
-      "venue": "HellaSecret comedy club"
-    },
-    {
       "id": "2027-01-02-ferry-plaza-saturday-market",
       "title": "Ferry Plaza Farmers Market, Saturday market",
       "when": "Sat, Jan 2, 8 am to 2 pm",
@@ -445,7 +315,7 @@
       "title": "Free Saturday at the Legion of Honor for Bay Area residents",
       "when": "Sat, Jan 2, 9:30 am to 5:15 pm (timed tickets, permanent galleries)",
       "where": "Legion of Honor, Lincoln Park",
-      "url": "https://sf.funcheap.com/free-legion-of-honor-museum-day-for-bay-area-residents-every-saturday-349/",
+      "url": "https://sf.funcheap.com/?p=1645455",
       "start": "2027-01-02T09:30:00-08:00",
       "kind": "museum",
       "tags": [
@@ -457,6 +327,25 @@
       "social": "solo",
       "area": "Lincoln Park",
       "venue": "Legion of Honor"
+    },
+    {
+      "id": "2027-01-02-fort-point-history-talk",
+      "title": "Fort Point history talks beneath the Golden Gate Bridge",
+      "when": "Sat, Jan 2, 15 minute talks at 11:30 am, 1:30 pm and 2:30 pm",
+      "where": "Fort Point, 201 Marine Dr, Presidio, San Francisco",
+      "url": "https://presidio.gov/explore/events/fort-point-history-2-2/2027-01-02/",
+      "start": "2027-01-02T11:30:00-08:00",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors",
+        "travel"
+      ],
+      "cost": "free",
+      "price": "Free, no registration",
+      "time": "morning",
+      "social": "social",
+      "area": "Presidio, San Francisco",
+      "venue": "Fort Point National Historic Site"
     },
     {
       "id": "2027-01-02-nike-missile-site-open-house",
@@ -477,47 +366,11 @@
       "venue": "Nike Missile Site SF-88"
     },
     {
-      "id": "2027-01-02-youth-guzheng-concert",
-      "title": "Strings of Tomorrow: free youth guzheng concert",
-      "when": "Sat, Jan 2, 2 to 4 pm",
-      "where": "Great Star Theater, Chinatown",
-      "url": "https://sf.funcheap.com/strings-tomorrow-free-youth-guzheng-concert-great-star-theater-sf/",
-      "start": "2027-01-02T14:00:00-08:00",
-      "kind": "music",
-      "tags": [
-        "live music"
-      ],
-      "cost": "free",
-      "price": "Free with RSVP",
-      "time": "afternoon",
-      "social": "solo",
-      "area": "Chinatown",
-      "venue": "Great Star Theater"
-    },
-    {
-      "id": "2027-01-02-nye-do-over-bootie-mashup",
-      "title": "NYE Do-Over: Bootie Mashup dance party",
-      "when": "Sat, Jan 2, 9 pm to 2 am",
-      "where": "The Cat Club, SoMa",
-      "url": "https://sf.funcheap.com/nye-doover-bootie-mashup/",
-      "start": "2027-01-02T21:00:00-08:00",
-      "kind": "dance",
-      "tags": [
-        "dance"
-      ],
-      "cost": "paid",
-      "price": "$10 advance",
-      "time": "evening",
-      "social": "social",
-      "area": "SoMa",
-      "venue": "The Cat Club"
-    },
-    {
       "id": "2027-01-03-dse-new-year-5k",
       "title": "DSE New Year 5K and kids half mile run",
       "when": "Sun, Jan 3, 9 am (check-in 8:15 to 8:45 am; kids half mile about 9:45 am)",
       "where": "Polo Field, Golden Gate Park",
-      "url": "https://sf.funcheap.com/2027-year-5k-race-kids-halfmile-run-golden-gate-park/",
+      "url": "https://www.active.com/san-francisco-ca/running/distance-running-races/polo-field-5k-and-kids-race-jan-2027",
       "start": "2027-01-03T09:00:00-08:00",
       "kind": "running",
       "tags": [
@@ -525,7 +378,7 @@
         "fitness"
       ],
       "cost": "paid",
-      "price": "$10 adults, $3 teens, under 13 free",
+      "price": "Adults $10, teens $3, under 13 free",
       "time": "morning",
       "social": "social",
       "area": "Golden Gate Park",
@@ -536,7 +389,7 @@
       "title": "Lower Nob Hill weekly cleanup with free lunch for volunteers",
       "when": "Sun, Jan 3, 9:45 to 11 am",
       "where": "Outside Another Cafe, 1191 Pine St, Lower Nob Hill",
-      "url": "https://sf.funcheap.com/lower-nob-hill-weekly-cleanup-w-free-lunch-for-volunteers-sf-14/",
+      "url": "https://sf.funcheap.com/?p=1642141",
       "start": "2027-01-03T09:45:00-08:00",
       "kind": "volunteering",
       "tags": [
@@ -548,24 +401,6 @@
       "social": "social",
       "area": "Lower Nob Hill",
       "venue": "Another Cafe"
-    },
-    {
-      "id": "2027-01-03-sunday-reset-bodhi-meditation",
-      "title": "Sunday Reset: a half day of meditation with free vegetarian lunch",
-      "when": "Sun, Jan 3, 10 am to 12:30 pm",
-      "where": "Bodhi Meditation San Francisco, 327 Divisadero St, Lower Haight",
-      "url": "https://sf.funcheap.com/sunday-reset-halfday-meditation-renewal/",
-      "start": "2027-01-03T10:00:00-08:00",
-      "kind": "meditation",
-      "tags": [
-        "meditation"
-      ],
-      "cost": "free",
-      "price": "Free, RSVP required",
-      "time": "morning",
-      "social": "solo",
-      "area": "Lower Haight",
-      "venue": "Bodhi Meditation San Francisco"
     },
     {
       "id": "2027-01-03-asian-art-museum-free-first-sunday",
@@ -586,11 +421,29 @@
       "venue": "Asian Art Museum"
     },
     {
+      "id": "2027-01-03-sunday-reset-bodhi-meditation",
+      "title": "Sunday Reset: a half day of meditation with free vegetarian lunch",
+      "when": "Sun, Jan 3, 10 am to 12:30 pm",
+      "where": "Bodhi Meditation San Francisco, 327 Divisadero St, Lower Haight",
+      "url": "https://sf.funcheap.com/sunday-reset-halfday-meditation-renewal/",
+      "start": "2027-01-03T10:00:00-08:00",
+      "kind": "meditation",
+      "tags": [
+        "meditation"
+      ],
+      "cost": "free",
+      "price": "Free, RSVP required",
+      "time": "morning",
+      "social": "solo",
+      "area": "Lower Haight",
+      "venue": "Bodhi Meditation San Francisco"
+    },
+    {
       "id": "2027-01-03-cuban-rumba-jam-la-pena",
       "title": "Cuban rumba jam: play, sing and dance",
       "when": "Sun, Jan 3, 3 to 5 pm",
       "where": "La Peña Cultural Center, 3105 Shattuck Ave, Berkeley",
-      "url": "https://sf.funcheap.com/cuban-rumba-jam-play-sing-dance-enjoy-berkeley-116/",
+      "url": "https://sf.funcheap.com/?p=1641022",
       "start": "2027-01-03T15:00:00-08:00",
       "kind": "dance",
       "tags": [
@@ -606,29 +459,11 @@
       "venue": "La Peña Cultural Center"
     },
     {
-      "id": "2027-01-04-town-biz-comedy-oakland",
-      "title": "Town Biz comedy night with HellaFunny",
-      "when": "Mon, Jan 4, 7 to 9 pm",
-      "where": "Mesa Maguey, Temescal, Oakland",
-      "url": "https://sf.funcheap.com/oaklands-free-town-biz-comedy-night-w-hellafunny-mon-tue-100/",
-      "start": "2027-01-04T19:00:00-08:00",
-      "kind": "comedy",
-      "tags": [
-        "comedy"
-      ],
-      "cost": "free",
-      "price": "Free with RSVP",
-      "time": "evening",
-      "social": "social",
-      "area": "Oakland",
-      "venue": "Mesa Maguey"
-    },
-    {
       "id": "2027-01-04-motown-on-mondays",
       "title": "Motown on Mondays DJ dance night",
       "when": "Mon, Jan 4, 7 pm to 2 am",
       "where": "Madrone Art Bar, NoPa",
-      "url": "https://sf.funcheap.com/motown-on-mondays-dj-night-madrone-art-bar-295/",
+      "url": "https://sf.funcheap.com/?p=1610918",
       "start": "2027-01-04T19:00:00-08:00",
       "kind": "dance",
       "tags": [
@@ -641,6 +476,24 @@
       "social": "social",
       "area": "NoPa",
       "venue": "Madrone Art Bar"
+    },
+    {
+      "id": "2027-01-04-town-biz-comedy-oakland",
+      "title": "Town Biz comedy night with HellaFunny",
+      "when": "Mon, Jan 4, 7 to 9 pm",
+      "where": "Mesa Maguey, Temescal, Oakland",
+      "url": "https://sf.funcheap.com/?p=1633408",
+      "start": "2027-01-04T19:00:00-08:00",
+      "kind": "comedy",
+      "tags": [
+        "comedy"
+      ],
+      "cost": "free",
+      "price": "Free with RSVP",
+      "time": "evening",
+      "social": "social",
+      "area": "Oakland",
+      "venue": "Mesa Maguey"
     },
     {
       "id": "2027-01-05-de-young-free-first-tuesday",
@@ -715,6 +568,155 @@
       "social": "social",
       "area": "San Francisco",
       "venue": "KALW"
+    },
+    {
+      "id": "2027-01-06-japanese-tea-garden-free-hour",
+      "title": "Free admission hour at the Japanese Tea Garden",
+      "when": "Wed, Jan 6, 9 to 10 am",
+      "where": "Japanese Tea Garden, 75 Hagiwara Tea Garden Dr, Golden Gate Park",
+      "url": "https://sf.funcheap.com/japanese-tea-gardens-free-admission-hour-golden-gate-park-481/",
+      "start": "2027-01-06T09:00:00-08:00",
+      "kind": "gardening",
+      "tags": [
+        "gardening",
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "price": "Free 9 to 10 am; $12 to $16 after",
+      "time": "morning",
+      "social": "solo",
+      "area": "Golden Gate Park",
+      "venue": "Japanese Tea Garden"
+    },
+    {
+      "id": "2027-01-06-glbt-history-museum-free-first-wednesday",
+      "title": "Free First Wednesday at the GLBT Historical Society Museum",
+      "when": "Wed, Jan 6, 11 am to 5 pm (closed 1 to 1:30 pm)",
+      "where": "GLBT Historical Society Museum, 4127 18th St, Castro, San Francisco",
+      "url": "https://sf.funcheap.com/sfs-glbt-history-museum-free-first-wednesday-50/",
+      "start": "2027-01-06T11:00:00-08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free, first come first served",
+      "time": "afternoon",
+      "social": "solo",
+      "area": "Castro, San Francisco",
+      "venue": "GLBT Historical Society Museum"
+    },
+    {
+      "id": "2027-01-06-ybca-free-admission-day",
+      "title": "Free admission Wednesday at Yerba Buena Center for the Arts",
+      "when": "Wed, Jan 6, 11 am to 5 pm",
+      "where": "Yerba Buena Center for the Arts, 701 Mission St, SoMa, San Francisco",
+      "url": "https://sf.funcheap.com/free-admission-day-at-yerba-buena-center-for-the-arts-ybca-169/",
+      "start": "2027-01-06T11:00:00-08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "solo",
+      "area": "SoMa, San Francisco",
+      "venue": "Yerba Buena Center for the Arts"
+    },
+    {
+      "id": "2027-01-06-identity-maps-art-workshop",
+      "title": "Free art workshop: Identity Maps at YBCA",
+      "when": "Wed, Jan 6, 2 to 4 pm",
+      "where": "Yerba Buena Center for the Arts, 701 Mission St, SoMa, San Francisco",
+      "url": "https://sf.funcheap.com/free-art-workshop-identity-maps/",
+      "start": "2027-01-06T14:00:00-08:00",
+      "kind": "crafts",
+      "tags": [
+        "crafts and making",
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "social",
+      "area": "SoMa, San Francisco",
+      "venue": "Yerba Buena Center for the Arts"
+    },
+    {
+      "id": "2027-01-06-presidio-ranger-campfire-talk",
+      "title": "Park Ranger Campfire Talk at Presidio Tunnel Tops",
+      "when": "Wed, Jan 6, 3 to 3:30 pm",
+      "where": "Campfire Circle, Presidio Tunnel Tops, near the Presidio Visitor Center",
+      "url": "https://presidio.gov/explore/events/park-ranger-campfire-talks-2/2027-01-06/",
+      "start": "2027-01-06T15:00:00-08:00",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors",
+        "travel"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Presidio, San Francisco",
+      "venue": "Presidio Tunnel Tops"
+    },
+    {
+      "id": "2027-01-06-mutants-concert-1970s-photo-exhibit",
+      "title": "Free Mutants concert and 1970s Bay Area music photo exhibit opening",
+      "when": "Wed, Jan 6, 5:30 to 6:15 pm, exhibit opening follows on the 4th floor",
+      "where": "Koret Auditorium, SF Main Library, 100 Larkin St, Civic Center",
+      "url": "https://sf.funcheap.com/free-mutants-concert-1970s-bay-area-photo-exhibit-sf-main-library/",
+      "start": "2027-01-06T17:30:00-08:00",
+      "kind": "photography",
+      "tags": [
+        "photography",
+        "live music"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "Civic Center, San Francisco",
+      "venue": "San Francisco Main Library"
+    },
+    {
+      "id": "2027-01-06-drink-and-draw-the-knockout",
+      "title": "Drink and Draw art night with raffle at The Knockout",
+      "when": "Wed, Jan 6, 6:30 to 9 pm",
+      "where": "The Knockout, 3223 Mission St, Mission, San Francisco",
+      "url": "https://sf.funcheap.com/drink-draw-art-event-raffle-the-knockout-149/",
+      "start": "2027-01-06T18:30:00-08:00",
+      "kind": "crafts",
+      "tags": [
+        "crafts and making",
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "Mission, San Francisco",
+      "venue": "The Knockout"
+    },
+    {
+      "id": "2027-01-06-intro-self-defense-class",
+      "title": "Intro to personal safety and self defense class",
+      "when": "Wed, Jan 6, 6:30 to 7:30 pm (RSVP required, location sent after RSVP)",
+      "where": "San Francisco, location sent after RSVP",
+      "url": "https://sf.funcheap.com/intro-to-personal-safety-self-defense-class-sf-104/",
+      "start": "2027-01-06T18:30:00-08:00",
+      "kind": "fitness",
+      "tags": [
+        "fitness"
+      ],
+      "cost": "free",
+      "price": "Free with RSVP",
+      "time": "evening",
+      "social": "social",
+      "area": "San Francisco",
+      "venue": "Location sent after RSVP"
     }
   ]
 }

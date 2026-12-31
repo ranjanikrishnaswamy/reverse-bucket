@@ -1,6 +1,6 @@
 {
   "city": "San Francisco, California, USA",
-  "updated": "Wed, Dec 30",
+  "updated": "Thu, Dec 31",
   "events": [
     {
       "id": "2026-05-16-feel-the-beat-sfmoma",
@@ -83,26 +83,6 @@
       "venue": "Conservatory of Flowers"
     },
     {
-      "id": "2026-11-25-sugar-castle-westin-st-francis",
-      "title": "The 12 foot Sugar Castle at the Westin St. Francis",
-      "when": "Through Sat, Jan 2, on display daily in the hotel lobby",
-      "where": "The Westin St. Francis lobby, 335 Powell St, Union Square",
-      "url": "https://sf.funcheap.com/san-franciscos-iconic-12-ft-tall-sugar-castle-final-day/",
-      "start": "2026-11-25T10:00:00-08:00",
-      "end": "2027-01-02T20:00:00-08:00",
-      "kind": "other",
-      "tags": [
-        "crafts and making",
-        "food and dining"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "solo",
-      "area": "Union Square",
-      "venue": "The Westin St. Francis"
-    },
-    {
       "id": "2026-12-10-death-of-meyerhold",
       "title": "The Death of Meyerhold at Shotgun Players",
       "when": "Through Jan 24, 2027 (extended); see site for showtimes",
@@ -124,7 +104,7 @@
     {
       "id": "2026-12-11-circus-bella-bravura",
       "title": "Circus Bella: Bravura, a holiday circus under the Big Top",
-      "when": "Through Jan 3, 2027; remaining shows Wed Dec 30 at 4 pm, Thu Dec 31 at 1 pm, Sat Jan 2 and Sun Jan 3 at 1 and 4 pm",
+      "when": "Through Jan 3, 2027; remaining shows Thu Dec 31 at 1 pm, Sat Jan 2 and Sun Jan 3 at 1 and 4 pm",
       "where": "Big Top at The Crossing at East Cut, East Cut, San Francisco",
       "url": "https://secretsanfrancisco.com/circus-bella-holiday-perforances-december-sf/",
       "start": "2026-12-11T13:00:00-08:00",
@@ -135,49 +115,11 @@
         "live music"
       ],
       "cost": "paid",
-      "price": "Ticketed, see site",
+      "price": "$55 to $80",
       "time": "afternoon",
       "social": "social",
       "area": "East Cut, San Francisco",
       "venue": "The Crossing at East Cut"
-    },
-    {
-      "id": "2026-12-26-sf-history-puzzle-hunt-salesforce-park",
-      "title": "SF History Puzzle Hunt at rooftop Salesforce Park",
-      "when": "Sat, Dec 26 to Wed, Dec 30 (kickoff Dec 26, 11:30 am; wrap-up Dec 30, 4 pm)",
-      "where": "Salesforce Park, 425 Mission St, SoMa",
-      "url": "https://sf.funcheap.com/free-sf-history-puzzle-hunt-rooftop-salesforce-park-dec-2630/",
-      "start": "2026-12-26T11:30:00-08:00",
-      "end": "2026-12-30T16:00:00-08:00",
-      "kind": "other",
-      "tags": [
-        "books and reading",
-        "travel"
-      ],
-      "cost": "free",
-      "price": "Free, sign-up required",
-      "time": "morning",
-      "social": "social",
-      "area": "SoMa",
-      "venue": "Salesforce Park"
-    },
-    {
-      "id": "2026-12-31-nye-meditative-celebration",
-      "title": "New Year's Eve meditative celebration at Brahma Kumaris",
-      "when": "Thu, Dec 31, 6:30 to 8:30 pm",
-      "where": "Brahma Kumaris Meditation Center, 401 Baker St, NoPa, San Francisco",
-      "url": "https://sf.funcheap.com/years-eve-meditative-celebration-sf/",
-      "start": "2026-12-31T18:30:00-08:00",
-      "kind": "meditation",
-      "tags": [
-        "meditation"
-      ],
-      "cost": "free",
-      "price": "Free, registration required, donations welcome",
-      "time": "evening",
-      "social": "solo",
-      "area": "NoPa, San Francisco",
-      "venue": "Brahma Kumaris Meditation Center"
     },
     {
       "id": "2026-12-31-sf-chamber-orchestra-nye-berkeley",
@@ -198,25 +140,6 @@
       "venue": "First Congregational Church of Berkeley"
     },
     {
-      "id": "2026-12-31-sober-nye-party-dharma-collective",
-      "title": "Sober New Year's Eve party at the SF Dharma Collective",
-      "when": "Thu, Dec 31, 8 pm to 12:30 am",
-      "where": "San Francisco Dharma Collective, 2929 24th St, Mission, San Francisco",
-      "url": "https://sf.funcheap.com/sober-years-eve-party-2027-sf/",
-      "start": "2026-12-31T20:00:00-08:00",
-      "kind": "dance",
-      "tags": [
-        "dance",
-        "meditation"
-      ],
-      "cost": "free",
-      "price": "Free, donations welcome",
-      "time": "evening",
-      "social": "social",
-      "area": "Mission, San Francisco",
-      "venue": "San Francisco Dharma Collective"
-    },
-    {
       "id": "2026-12-31-very-purple-nye-vogue",
       "title": "A Very Purple NYE: Purple Rain and Sign O' The Times double feature",
       "when": "Thu, Dec 31, doors 9 pm, Purple Rain 10 pm, midnight toast",
@@ -229,7 +152,7 @@
         "live music"
       ],
       "cost": "paid",
-      "price": "$25",
+      "price": "Ticketed, see site",
       "time": "evening",
       "social": "social",
       "area": "Presidio Heights, San Francisco",
@@ -478,22 +401,22 @@
       "venue": "Madrone Art Bar"
     },
     {
-      "id": "2027-01-04-town-biz-comedy-oakland",
-      "title": "Town Biz comedy night with HellaFunny",
+      "id": "2027-01-04-berkeley-sacred-harp-singing",
+      "title": "Weekly Berkeley Sacred Harp Singing, beginners welcome",
       "when": "Mon, Jan 4, 7 to 9 pm",
-      "where": "Mesa Maguey, Temescal, Oakland",
-      "url": "https://sf.funcheap.com/?p=1633408",
+      "where": "Good Shepherd Episcopal Church, 1823 Ninth St, West Berkeley",
+      "url": "https://www.meetup.com/bay-area-sacred-harp/events/317843952/",
       "start": "2027-01-04T19:00:00-08:00",
-      "kind": "comedy",
+      "kind": "singing",
       "tags": [
-        "comedy"
+        "singing"
       ],
       "cost": "free",
-      "price": "Free with RSVP",
+      "price": "Free (no fee listed)",
       "time": "evening",
       "social": "social",
-      "area": "Oakland",
-      "venue": "Mesa Maguey"
+      "area": "West Berkeley",
+      "venue": "Good Shepherd Episcopal Church"
     },
     {
       "id": "2027-01-05-de-young-free-first-tuesday",
@@ -533,29 +456,10 @@
       "venue": "Conservatory of Flowers"
     },
     {
-      "id": "2027-01-05-cartoon-art-museum-pay-what-you-wish",
-      "title": "Pay what you wish day at the Cartoon Art Museum",
-      "when": "Tue, Jan 5, 11 am to 5 pm",
-      "where": "Cartoon Art Museum, Fisherman's Wharf",
-      "url": "https://sf.funcheap.com/sfs-cartoon-art-museums-pay-what-you-wish-day-first-tuesdays-34/",
-      "start": "2027-01-05T11:00:00-08:00",
-      "kind": "museum",
-      "tags": [
-        "museums and art",
-        "books and reading"
-      ],
-      "cost": "free",
-      "price": "Pay what you wish",
-      "time": "morning",
-      "social": "solo",
-      "area": "Fisherman's Wharf",
-      "venue": "Cartoon Art Museum"
-    },
-    {
       "id": "2027-01-05-cigarette-surfboard-screening",
       "title": "The Cigarette Surfboard: free screening and director Q and A",
       "when": "Tue, Jan 5, 6:30 to 8:30 pm",
-      "where": "KALW, San Francisco",
+      "where": "KALW, 220 Montgomery St, San Francisco",
       "url": "https://sf.funcheap.com/cigarette-surfboard-screening-director-qa/",
       "start": "2027-01-05T18:30:00-08:00",
       "kind": "film",
@@ -563,7 +467,7 @@
         "film"
       ],
       "cost": "free",
-      "price": "Free",
+      "price": "Free with RSVP; suggested $10 to $20 donation",
       "time": "evening",
       "social": "social",
       "area": "San Francisco",
@@ -682,6 +586,25 @@
       "venue": "San Francisco Main Library"
     },
     {
+      "id": "2027-01-06-glue-stick-social-phantom",
+      "title": "Glue Stick Social: junk journaling and a silent Phantom of the Opera (1925) screening",
+      "when": "Wed, Jan 6, 6 to 8 pm",
+      "where": "Spire The Church, 825 Athens Ave, West Oakland",
+      "url": "https://sf.funcheap.com/glue-stick-social-phantom-opera-1925-silent-film-junk-journaling-night/",
+      "start": "2027-01-06T18:00:00-08:00",
+      "kind": "crafts",
+      "tags": [
+        "crafts and making",
+        "film"
+      ],
+      "cost": "free",
+      "price": "Free, donations welcome (18+)",
+      "time": "evening",
+      "social": "social",
+      "area": "West Oakland",
+      "venue": "Spire The Church"
+    },
+    {
       "id": "2027-01-06-drink-and-draw-the-knockout",
       "title": "Drink and Draw art night with raffle at The Knockout",
       "when": "Wed, Jan 6, 6:30 to 9 pm",
@@ -717,6 +640,119 @@
       "social": "social",
       "area": "San Francisco",
       "venue": "Location sent after RSVP"
+    },
+    {
+      "id": "2027-01-06-oakland-symphony-chorus-open-rehearsal",
+      "title": "Oakland Symphony Chorus open rehearsal night, no audition needed",
+      "when": "Wed, Jan 6, 7:15 to 9:45 pm",
+      "where": "Finnish Hall, 1970 Chestnut St, Berkeley",
+      "url": "https://www.oaklandsymphony.org/chorus/open-rehearsal/",
+      "start": "2027-01-06T19:15:00-08:00",
+      "kind": "singing",
+      "tags": [
+        "singing"
+      ],
+      "cost": "free",
+      "price": "Free (no fee listed)",
+      "time": "evening",
+      "social": "social",
+      "area": "Berkeley",
+      "venue": "Finnish Hall"
+    },
+    {
+      "id": "2027-01-07-bampfa-free-first-thursday",
+      "title": "Free First Thursday at the Berkeley Art Museum and Pacific Film Archive",
+      "when": "Thu, Jan 7, 11 am to 7 pm",
+      "where": "BAMPFA, 2155 Center St, Downtown Berkeley",
+      "url": "https://sf.funcheap.com/free-first-thursdays-at-berkeley-art-museum-61/",
+      "start": "2027-01-07T11:00:00-08:00",
+      "kind": "museum",
+      "tags": [
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free gallery admission (films excluded)",
+      "time": "morning",
+      "social": "solo",
+      "area": "Downtown Berkeley",
+      "venue": "Berkeley Art Museum and Pacific Film Archive"
+    },
+    {
+      "id": "2027-01-07-museum-craft-design-free-thursday",
+      "title": "Free First Thursday at the Museum of Craft and Design",
+      "when": "Thu, Jan 7, noon to 5 pm",
+      "where": "Museum of Craft and Design, 2569 Third St, Dogpatch, SF",
+      "url": "https://sfmcd.org/visit/",
+      "start": "2027-01-07T12:00:00-08:00",
+      "kind": "crafts",
+      "tags": [
+        "crafts and making",
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "solo",
+      "area": "Dogpatch",
+      "venue": "Museum of Craft and Design"
+    },
+    {
+      "id": "2027-01-07-sfmoma-new-year-reset",
+      "title": "New Year Reset at SFMOMA: gallery sketching, guided meditation, awe walk and book swap",
+      "when": "Thu, Jan 7, 5 to 8 pm",
+      "where": "SFMOMA, 151 Third St, SoMa, SF",
+      "url": "https://www.sfmoma.org/event/new-year-reset-gallery-drawing-meditation-awe-walk-book-swap/",
+      "start": "2027-01-07T17:00:00-08:00",
+      "kind": "meditation",
+      "tags": [
+        "meditation",
+        "museums and art",
+        "books and reading"
+      ],
+      "cost": "paid",
+      "price": "Included with museum admission",
+      "time": "evening",
+      "social": "social",
+      "area": "SoMa",
+      "venue": "SFMOMA"
+    },
+    {
+      "id": "2027-01-07-downtown-first-thursdays-ruby-ibarra",
+      "title": "Downtown First Thursdays street party with Ruby Ibarra live",
+      "when": "Thu, Jan 7, 5 to 10 pm (Ruby Ibarra 8 pm)",
+      "where": "2nd St and Natoma St, Financial District, SF",
+      "url": "https://sf.funcheap.com/sfs-downtown-thursdays-free-monthly-street-party-ruby-ibarra-january-2027/",
+      "start": "2027-01-07T17:00:00-08:00",
+      "kind": "music",
+      "tags": [
+        "live music",
+        "dance"
+      ],
+      "cost": "free",
+      "price": "Free with RSVP",
+      "time": "evening",
+      "social": "social",
+      "area": "Financial District",
+      "venue": "2nd Street and Natoma Street"
+    },
+    {
+      "id": "2027-01-07-bird-beckett-poets-open-mic",
+      "title": "Poetry night with featured readers Dan Katz and David Booth, plus open mic",
+      "when": "Thu, Jan 7, 7 to 9 pm",
+      "where": "Bird and Beckett Books and Records, 653 Chenery St, Glen Park, SF",
+      "url": "https://birdbeckett.com/event/poets-open-mic_2027-01-07/",
+      "start": "2027-01-07T19:00:00-08:00",
+      "kind": "books",
+      "tags": [
+        "books and reading",
+        "writing"
+      ],
+      "cost": "free",
+      "price": "Free, donations welcome",
+      "time": "evening",
+      "social": "social",
+      "area": "Glen Park",
+      "venue": "Bird and Beckett Books and Records"
     }
   ]
 }

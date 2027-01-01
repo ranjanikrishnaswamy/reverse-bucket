@@ -1,6 +1,6 @@
 {
   "city": "San Francisco, California, USA",
-  "updated": "Thu, Dec 31",
+  "updated": "Fri, Jan 1",
   "events": [
     {
       "id": "2026-05-16-feel-the-beat-sfmoma",
@@ -122,62 +122,6 @@
       "venue": "The Crossing at East Cut"
     },
     {
-      "id": "2026-12-31-sf-chamber-orchestra-nye-berkeley",
-      "title": "SF Chamber Orchestra free New Year's Eve concert: Mendelssohn and Mozart's Jupiter",
-      "when": "Thu, Dec 31, 7:30 to 9:30 pm (doors 7:15 pm)",
-      "where": "First Congregational Church, 2345 Channing Way, Berkeley",
-      "url": "https://sf.funcheap.com/ring-2026-free-nye-orchestra-concert-sf-chamber-berkeley/",
-      "start": "2026-12-31T19:30:00-08:00",
-      "kind": "music",
-      "tags": [
-        "live music"
-      ],
-      "cost": "free",
-      "price": "Free, RSVP requested",
-      "time": "evening",
-      "social": "social",
-      "area": "Berkeley",
-      "venue": "First Congregational Church of Berkeley"
-    },
-    {
-      "id": "2026-12-31-very-purple-nye-vogue",
-      "title": "A Very Purple NYE: Purple Rain and Sign O' The Times double feature",
-      "when": "Thu, Dec 31, doors 9 pm, Purple Rain 10 pm, midnight toast",
-      "where": "Vogue Theatre, 3290 Sacramento St, Presidio Heights, San Francisco",
-      "url": "https://sf.funcheap.com/3rd-annual-purple-nye-purple-rain-sign-times-vogue-theatre/",
-      "start": "2026-12-31T21:00:00-08:00",
-      "kind": "film",
-      "tags": [
-        "film",
-        "live music"
-      ],
-      "cost": "paid",
-      "price": "Ticketed, see site",
-      "time": "evening",
-      "social": "social",
-      "area": "Presidio Heights, San Francisco",
-      "venue": "Vogue Theatre"
-    },
-    {
-      "id": "2026-12-31-nye-fireworks-embarcadero",
-      "title": "Free New Year's Eve fireworks over the Bay from the Embarcadero",
-      "when": "Thu, Dec 31, fireworks at midnight (about 15 minutes); arrive early",
-      "where": "Ferry Building, Embarcadero Promenade and Rincon Park, San Francisco",
-      "url": "https://sfport.com/blog/nye",
-      "start": "2026-12-31T23:59:00-08:00",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors",
-        "photography"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Embarcadero, San Francisco",
-      "venue": "Embarcadero waterfront"
-    },
-    {
       "id": "2027-01-01-sf-botanical-garden-free-new-years-day",
       "title": "Free New Year's Day at the San Francisco Botanical Garden",
       "when": "Fri, Jan 1, 7:30 am to 4 pm",
@@ -238,7 +182,7 @@
       "title": "Free Saturday at the Legion of Honor for Bay Area residents",
       "when": "Sat, Jan 2, 9:30 am to 5:15 pm (timed tickets, permanent galleries)",
       "where": "Legion of Honor, Lincoln Park",
-      "url": "https://sf.funcheap.com/?p=1645455",
+      "url": "https://sf.funcheap.com/free-legion-of-honor-museum-day-for-bay-area-residents-every-saturday-349/",
       "start": "2027-01-02T09:30:00-08:00",
       "kind": "museum",
       "tags": [
@@ -273,7 +217,7 @@
     {
       "id": "2027-01-02-nike-missile-site-open-house",
       "title": "Nike Missile Site open house and storytelling in the Marin Headlands",
-      "when": "Sat, Jan 2, noon to 3 pm (closed in bad weather)",
+      "when": "Sat, Jan 2 (first Saturday open house), noon to 3 pm, closed in bad weather",
       "where": "Nike Missile Site, Marin Headlands",
       "url": "https://www.nps.gov/goga/nike-missile-site.htm",
       "start": "2027-01-02T12:00:00-08:00",
@@ -312,7 +256,7 @@
       "title": "Lower Nob Hill weekly cleanup with free lunch for volunteers",
       "when": "Sun, Jan 3, 9:45 to 11 am",
       "where": "Outside Another Cafe, 1191 Pine St, Lower Nob Hill",
-      "url": "https://sf.funcheap.com/?p=1642141",
+      "url": "https://sf.funcheap.com/lower-nob-hill-weekly-cleanup-w-free-lunch-for-volunteers-sf-14/",
       "start": "2027-01-03T09:45:00-08:00",
       "kind": "volunteering",
       "tags": [
@@ -362,11 +306,30 @@
       "venue": "Bodhi Meditation San Francisco"
     },
     {
+      "id": "2027-01-03-free-beginners-yoga-yoga-garden",
+      "title": "Free yoga class for beginners at Yoga Garden SF",
+      "when": "Sun, Jan 3, 12:30 pm",
+      "where": "Yoga Garden SF, 286 Divisadero St, Lower Haight",
+      "url": "https://sf.funcheap.com/free-monthly-yoga-class-for-beginners-sf-95/",
+      "start": "2027-01-03T12:30:00-08:00",
+      "kind": "yoga",
+      "tags": [
+        "yoga",
+        "fitness"
+      ],
+      "cost": "free",
+      "price": "Free, RSVP required",
+      "time": "afternoon",
+      "social": "solo",
+      "area": "Lower Haight",
+      "venue": "Yoga Garden SF"
+    },
+    {
       "id": "2027-01-03-cuban-rumba-jam-la-pena",
       "title": "Cuban rumba jam: play, sing and dance",
       "when": "Sun, Jan 3, 3 to 5 pm",
       "where": "La Peña Cultural Center, 3105 Shattuck Ave, Berkeley",
-      "url": "https://sf.funcheap.com/?p=1641022",
+      "url": "https://sf.funcheap.com/cuban-rumba-jam-play-sing-dance-enjoy-berkeley-116/",
       "start": "2027-01-03T15:00:00-08:00",
       "kind": "dance",
       "tags": [
@@ -386,7 +349,7 @@
       "title": "Motown on Mondays DJ dance night",
       "when": "Mon, Jan 4, 7 pm to 2 am",
       "where": "Madrone Art Bar, NoPa",
-      "url": "https://sf.funcheap.com/?p=1610918",
+      "url": "https://sf.funcheap.com/motown-on-mondays-dj-night-madrone-art-bar-295/",
       "start": "2027-01-04T19:00:00-08:00",
       "kind": "dance",
       "tags": [
@@ -474,6 +437,25 @@
       "venue": "KALW"
     },
     {
+      "id": "2027-01-05-mezcal-mole-comedy-night-oakland",
+      "title": "Mezcal and Mole Comedy Night at Mesa Maguey",
+      "when": "Tue, Jan 5, 7 pm",
+      "where": "Mesa Maguey, 4031 Broadway, Temescal, Oakland",
+      "url": "https://sf.funcheap.com/oaklands-mezcal-mole-comedy-night-mondays-tuesdays-97/",
+      "start": "2027-01-05T19:00:00-08:00",
+      "kind": "comedy",
+      "tags": [
+        "comedy",
+        "food and dining"
+      ],
+      "cost": "free",
+      "price": "Free with RSVP, food and drinks for purchase",
+      "time": "evening",
+      "social": "social",
+      "area": "Temescal, Oakland",
+      "venue": "Mesa Maguey"
+    },
+    {
       "id": "2027-01-06-japanese-tea-garden-free-hour",
       "title": "Free admission hour at the Japanese Tea Garden",
       "when": "Wed, Jan 6, 9 to 10 am",
@@ -491,6 +473,26 @@
       "social": "solo",
       "area": "Golden Gate Park",
       "venue": "Japanese Tea Garden"
+    },
+    {
+      "id": "2027-01-06-sf-habitat-stewards-volunteer",
+      "title": "Volunteer with San Francisco Habitat Stewards in the national parklands",
+      "when": "Wed, Jan 6, 9 am to noon",
+      "where": "National park lands in San Francisco (meeting spot sent on registration)",
+      "url": "https://presidio.gov/explore/events/san-francisco-habitat-stewards-wednesday-2/2027-01-06/",
+      "start": "2027-01-06T09:00:00-08:00",
+      "kind": "volunteering",
+      "tags": [
+        "volunteering",
+        "hiking and outdoors",
+        "gardening"
+      ],
+      "cost": "free",
+      "price": "Free, registration required",
+      "time": "morning",
+      "social": "social",
+      "area": "Presidio",
+      "venue": "Golden Gate National Parks Conservancy"
     },
     {
       "id": "2027-01-06-glbt-history-museum-free-first-wednesday",
@@ -567,23 +569,22 @@
       "venue": "Presidio Tunnel Tops"
     },
     {
-      "id": "2027-01-06-mutants-concert-1970s-photo-exhibit",
-      "title": "Free Mutants concert and 1970s Bay Area music photo exhibit opening",
-      "when": "Wed, Jan 6, 5:30 to 6:15 pm, exhibit opening follows on the 4th floor",
-      "where": "Koret Auditorium, SF Main Library, 100 Larkin St, Civic Center",
-      "url": "https://sf.funcheap.com/free-mutants-concert-1970s-bay-area-photo-exhibit-sf-main-library/",
+      "id": "2027-01-06-sf-japanese-language-exchange",
+      "title": "SF Japanese Language Exchange meetup",
+      "when": "Wed, Jan 6, 5:30 pm",
+      "where": "Bimi Poke, 135 4th St, SoMa",
+      "url": "https://www.meetup.com/san-francisco-japanese-language-exchange/",
       "start": "2027-01-06T17:30:00-08:00",
-      "kind": "photography",
+      "kind": "language",
       "tags": [
-        "photography",
-        "live music"
+        "learning a language"
       ],
       "cost": "free",
-      "price": "Free",
+      "price": "Free, food for purchase",
       "time": "evening",
       "social": "social",
-      "area": "Civic Center, San Francisco",
-      "venue": "San Francisco Main Library"
+      "area": "SoMa",
+      "venue": "Bimi Poke"
     },
     {
       "id": "2027-01-06-glue-stick-social-phantom",
@@ -603,25 +604,6 @@
       "social": "social",
       "area": "West Oakland",
       "venue": "Spire The Church"
-    },
-    {
-      "id": "2027-01-06-drink-and-draw-the-knockout",
-      "title": "Drink and Draw art night with raffle at The Knockout",
-      "when": "Wed, Jan 6, 6:30 to 9 pm",
-      "where": "The Knockout, 3223 Mission St, Mission, San Francisco",
-      "url": "https://sf.funcheap.com/drink-draw-art-event-raffle-the-knockout-149/",
-      "start": "2027-01-06T18:30:00-08:00",
-      "kind": "crafts",
-      "tags": [
-        "crafts and making",
-        "museums and art"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Mission, San Francisco",
-      "venue": "The Knockout"
     },
     {
       "id": "2027-01-06-intro-self-defense-class",
@@ -678,23 +660,23 @@
       "venue": "Berkeley Art Museum and Pacific Film Archive"
     },
     {
-      "id": "2027-01-07-museum-craft-design-free-thursday",
-      "title": "Free First Thursday at the Museum of Craft and Design",
-      "when": "Thu, Jan 7, noon to 5 pm",
-      "where": "Museum of Craft and Design, 2569 Third St, Dogpatch, SF",
-      "url": "https://sfmcd.org/visit/",
-      "start": "2027-01-07T12:00:00-08:00",
-      "kind": "crafts",
+      "id": "2027-01-07-ai-security-meetup-llm-jacking",
+      "title": "AI Security Meetup: LLM Jacking talk, live demo and happy hour",
+      "when": "Thu, Jan 7, 3 pm",
+      "where": "The Cove, 525 Market St, Financial District",
+      "url": "https://oazis.app/en/event/ai-security-meetup-llm-jacking-happy-hour",
+      "start": "2027-01-07T15:00:00-08:00",
+      "kind": "tech",
       "tags": [
-        "crafts and making",
-        "museums and art"
+        "tech and startups",
+        "career growth"
       ],
       "cost": "free",
-      "price": "Free",
+      "price": "Free, RSVP on Luma",
       "time": "afternoon",
-      "social": "solo",
-      "area": "Dogpatch",
-      "venue": "Museum of Craft and Design"
+      "social": "social",
+      "area": "Financial District",
+      "venue": "The Cove"
     },
     {
       "id": "2027-01-07-sfmoma-new-year-reset",
@@ -720,7 +702,7 @@
       "id": "2027-01-07-downtown-first-thursdays-ruby-ibarra",
       "title": "Downtown First Thursdays street party with Ruby Ibarra live",
       "when": "Thu, Jan 7, 5 to 10 pm (Ruby Ibarra 8 pm)",
-      "where": "2nd St and Natoma St, Financial District, SF",
+      "where": "Natoma Cabana, 90 Natoma St, SoMa, SF",
       "url": "https://sf.funcheap.com/sfs-downtown-thursdays-free-monthly-street-party-ruby-ibarra-january-2027/",
       "start": "2027-01-07T17:00:00-08:00",
       "kind": "music",
@@ -732,27 +714,47 @@
       "price": "Free with RSVP",
       "time": "evening",
       "social": "social",
-      "area": "Financial District",
-      "venue": "2nd Street and Natoma Street"
+      "area": "SoMa",
+      "venue": "Natoma Cabana"
     },
     {
-      "id": "2027-01-07-bird-beckett-poets-open-mic",
-      "title": "Poetry night with featured readers Dan Katz and David Booth, plus open mic",
-      "when": "Thu, Jan 7, 7 to 9 pm",
-      "where": "Bird and Beckett Books and Records, 653 Chenery St, Glen Park, SF",
-      "url": "https://birdbeckett.com/event/poets-open-mic_2027-01-07/",
-      "start": "2027-01-07T19:00:00-08:00",
-      "kind": "books",
+      "id": "2027-01-08-presidio-forest-stewards",
+      "title": "Volunteer with the Presidio Forest Stewards",
+      "when": "Fri, Jan 8, 9 am to noon",
+      "where": "Presidio of San Francisco (meeting spot sent on registration)",
+      "url": "https://presidio.gov/explore/events/presidio-forest-stewards-3/2027-01-08/",
+      "start": "2027-01-08T09:00:00-08:00",
+      "kind": "volunteering",
       "tags": [
-        "books and reading",
-        "writing"
+        "volunteering",
+        "hiking and outdoors",
+        "gardening"
       ],
       "cost": "free",
-      "price": "Free, donations welcome",
-      "time": "evening",
+      "price": "Free, registration required",
+      "time": "morning",
       "social": "social",
-      "area": "Glen Park",
-      "venue": "Bird and Beckett Books and Records"
+      "area": "Presidio",
+      "venue": "Presidio of San Francisco"
+    },
+    {
+      "id": "2027-01-08-sf-tape-music-festival",
+      "title": "San Francisco Tape Music Festival: surround-sound concerts in total darkness",
+      "when": "Fri, Jan 8 to Sun, Jan 10 (opening concert Fri 8:30 pm)",
+      "where": "Victoria Theatre, 2961 16th St, Mission",
+      "url": "https://www.eventbrite.com/e/san-francisco-tape-music-festival-2027-tickets-2007886336082",
+      "start": "2027-01-08T20:30:00-08:00",
+      "end": "2027-01-10T22:00:00-08:00",
+      "kind": "music",
+      "tags": [
+        "live music"
+      ],
+      "cost": "paid",
+      "price": "Ticketed, see Eventbrite",
+      "time": "evening",
+      "social": "solo",
+      "area": "Mission",
+      "venue": "Victoria Theatre"
     }
   ]
 }

@@ -1,27 +1,7 @@
 {
   "city": "Singapore",
-  "updated": "Thu, Dec 31",
+  "updated": "Fri, Jan 1",
   "events": [
-    {
-      "id": "2026-06-08-disney-garden-of-wonder",
-      "title": "Disney Garden of Wonder at Floral Fantasy",
-      "when": "Through Mar 14, 2027, daily 10 am to 9 pm (last admission 8:30 pm)",
-      "where": "Floral Fantasy, Gardens by the Bay, Marina Bay",
-      "url": "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/disney-garden-of-wonder-at-floral-fantasy.html",
-      "start": "2026-06-08T10:00:00+08:00",
-      "end": "2027-03-14T21:00:00+08:00",
-      "kind": "gardening",
-      "tags": [
-        "gardening",
-        "photography"
-      ],
-      "cost": "paid",
-      "price": "S$12 adult resident, S$24 non-resident",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Floral Fantasy, Gardens by the Bay"
-    },
     {
       "id": "2026-06-19-crosscurrents-louvre-acm",
       "title": "Crosscurrents: Mughal, Safavid and Ottoman masterpieces from the Louvre",
@@ -83,30 +63,30 @@
       "venue": "Asian Civilisations Museum"
     },
     {
-      "id": "2026-11-03-pokexciting-photo-spots-jewel",
-      "title": "PokeXciting photo spots for the Pokemon 30th anniversary",
-      "when": "Through Jan 31, 2027, daily 10 am to 11 pm",
-      "where": "Levels 1 and 2, Jewel Changi Airport, Changi",
-      "url": "https://www.changiairport.com/en/happenings/events-directory/pokemon-30th-anniversary-pokexciting-and-pokegenic-displays.html",
-      "start": "2026-11-03T10:00:00+08:00",
-      "end": "2027-01-31T23:00:00+08:00",
-      "kind": "photography",
+      "id": "2026-10-16-fan-chang-tien-national-gallery",
+      "title": "Fan Chang Tien: Rhythm of the Southern Brush",
+      "when": "Oct 16 to Jan 31, 2027, daily 10 am to 7 pm",
+      "where": "National Gallery Singapore, Civic District",
+      "url": "https://www.nationalgallery.sg/sg/en/exhibitions/Fan-Chang-Tien-Rhythm-of-the-Southern-Brush.html",
+      "start": "2026-10-16T10:00:00+08:00",
+      "end": "2027-01-31T19:00:00+08:00",
+      "kind": "museum",
       "tags": [
-        "photography"
+        "museums and art"
       ],
-      "cost": "free",
-      "price": "Free",
+      "cost": "paid",
+      "price": "Included with Gallery general admission",
       "time": "afternoon",
-      "social": "social",
-      "area": "Changi",
-      "venue": "Jewel Changi Airport"
+      "social": "solo",
+      "area": "Civic District",
+      "venue": "National Gallery Singapore"
     },
     {
       "id": "2026-11-13-christmas-at-jewel",
-      "title": "Christmas at Jewel: Let It Snow and the Rain Vortex light and music show",
-      "when": "Through Jan 3, nightly; Rain Vortex light shows 8, 9 and 10 pm; snow 8:05 and 9:05 pm, plus 10:05 pm Fri to Sun, eves and public holidays (incl. Dec 31 and Jan 1)",
-      "where": "Jewel Changi Airport, Changi",
-      "url": "https://www.jewelchangiairport.com/en/promotion/Christmas-at-Jewel-2026.html",
+      "title": "Christmas at Jewel: Let It Snow snow shows and festive displays",
+      "when": "Through Jan 3, nightly; Let It Snow shows 8:05 and 9:05 pm, plus 10:05 pm Fri to Sun",
+      "where": "Forest Valley and Canopy Park, Jewel Changi Airport, Changi",
+      "url": "https://littlebigreddot.com/travel-christmas-at-jewel-changi-2026-uniqlo-tree-snow/",
       "start": "2026-11-13T10:00:00+08:00",
       "end": "2027-01-03T22:30:00+08:00",
       "kind": "other",
@@ -163,9 +143,9 @@
     {
       "id": "2026-11-27-christmas-wonderland",
       "title": "Christmas Wonderland at Gardens by the Bay",
-      "when": "Through Jan 3, nightly 6:30 to 11 pm (last admission 10:15 pm); Garden Rhapsody 7:45, 8:45 and 9:35 pm; Borealis 9:05 pm on Dec 31, Jan 1, Sat and Sun",
+      "when": "Through Jan 3, nightly 6:30 to 11 pm",
       "where": "Supertree Grove and The Meadow, Gardens by the Bay, Marina Bay",
-      "url": "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/christmas-wonderland-2026.html",
+      "url": "https://littlebigreddot.com/christmas-wonderland-gardens-by-the-bay-2026/",
       "start": "2026-11-27T18:30:00+08:00",
       "end": "2027-01-03T23:00:00+08:00",
       "kind": "other",
@@ -175,7 +155,7 @@
         "photography"
       ],
       "cost": "paid",
-      "price": "From S$13 (adult)",
+      "price": "From S$9",
       "time": "evening",
       "social": "social",
       "area": "Marina Bay",
@@ -204,9 +184,9 @@
     {
       "id": "2026-12-08-four-classics-national-library",
       "title": "Four Classics: Recast and Retold",
-      "when": "Through Jun 6, 2027, daily 10 am to 9 pm (closed on public holidays)",
+      "when": "Through Jun 6, 2027 (library opening hours)",
       "where": "Level 10 Gallery, National Library Building, Bugis",
-      "url": "https://exhibitions.nlb.gov.sg/fourclassics/about/",
+      "url": "https://mothership.sg/2026/12/four-classics-national-library-singapore-exhibition/",
       "start": "2026-12-08T10:00:00+08:00",
       "end": "2027-06-06T21:00:00+08:00",
       "kind": "books",
@@ -227,7 +207,7 @@
       "title": "A Christmas Story by World Christmas Market",
       "when": "Through Jan 3, Mon to Thu 5 to 11 pm, Fri to Sun 4 to 11 pm (Dec 24 and 31, 4 pm to 1 am)",
       "where": "METT Hotel grounds, Fort Canning Park, 11 Canning Walk",
-      "url": "https://eatbook.sg/world-christmas-market-2026/",
+      "url": "https://thesmartlocal.com/read/a-christmas-story-world-christmas-market-2026/",
       "start": "2026-12-10T17:00:00+08:00",
       "end": "2027-01-03T23:00:00+08:00",
       "kind": "food",
@@ -302,200 +282,30 @@
       "venue": "Gardens by the Bay West Lawn"
     },
     {
-      "id": "2026-12-23-pacx-nights-singapore",
-      "title": "PACX Nights: free Asian pop culture festival with music, dance nights and street food",
-      "when": "Through Thu, Dec 31 (final night from 6 pm: History of EDM countdown until 1 am; capacity limited, arrive early)",
-      "where": "Bayfront Event Space, 12A Bayfront Avenue, Marina Bay",
-      "url": "https://littlebigreddot.com/pacx-nights-singapore-bayfront-december-2026/",
-      "start": "2026-12-23T18:00:00+08:00",
-      "end": "2027-01-01T01:00:00+08:00",
-      "kind": "music",
+      "id": "2027-01-02-free-outdoor-meditation-botanic-gardens",
+      "title": "Free outdoor meditation at Singapore Botanic Gardens",
+      "when": "Sat, Jan 2, 7 am (cancelled if it rains)",
+      "where": "Bukit Timah Gate, Singapore Botanic Gardens, Tanglin",
+      "url": "https://www.eventbrite.sg/e/free-outdoor-meditation-at-botanic-gardens-tickets-1976564999120",
+      "start": "2027-01-02T07:00:00+08:00",
+      "kind": "meditation",
       "tags": [
-        "live music",
-        "dance",
-        "food and dining"
-      ],
-      "cost": "free",
-      "price": "Free entry, some guest sessions ticketed",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Bayfront Event Space"
-    },
-    {
-      "id": "2026-12-24-movies-by-the-beach-sentosa",
-      "title": "Movies by the Beach: free festive screenings and a New Year's Eve movie marathon at Palawan Beach",
-      "when": "Dec 24 to 31; final night Thu, Dec 31, 5 to about 10:45 pm: movie marathon (Frozen, Pitch Perfect, High School Musical 3), then a DJ and midnight fireworks",
-      "where": "Palawan Beach, Sentosa",
-      "url": "https://www.misslobang.com/article/sentosa-movies-by-the-beach-free-christmas-screenings-dec-2026",
-      "start": "2026-12-24T19:00:00+08:00",
-      "end": "2026-12-31T23:59:00+08:00",
-      "kind": "film",
-      "tags": [
-        "film"
-      ],
-      "cost": "free",
-      "price": "Free (Sentosa transport and island admission extra); cancelled if raining",
-      "time": "evening",
-      "social": "social",
-      "area": "Sentosa",
-      "venue": "Palawan Beach"
-    },
-    {
-      "id": "2026-12-26-brightening-lives-fullerton-projections",
-      "title": "Brightening Lives: projection show of art by artists with disabilities on The Fullerton Hotel",
-      "when": "Dec 26 to 31, nightly 8 to 10:30 pm (final night Thu, Dec 31)",
-      "where": "Fullerton Hotel facade, Marina Bay waterfront",
-      "url": "https://www.misslobang.com/article/marina-bay-singapore-countdown-2027-guide",
-      "start": "2026-12-26T20:00:00+08:00",
-      "end": "2026-12-31T22:30:00+08:00",
-      "kind": "museum",
-      "tags": [
-        "museums and art"
+        "meditation",
+        "hiking and outdoors"
       ],
       "cost": "free",
       "price": "Free",
-      "time": "evening",
-      "social": "solo",
-      "area": "Marina Bay",
-      "venue": "The Fullerton Hotel Singapore"
-    },
-    {
-      "id": "2026-12-31-mediacorp-lets-celebrate-2027-sentosa",
-      "title": "Mediacorp Let's Celebrate 2027: free beach countdown with Taemin and fireworks",
-      "when": "Thu, Dec 31, gates 4 pm, fireworks at midnight",
-      "where": "Siloso Beach, Sentosa",
-      "url": "https://bandwagon.asia/articles/taemin-headlines-free-sentosa-nye-countdown-with-benjamin-kheng-shazza-micappella-whylucas-more",
-      "start": "2026-12-31T16:00:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
+      "time": "morning",
       "social": "social",
-      "area": "Sentosa",
-      "venue": "Siloso Beach"
-    },
-    {
-      "id": "2026-12-31-esplanade-come-together-nye",
-      "title": "Come Together New Year's Eve: free gigs by Shak and Bennett, Ilina Hats and Daniel Sid",
-      "when": "Thu, Dec 31, sets at 5:30, 6:30, 7:30, 8:30 and 9:30 pm, plus 12:30 am",
-      "where": "DBS Foundation Outdoor Theatre, Esplanade, Marina Bay",
-      "url": "https://www.esplanade.com/whats-on/festivals-and-series/come-together/2026/countdown-to-2027",
-      "start": "2026-12-31T17:30:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music",
-        "singing"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade Outdoor Theatre"
-    },
-    {
-      "id": "2026-12-31-cosmic-bloom-countdown",
-      "title": "Cosmic Bloom Countdown with projection shows at Clarke Quay",
-      "when": "Thu, Dec 31, 6:30 pm till late, shows at 9 and 11 pm",
-      "where": "Fountain Square, CQ @ Clarke Quay",
-      "url": "https://www.capitaland.com/sg/malls/clarkequay/en/NYECOUNTDOWN.html",
-      "start": "2026-12-31T18:30:00+08:00",
-      "kind": "other",
-      "tags": [
-        "museums and art",
-        "live music"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Clarke Quay",
-      "venue": "CQ @ Clarke Quay"
-    },
-    {
-      "id": "2026-12-31-kallang-countdown-2027",
-      "title": "The Kallang Countdown 2027: 35 minutes of fireworks plus free family zone",
-      "when": "Thu, Dec 31, from 7 pm, fireworks at 9 pm, 11 pm, 11:17 pm and midnight",
-      "where": "The Kallang, Kallang Basin",
-      "url": "https://mothership.sg/2026/12/the-kallang-countdown-2027-to-feature-spores-longest-fireworks-showcase-free-ticketed-events/",
-      "start": "2026-12-31T19:00:00+08:00",
-      "kind": "other",
-      "tags": [
-        "live music"
-      ],
-      "cost": "free",
-      "price": "Free viewing; concert S$28 to S$38",
-      "time": "evening",
-      "social": "social",
-      "area": "Kallang",
-      "venue": "The Kallang"
-    },
-    {
-      "id": "2026-12-31-latin-countdown-party-capitol-jazz-club",
-      "title": "2027 Latin Countdown Party with Havana Social Club",
-      "when": "Thu, Dec 31, doors 7 pm; optional buffet 8 to 9:30 pm; countdown party with Havana Social Club from 10 pm",
-      "where": "The Capitol Jazz Club, 17 Stamford Road, City Hall",
-      "url": "https://www.salsavida.com/event/singapore/2027-latin-countdown-party-with-havana-social-club-at-the-capitol-jazz-club/",
-      "start": "2026-12-31T20:00:00+08:00",
-      "kind": "dance",
-      "tags": [
-        "dance",
-        "live music"
-      ],
-      "cost": "paid",
-      "price": "S$88 party entry (18 and up); buffet add-on S$68",
-      "time": "evening",
-      "social": "social",
-      "area": "City Hall",
-      "venue": "The Capitol Jazz Club"
-    },
-    {
-      "id": "2026-12-31-marina-bay-countdown-fireworks",
-      "title": "Marina Bay Singapore Countdown 2027: Resonance fireworks",
-      "when": "Thu, Dec 31, fireworks from 10:30 pm into midnight",
-      "where": "Marina Bay waterfront, Downtown",
-      "url": "https://www.ura.gov.sg/news/media/pr26-82/",
-      "start": "2026-12-31T22:30:00+08:00",
-      "kind": "other",
-      "tags": [
-        "travel"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Marina Bay waterfront"
-    },
-    {
-      "id": "2027-01-01-rines-all-things-new-esplanade",
-      "title": "All Things New: RINES, an anthology at my meeting place",
-      "when": "Fri, Jan 1, 7:15 and 8:30 pm",
-      "where": "DBS Foundation Outdoor Theatre, Esplanade, Marina Bay",
-      "url": "https://littlebigreddot.com/ent-esplanade-all-things-new-january-2027/",
-      "start": "2027-01-01T19:15:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music",
-        "singing"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade Outdoor Theatre"
+      "area": "Tanglin",
+      "venue": "Singapore Botanic Gardens"
     },
     {
       "id": "2027-01-02-botanic-gardens-free-saturday-tours",
       "title": "Free Saturday guided tours at Singapore Botanic Gardens: nature sketching, rain forest and healing garden",
       "when": "Sat, Jan 2, nature sketching 8:30 am; Rain Forest and Healing Garden tours 9 and 10 am; Gallop Extension 9 am; Rain Forest again 4 pm",
       "where": "Tanglin and Nassim entrances, Singapore Botanic Gardens, Tanglin",
-      "url": "https://sbg.nparks.gov.sg/events/guided-tours/",
+      "url": "https://littlebigreddot.com/singapore-botanic-gardens-free-tours-december-january/",
       "start": "2027-01-02T08:30:00+08:00",
       "kind": "outdoors",
       "tags": [
@@ -508,6 +318,24 @@
       "social": "social",
       "area": "Tanglin",
       "venue": "Singapore Botanic Gardens"
+    },
+    {
+      "id": "2027-01-02-sungei-buloh-guided-walk",
+      "title": "Free Saturday guided walk at Sungei Buloh Wetland Reserve",
+      "when": "Sat, Jan 2, 9:30 to 11:30 am (register with NParks, max 15)",
+      "where": "Sungei Buloh Wetland Reserve, Kranji",
+      "url": "https://nparks.gov.sg/visit/parks/sungei-buloh-wetland-reserve/activities/nature-walks-tours",
+      "start": "2027-01-02T09:30:00+08:00",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "price": "Free, registration required",
+      "time": "morning",
+      "social": "social",
+      "area": "Kranji",
+      "venue": "Sungei Buloh Wetland Reserve"
     },
     {
       "id": "2027-01-02-candle-making-workshop",
@@ -526,6 +354,24 @@
       "social": "social",
       "area": "Ubi",
       "venue": "Growerks"
+    },
+    {
+      "id": "2027-01-02-spanish-language-meetup-suntec",
+      "title": "Meet friends over Spanish: language exchange meetup",
+      "when": "Sat, Jan 2, 2 pm",
+      "where": "Food Arena, Suntec Tower 3, Marina Centre",
+      "url": "https://www.meetup.com/thelanguagelovers/",
+      "start": "2027-01-02T14:00:00+08:00",
+      "kind": "language",
+      "tags": [
+        "learning a language"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "social",
+      "area": "Marina Centre",
+      "venue": "Suntec Tower 3 Food Arena"
     },
     {
       "id": "2027-01-02-cao-yang-live-in-singapore",
@@ -584,22 +430,23 @@
       "venue": "Woodlands Galaxy Community Club"
     },
     {
-      "id": "2027-01-03-pay-what-you-wish-yoga",
-      "title": "Pay what you wish yoga: self-compassionate hatha",
-      "when": "Sun, Jan 3, 10:30 to 11:30 am",
-      "where": "Mudita Yoga, Kampong Glam",
-      "url": "https://www.eventbrite.com/e/pay-what-you-wish-yoga-self-compassionate-hatha-with-rachel-yang-tickets-2007339397173",
-      "start": "2027-01-03T10:30:00+08:00",
-      "kind": "yoga",
+      "id": "2027-01-03-cosmoverse-2027",
+      "title": "Cosmoverse 2027: Chinese metaphysics talks and New Year market",
+      "when": "Sun, Jan 3, 10 am to 6 pm",
+      "where": "30 Kallang Place, Kallang",
+      "url": "https://thehoneycombers.com/singapore/event/cosmoverse-2027/",
+      "start": "2027-01-03T10:00:00+08:00",
+      "kind": "other",
       "tags": [
-        "yoga"
+        "books and reading",
+        "crafts and making"
       ],
       "cost": "free",
-      "price": "Pay what you wish",
+      "price": "Free",
       "time": "morning",
       "social": "social",
-      "area": "Kampong Glam",
-      "venue": "Mudita Yoga SG"
+      "area": "Kallang",
+      "venue": "30 Kallang Place"
     },
     {
       "id": "2027-01-03-latin-sundowner-cuba-libre",
@@ -658,25 +505,6 @@
       "venue": "Esplanade Recital Studio"
     },
     {
-      "id": "2027-01-04-okay-grocer-signs",
-      "title": "Okay Grocer: Signs, free gig at Esplanade All Things New",
-      "when": "Mon, Jan 4 to Tue, Jan 5, 7:15 pm",
-      "where": "Esplanade Concourse, Marina Bay",
-      "url": "https://www.esplanade.com/en/whats-on/festivals-and-series/all-things-new/2027/signs",
-      "start": "2027-01-04T19:15:00+08:00",
-      "end": "2027-01-05T19:45:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade Concourse"
-    },
-    {
       "id": "2027-01-05-national-gallery-highlights-tour",
       "title": "Highlights of the Gallery guided tour at National Gallery Singapore",
       "when": "Tue, Jan 5, 2 pm",
@@ -693,6 +521,24 @@
       "social": "social",
       "area": "Civic District",
       "venue": "National Gallery Singapore"
+    },
+    {
+      "id": "2027-01-06-agent-trajectories-lorong-ai",
+      "title": "The One About Agent Trajectories and Evaluation Design, an AI talk at Lorong AI",
+      "when": "Wed, Jan 6, 3 pm",
+      "where": "Lorong AI, one-north",
+      "url": "https://oazis.app/en/event/the-one-about-agent-trajectories-and-evaluation-design",
+      "start": "2027-01-06T15:00:00+08:00",
+      "kind": "tech",
+      "tags": [
+        "tech and startups"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "social",
+      "area": "one-north",
+      "venue": "Lorong AI"
     },
     {
       "id": "2027-01-06-rewind-france-singapore-tour",
@@ -718,7 +564,7 @@
       "title": "Jazlynn: indie, dream pop and jazz set at Esplanade All Things New",
       "when": "Wed, Jan 6 to Thu, Jan 7, 7:15 pm",
       "where": "Esplanade Concourse, Marina Bay",
-      "url": "https://www.esplanade.com/en/whats-on/festivals-and-series/all-things-new/2027/jazlynn",
+      "url": "https://littlebigreddot.com/ent-esplanade-all-things-new-january-2027/",
       "start": "2027-01-06T19:15:00+08:00",
       "end": "2027-01-07T19:45:00+08:00",
       "kind": "music",
@@ -731,6 +577,43 @@
       "social": "social",
       "area": "Marina Bay",
       "venue": "Esplanade Concourse"
+    },
+    {
+      "id": "2027-01-07-french-tech-connect-january",
+      "title": "French Tech Connect: January edition",
+      "when": "Thu, Jan 7, 6:30 pm (registration required)",
+      "where": "Abriza Rooftop Restaurant, Tras Street, Tanjong Pagar",
+      "url": "https://oazis.app/en/event/french-tech-connect-january-edition",
+      "start": "2027-01-07T18:30:00+08:00",
+      "kind": "tech",
+      "tags": [
+        "tech and startups",
+        "career growth"
+      ],
+      "cost": "free",
+      "price": "Free, food and drinks own expense",
+      "time": "evening",
+      "social": "social",
+      "area": "Tanjong Pagar",
+      "venue": "Abriza Rooftop Restaurant"
+    },
+    {
+      "id": "2027-01-07-les-trivia-quiz-networking",
+      "title": "LES Singapore trivia quiz and networking night",
+      "when": "Thu, Jan 7, 6:30 pm",
+      "where": "Harry's Boat Quay, Boat Quay",
+      "url": "https://www.eventbrite.com/e/trivia-quiz-networking-event-tickets-2006904243617",
+      "start": "2027-01-07T18:30:00+08:00",
+      "kind": "career",
+      "tags": [
+        "career growth"
+      ],
+      "cost": "paid",
+      "price": "S$35, free for LES members",
+      "time": "evening",
+      "social": "social",
+      "area": "Boat Quay",
+      "venue": "Harry's Boat Quay"
     },
     {
       "id": "2027-01-07-sccc-dance-connections",
@@ -750,6 +633,97 @@
       "social": "social",
       "area": "Tanjong Pagar",
       "venue": "Singapore Chinese Cultural Centre"
+    },
+    {
+      "id": "2027-01-07-krsnas-free-meals-volunteer",
+      "title": "Volunteer dinner shift at Krsna's Free Meals",
+      "when": "Thu, Jan 7, 7 to 9 pm (pre-register)",
+      "where": "20 Veerasamy Road, Little India",
+      "url": "https://www.krsnasfreemeals.org/volunteer",
+      "start": "2027-01-07T19:00:00+08:00",
+      "kind": "volunteering",
+      "tags": [
+        "volunteering",
+        "food and dining"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "evening",
+      "social": "social",
+      "area": "Little India",
+      "venue": "Krsna's Free Meals"
+    },
+    {
+      "id": "2027-01-07-watercolour-urban-sketch",
+      "title": "Watercolour urban sketching for beginners",
+      "when": "Thu, Jan 7, 8 pm",
+      "where": "Block 406 Sembawang Drive, Sembawang",
+      "url": "https://oazis.app/en/event/watercolour-urban-sketch-singapore-singapore-2027-01-07",
+      "start": "2027-01-07T20:00:00+08:00",
+      "kind": "crafts",
+      "tags": [
+        "crafts and making"
+      ],
+      "cost": "paid",
+      "price": "From S$50",
+      "time": "evening",
+      "social": "social",
+      "area": "Sembawang",
+      "venue": "Block 406 Sembawang Drive"
+    },
+    {
+      "id": "2027-01-07-comedy-night-thursdays-lemon-stand",
+      "title": "Comedy Night Thursdays at The Lemon Stand",
+      "when": "Thu, Jan 7, 8 to 10 pm",
+      "where": "The Lemon Stand, 12 Queen Street, Bras Basah",
+      "url": "https://www.eventbrite.sg/e/comedy-night-thursdays-the-lemon-stand-comedy-club-tickets-1537528752889",
+      "start": "2027-01-07T20:00:00+08:00",
+      "kind": "comedy",
+      "tags": [
+        "comedy"
+      ],
+      "cost": "paid",
+      "price": "From S$27",
+      "time": "evening",
+      "social": "social",
+      "area": "Bras Basah",
+      "venue": "The Lemon Stand Comedy Club"
+    },
+    {
+      "id": "2027-01-08-networking-for-salespeople",
+      "title": "Networking for salespeople in Singapore",
+      "when": "Fri, Jan 8, 11 am",
+      "where": "JustCo at The Centrepoint, Orchard",
+      "url": "https://oazis.app/en/event/free-event-networking-for-salespeople-in-singapore",
+      "start": "2027-01-08T11:00:00+08:00",
+      "kind": "career",
+      "tags": [
+        "career growth"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "morning",
+      "social": "social",
+      "area": "Orchard",
+      "venue": "JustCo, The Centrepoint"
+    },
+    {
+      "id": "2027-01-08-sso-sibelius-violin-concerto",
+      "title": "Singapore Symphony Orchestra: Hannu Lintu and Inmo Yang, Sibelius Violin Concerto",
+      "when": "Fri, Jan 8, 7:30 pm",
+      "where": "Esplanade Concert Hall, Marina Bay",
+      "url": "https://www.esplanade.com/whats-on/2027/hannu-lintu-and-inmo-yang-sibelius-violin-concerto",
+      "start": "2027-01-08T19:30:00+08:00",
+      "kind": "music",
+      "tags": [
+        "live music"
+      ],
+      "cost": "paid",
+      "price": "S$15 to S$100",
+      "time": "evening",
+      "social": "solo",
+      "area": "Marina Bay",
+      "venue": "Esplanade Concert Hall"
     }
   ]
 }

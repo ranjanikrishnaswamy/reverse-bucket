@@ -1,6 +1,6 @@
 {
   "city": "Singapore",
-  "updated": "Fri, Jan 1",
+  "updated": "Sat, Jan 2",
   "events": [
     {
       "id": "2026-06-19-crosscurrents-louvre-acm",
@@ -84,9 +84,9 @@
     {
       "id": "2026-11-13-christmas-at-jewel",
       "title": "Christmas at Jewel: Let It Snow snow shows and festive displays",
-      "when": "Through Jan 3, nightly; Let It Snow shows 8:05 and 9:05 pm, plus 10:05 pm Fri to Sun",
+      "when": "Through Jan 3, daily; festive displays and nightly snow shows",
       "where": "Forest Valley and Canopy Park, Jewel Changi Airport, Changi",
-      "url": "https://littlebigreddot.com/travel-christmas-at-jewel-changi-2026-uniqlo-tree-snow/",
+      "url": "https://www.jewelchangiairport.com/en/promotion/Christmas-at-Jewel-2026.html",
       "start": "2026-11-13T10:00:00+08:00",
       "end": "2027-01-03T22:30:00+08:00",
       "kind": "other",
@@ -100,6 +100,26 @@
       "social": "social",
       "area": "Changi",
       "venue": "Jewel Changi Airport"
+    },
+    {
+      "id": "2026-11-14-rewind-france-singapore-reel-connection",
+      "title": "Rewind: France and Singapore, A Reel Connection (film history exhibition)",
+      "when": "Nov 14 to Jan 28, Tue to Fri 1 to 7:30 pm, Sat 9 am to 6 pm; free English guided tour Wed, Jan 6, 6:45 pm",
+      "where": "Alliance Francaise Gallery, 1 Sarkies Road, Newton",
+      "url": "https://www.artrabbit.com/events/rewind-france-singapore-a-reel-connection",
+      "start": "2026-11-14T13:00:00+08:00",
+      "end": "2027-01-28T19:30:00+08:00",
+      "kind": "film",
+      "tags": [
+        "film",
+        "museums and art"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "afternoon",
+      "social": "solo",
+      "area": "Newton",
+      "venue": "Alliance Francaise de Singapour"
     },
     {
       "id": "2026-11-20-christmas-train-show-flower-dome",
@@ -124,9 +144,9 @@
     {
       "id": "2026-11-20-river-of-luck-bumboat-theatre",
       "title": "River of Luck: immersive theatre aboard a bumboat",
-      "when": "Nov 20 to Jan 31, evening sessions 6 to 9 pm",
+      "when": "Nov 20 to Jan 31, Fri to Sun evenings, two 60 minute shows a night",
       "where": "Clarke Quay Jetty, Singapore River",
-      "url": "https://thehoneycombers.com/singapore/event/river-of-luck/",
+      "url": "https://citynomads.com/river-of-luck-live-theatre-bumboat-singapore-river/",
       "start": "2026-11-20T18:00:00+08:00",
       "end": "2027-01-31T21:00:00+08:00",
       "kind": "theater",
@@ -143,9 +163,9 @@
     {
       "id": "2026-11-27-christmas-wonderland",
       "title": "Christmas Wonderland at Gardens by the Bay",
-      "when": "Through Jan 3, nightly 6:30 to 11 pm",
+      "when": "Through Jan 3, nightly 6:30 to 11 pm (last admission 10:15 pm)",
       "where": "Supertree Grove and The Meadow, Gardens by the Bay, Marina Bay",
-      "url": "https://littlebigreddot.com/christmas-wonderland-gardens-by-the-bay-2026/",
+      "url": "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/christmas-wonderland-2026.html",
       "start": "2026-11-27T18:30:00+08:00",
       "end": "2027-01-03T23:00:00+08:00",
       "kind": "other",
@@ -155,7 +175,7 @@
         "photography"
       ],
       "cost": "paid",
-      "price": "From S$9",
+      "price": "Admission fee applies; combo with Flower Dome from S$20",
       "time": "evening",
       "social": "social",
       "area": "Marina Bay",
@@ -266,7 +286,7 @@
       "title": "The Story of Studio Ghibli immersive exhibition",
       "when": "Through Jul 4, 2027, daily 10 am to 7 pm",
       "where": "West Lawn, Gardens by the Bay, Marina Bay",
-      "url": "https://www.littledayout.com/the-story-of-studio-ghibli-exhibition/",
+      "url": "https://thehoneycombers.com/singapore/the-story-of-studio-ghibli-exhibition-singapore/",
       "start": "2026-12-18T10:00:00+08:00",
       "end": "2027-07-04T19:00:00+08:00",
       "kind": "museum",
@@ -282,138 +302,9 @@
       "venue": "Gardens by the Bay West Lawn"
     },
     {
-      "id": "2027-01-02-free-outdoor-meditation-botanic-gardens",
-      "title": "Free outdoor meditation at Singapore Botanic Gardens",
-      "when": "Sat, Jan 2, 7 am (cancelled if it rains)",
-      "where": "Bukit Timah Gate, Singapore Botanic Gardens, Tanglin",
-      "url": "https://www.eventbrite.sg/e/free-outdoor-meditation-at-botanic-gardens-tickets-1976564999120",
-      "start": "2027-01-02T07:00:00+08:00",
-      "kind": "meditation",
-      "tags": [
-        "meditation",
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "social",
-      "area": "Tanglin",
-      "venue": "Singapore Botanic Gardens"
-    },
-    {
-      "id": "2027-01-02-botanic-gardens-free-saturday-tours",
-      "title": "Free Saturday guided tours at Singapore Botanic Gardens: nature sketching, rain forest and healing garden",
-      "when": "Sat, Jan 2, nature sketching 8:30 am; Rain Forest and Healing Garden tours 9 and 10 am; Gallop Extension 9 am; Rain Forest again 4 pm",
-      "where": "Tanglin and Nassim entrances, Singapore Botanic Gardens, Tanglin",
-      "url": "https://littlebigreddot.com/singapore-botanic-gardens-free-tours-december-january/",
-      "start": "2027-01-02T08:30:00+08:00",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors",
-        "gardening"
-      ],
-      "cost": "free",
-      "price": "Free, register on site 15 min before",
-      "time": "morning",
-      "social": "social",
-      "area": "Tanglin",
-      "venue": "Singapore Botanic Gardens"
-    },
-    {
-      "id": "2027-01-02-sungei-buloh-guided-walk",
-      "title": "Free Saturday guided walk at Sungei Buloh Wetland Reserve",
-      "when": "Sat, Jan 2, 9:30 to 11:30 am (register with NParks, max 15)",
-      "where": "Sungei Buloh Wetland Reserve, Kranji",
-      "url": "https://nparks.gov.sg/visit/parks/sungei-buloh-wetland-reserve/activities/nature-walks-tours",
-      "start": "2027-01-02T09:30:00+08:00",
-      "kind": "outdoors",
-      "tags": [
-        "hiking and outdoors"
-      ],
-      "cost": "free",
-      "price": "Free, registration required",
-      "time": "morning",
-      "social": "social",
-      "area": "Kranji",
-      "venue": "Sungei Buloh Wetland Reserve"
-    },
-    {
-      "id": "2027-01-02-candle-making-workshop",
-      "title": "Candle making workshop",
-      "when": "Sat, Jan 2, 10 am to 12 pm",
-      "where": "Growerks, 52 Ubi Avenue 3, Ubi",
-      "url": "https://www.eventbrite.sg/e/candle-making-workshop-tickets-1988698100553",
-      "start": "2027-01-02T10:00:00+08:00",
-      "kind": "crafts",
-      "tags": [
-        "crafts and making"
-      ],
-      "cost": "paid",
-      "price": "Ticketed via Eventbrite",
-      "time": "morning",
-      "social": "social",
-      "area": "Ubi",
-      "venue": "Growerks"
-    },
-    {
-      "id": "2027-01-02-spanish-language-meetup-suntec",
-      "title": "Meet friends over Spanish: language exchange meetup",
-      "when": "Sat, Jan 2, 2 pm",
-      "where": "Food Arena, Suntec Tower 3, Marina Centre",
-      "url": "https://www.meetup.com/thelanguagelovers/",
-      "start": "2027-01-02T14:00:00+08:00",
-      "kind": "language",
-      "tags": [
-        "learning a language"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "social",
-      "area": "Marina Centre",
-      "venue": "Suntec Tower 3 Food Arena"
-    },
-    {
-      "id": "2027-01-02-cao-yang-live-in-singapore",
-      "title": "Cao Yang Young: For Your Eyes Only live in Singapore",
-      "when": "Sat, Jan 2, 6 pm",
-      "where": "Resorts World Convention Centre, Sentosa",
-      "url": "https://littlebigreddot.com/cao-yang-concert-singapore-2-january-2027-tickets-resorts-world/",
-      "start": "2027-01-02T18:00:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music",
-        "singing"
-      ],
-      "cost": "paid",
-      "price": "S$68 to S$238",
-      "time": "evening",
-      "social": "social",
-      "area": "Sentosa",
-      "venue": "Resorts World Convention Centre"
-    },
-    {
-      "id": "2027-01-02-ashvind-ramani-trio-esplanade",
-      "title": "All Things New: The Ashvind Ramani Trio, Mountain Soul",
-      "when": "Sat, Jan 2, 7:15 and 8:30 pm",
-      "where": "DBS Foundation Outdoor Theatre, Esplanade, Marina Bay",
-      "url": "https://littlebigreddot.com/ent-esplanade-all-things-new-january-2027/",
-      "start": "2027-01-02T19:15:00+08:00",
-      "kind": "music",
-      "tags": [
-        "live music"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Marina Bay",
-      "venue": "Esplanade Outdoor Theatre"
-    },
-    {
       "id": "2027-01-03-woodlands-new-year-run",
       "title": "Woodlands New Year Run, 6 km or 10 km",
-      "when": "Sun, Jan 3, report 6:45 am, flag off 7:30 am, ends about 9:30 am",
+      "when": "Sun, Jan 3, report 6:45 am, flag off 7:30 am",
       "where": "Woodlands Galaxy CC, 31 Woodlands Avenue 6, Woodlands",
       "url": "https://littlebigreddot.com/january-2027-community-runs-onepa-woodlands-sengkang-bukit-panjang/",
       "start": "2027-01-03T06:45:00+08:00",
@@ -491,14 +382,14 @@
       "title": "The Serenaders: Evergreens and Latin Favourites, Coffee Morning and Afternoon Tea",
       "when": "Mon, Jan 4, 10:30 am (also 3 pm)",
       "where": "Esplanade Recital Studio, Marina Bay",
-      "url": "https://www.esplanade.com/en/whats-on/festivals-and-series/coffee-morning-and-afternoon-tea/2027/evergreens-and-latin-favourites",
+      "url": "https://www.esplanade.com/cmat",
       "start": "2027-01-04T10:30:00+08:00",
       "kind": "music",
       "tags": [
         "live music"
       ],
       "cost": "paid",
-      "price": "S$15 to S$21",
+      "price": "From S$15",
       "time": "morning",
       "social": "social",
       "area": "Marina Bay",
@@ -507,7 +398,7 @@
     {
       "id": "2027-01-05-national-gallery-highlights-tour",
       "title": "Highlights of the Gallery guided tour at National Gallery Singapore",
-      "when": "Tue, Jan 5, 2 pm",
+      "when": "Tue, Jan 5, 11 am and 2 pm (English, about 90 minutes)",
       "where": "National Gallery Singapore, Padang Atrium Level 1, Civic District",
       "url": "https://www.nationalgallery.sg/sg/en/guided-tours/highlights-of-the-gallery.html",
       "start": "2027-01-05T14:00:00+08:00",
@@ -516,48 +407,11 @@
         "museums and art"
       ],
       "cost": "free",
-      "price": "Free with general admission (free for Singaporeans and PRs)",
+      "price": "Tour free; Gallery admission required",
       "time": "afternoon",
       "social": "social",
       "area": "Civic District",
       "venue": "National Gallery Singapore"
-    },
-    {
-      "id": "2027-01-06-agent-trajectories-lorong-ai",
-      "title": "The One About Agent Trajectories and Evaluation Design, an AI talk at Lorong AI",
-      "when": "Wed, Jan 6, 3 pm",
-      "where": "Lorong AI, one-north",
-      "url": "https://oazis.app/en/event/the-one-about-agent-trajectories-and-evaluation-design",
-      "start": "2027-01-06T15:00:00+08:00",
-      "kind": "tech",
-      "tags": [
-        "tech and startups"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "afternoon",
-      "social": "social",
-      "area": "one-north",
-      "venue": "Lorong AI"
-    },
-    {
-      "id": "2027-01-06-rewind-france-singapore-tour",
-      "title": "Rewind: France and Singapore, A Reel Connection, free English guided tour",
-      "when": "Wed, Jan 6, 6:45 pm",
-      "where": "Alliance Francaise de Singapour Gallery, Newton",
-      "url": "https://www.artrabbit.com/events/rewind-france-singapore-a-reel-connection",
-      "start": "2027-01-06T18:45:00+08:00",
-      "kind": "film",
-      "tags": [
-        "film",
-        "museums and art"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "evening",
-      "social": "social",
-      "area": "Newton",
-      "venue": "Alliance Francaise de Singapour"
     },
     {
       "id": "2027-01-06-jazlynn-all-things-new",
@@ -577,43 +431,6 @@
       "social": "social",
       "area": "Marina Bay",
       "venue": "Esplanade Concourse"
-    },
-    {
-      "id": "2027-01-07-french-tech-connect-january",
-      "title": "French Tech Connect: January edition",
-      "when": "Thu, Jan 7, 6:30 pm (registration required)",
-      "where": "Abriza Rooftop Restaurant, Tras Street, Tanjong Pagar",
-      "url": "https://oazis.app/en/event/french-tech-connect-january-edition",
-      "start": "2027-01-07T18:30:00+08:00",
-      "kind": "tech",
-      "tags": [
-        "tech and startups",
-        "career growth"
-      ],
-      "cost": "free",
-      "price": "Free, food and drinks own expense",
-      "time": "evening",
-      "social": "social",
-      "area": "Tanjong Pagar",
-      "venue": "Abriza Rooftop Restaurant"
-    },
-    {
-      "id": "2027-01-07-les-trivia-quiz-networking",
-      "title": "LES Singapore trivia quiz and networking night",
-      "when": "Thu, Jan 7, 6:30 pm",
-      "where": "Harry's Boat Quay, Boat Quay",
-      "url": "https://www.eventbrite.com/e/trivia-quiz-networking-event-tickets-2006904243617",
-      "start": "2027-01-07T18:30:00+08:00",
-      "kind": "career",
-      "tags": [
-        "career growth"
-      ],
-      "cost": "paid",
-      "price": "S$35, free for LES members",
-      "time": "evening",
-      "social": "social",
-      "area": "Boat Quay",
-      "venue": "Harry's Boat Quay"
     },
     {
       "id": "2027-01-07-sccc-dance-connections",
@@ -637,7 +454,7 @@
     {
       "id": "2027-01-07-krsnas-free-meals-volunteer",
       "title": "Volunteer dinner shift at Krsna's Free Meals",
-      "when": "Thu, Jan 7, 7 to 9 pm (pre-register)",
+      "when": "Thu, Jan 7, dinner shift 7 to 9 pm (sign up in advance)",
       "where": "20 Veerasamy Road, Little India",
       "url": "https://www.krsnasfreemeals.org/volunteer",
       "start": "2027-01-07T19:00:00+08:00",
@@ -654,76 +471,79 @@
       "venue": "Krsna's Free Meals"
     },
     {
-      "id": "2027-01-07-watercolour-urban-sketch",
-      "title": "Watercolour urban sketching for beginners",
-      "when": "Thu, Jan 7, 8 pm",
-      "where": "Block 406 Sembawang Drive, Sembawang",
-      "url": "https://oazis.app/en/event/watercolour-urban-sketch-singapore-singapore-2027-01-07",
-      "start": "2027-01-07T20:00:00+08:00",
-      "kind": "crafts",
-      "tags": [
-        "crafts and making"
-      ],
-      "cost": "paid",
-      "price": "From S$50",
-      "time": "evening",
-      "social": "social",
-      "area": "Sembawang",
-      "venue": "Block 406 Sembawang Drive"
-    },
-    {
-      "id": "2027-01-07-comedy-night-thursdays-lemon-stand",
-      "title": "Comedy Night Thursdays at The Lemon Stand",
-      "when": "Thu, Jan 7, 8 to 10 pm",
-      "where": "The Lemon Stand, 12 Queen Street, Bras Basah",
-      "url": "https://www.eventbrite.sg/e/comedy-night-thursdays-the-lemon-stand-comedy-club-tickets-1537528752889",
-      "start": "2027-01-07T20:00:00+08:00",
-      "kind": "comedy",
-      "tags": [
-        "comedy"
-      ],
-      "cost": "paid",
-      "price": "From S$27",
-      "time": "evening",
-      "social": "social",
-      "area": "Bras Basah",
-      "venue": "The Lemon Stand Comedy Club"
-    },
-    {
-      "id": "2027-01-08-networking-for-salespeople",
-      "title": "Networking for salespeople in Singapore",
-      "when": "Fri, Jan 8, 11 am",
-      "where": "JustCo at The Centrepoint, Orchard",
-      "url": "https://oazis.app/en/event/free-event-networking-for-salespeople-in-singapore",
-      "start": "2027-01-08T11:00:00+08:00",
-      "kind": "career",
-      "tags": [
-        "career growth"
-      ],
-      "cost": "free",
-      "price": "Free",
-      "time": "morning",
-      "social": "social",
-      "area": "Orchard",
-      "venue": "JustCo, The Centrepoint"
-    },
-    {
       "id": "2027-01-08-sso-sibelius-violin-concerto",
       "title": "Singapore Symphony Orchestra: Hannu Lintu and Inmo Yang, Sibelius Violin Concerto",
-      "when": "Fri, Jan 8, 7:30 pm",
+      "when": "Fri, Jan 8 and Sat, Jan 9, 7:30 pm",
       "where": "Esplanade Concert Hall, Marina Bay",
       "url": "https://www.esplanade.com/whats-on/2027/hannu-lintu-and-inmo-yang-sibelius-violin-concerto",
       "start": "2027-01-08T19:30:00+08:00",
+      "end": "2027-01-09T21:30:00+08:00",
       "kind": "music",
       "tags": [
         "live music"
       ],
       "cost": "paid",
-      "price": "S$15 to S$100",
+      "price": "From S$10.50",
       "time": "evening",
       "social": "solo",
       "area": "Marina Bay",
       "venue": "Esplanade Concert Hall"
+    },
+    {
+      "id": "2027-01-09-sungei-buloh-guided-walk",
+      "title": "Free Saturday guided walk at Sungei Buloh Wetland Reserve",
+      "when": "Sat, Jan 9, 9:30 to 11:30 am (register with NParks, max 15, cancelled in rain)",
+      "where": "Sungei Buloh Wetland Reserve, Kranji",
+      "url": "https://nparks.gov.sg/visit/parks/sungei-buloh-wetland-reserve/activities/nature-walks-tours",
+      "start": "2027-01-09T09:30:00+08:00",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "price": "Free, registration required",
+      "time": "morning",
+      "social": "social",
+      "area": "Kranji",
+      "venue": "Sungei Buloh Wetland Reserve"
+    },
+    {
+      "id": "2027-01-09-fort-canning-trees-of-the-fort-tour",
+      "title": "Trees of the Fort: free guided tour at Fort Canning Park",
+      "when": "Sat, Jan 9, 10 to 11:30 am (sign up on NParks)",
+      "where": "Fort Canning Park, Dhoby Ghaut",
+      "url": "https://littlebigreddot.com/fort-canning-free-guided-tours-in-january-2027-heritage-trees-and-insects-on-three-saturdays/",
+      "start": "2027-01-09T10:00:00+08:00",
+      "kind": "outdoors",
+      "tags": [
+        "hiking and outdoors",
+        "gardening"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "morning",
+      "social": "social",
+      "area": "Dhoby Ghaut",
+      "venue": "Fort Canning Park"
+    },
+    {
+      "id": "2027-01-09-botanic-gardens-exhibition-tour",
+      "title": "Free guided exhibition tour at Singapore Botanic Gardens",
+      "when": "Sat, Jan 9, 10 am (register on site 15 minutes before)",
+      "where": "Singapore Botanic Gardens, Tanglin",
+      "url": "https://littlebigreddot.com/singapore-botanic-gardens-free-tours-december-january/",
+      "start": "2027-01-09T10:00:00+08:00",
+      "kind": "gardening",
+      "tags": [
+        "gardening",
+        "hiking and outdoors"
+      ],
+      "cost": "free",
+      "price": "Free",
+      "time": "morning",
+      "social": "social",
+      "area": "Tanglin",
+      "venue": "Singapore Botanic Gardens"
     }
   ]
 }
